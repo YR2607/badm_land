@@ -6,11 +6,12 @@ import { useTranslation } from 'react-i18next';
 import InnerHero from '../components/InnerHero';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
+import { canonicalUrl } from '../lib/seo';
 
 type TournamentCategory = { id: string; name: string; gradient: string; photos: string[]; videos: string[]; year?: number; tags?: string[]; cover?: string };
 
 const Gallery: FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [overlayCatId, setOverlayCatId] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<string>('hall');
   const [lightbox, setLightbox] = useState<{ items: { type: 'image' | 'video'; src: string; alt?: string }[]; index: number } | null>(null);
@@ -159,7 +160,7 @@ const Gallery: FC = () => {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": `Altius — ${t('navigation.gallery')}`,
-        "url": "https://altius.md/gallery",
+        "url": canonicalUrl('/gallery', i18n.language),
         "description": t('gallery.subtitle'),
         "isPartOf": { "@type": "WebSite", "name": "Altius Badminton Club", "url": "https://altius.md/" }
       }} />

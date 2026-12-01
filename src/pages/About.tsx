@@ -6,6 +6,7 @@ import { addCmsDevMarkers } from '../utils/cmsDevMarker';
 import SEO from '../components/SEO';
 import InnerHero from '../components/InnerHero';
 import JsonLd from '../components/JsonLd';
+import { canonicalUrl } from '../lib/seo';
 
 const About: FC = () => {
   const { t, i18n } = useTranslation();
@@ -166,7 +167,7 @@ const About: FC = () => {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": cmsData?.seo?.metaTitle || `Altius — ${t('navigation.about')}`,
-        "url": "https://altius.md/about",
+        "url": canonicalUrl('/about', i18n.language),
         "description": cmsData?.seo?.metaDescription || heroData?.subtitle || t('about.hero.subtitle'),
         "isPartOf": {
           "@type": "WebSite",

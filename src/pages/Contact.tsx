@@ -5,6 +5,7 @@ import { addCmsDevMarkers } from '../utils/cmsDevMarker';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
+import { canonicalUrl } from '../lib/seo';
 import InnerHero from '../components/InnerHero';
 
 const Contact: FC = () => {
@@ -56,7 +57,7 @@ const Contact: FC = () => {
           "@context": "https://schema.org",
           "@type": "SportsActivityLocation",
           "name": "Altius Badminton Club",
-          "url": "https://altius.md/contact",
+          "url": canonicalUrl('/contact', i18n.language),
           ...((contactCms?.contacts || []).find(c => c.type === 'phone')?.value && {
             "telephone": (contactCms?.contacts || []).find(c => c.type === 'phone')?.value
           }),

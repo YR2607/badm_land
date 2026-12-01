@@ -1,0 +1,188 @@
+{
+  "ro": {
+    "": {
+      "title": "Altius — Club de Badminton Chișinău | Antrenamente profesionale",
+      "desc": "Club de badminton Altius în Chișinău. Antrenamente pentru copii și adulți, sesiuni individuale și de grup, participare la turnee. Peste 15 ani experiență.",
+      "h1": "Club de Badminton Altius Chișinău",
+      "body": "Antrenamente profesionale de badminton pentru copii și adulți în Chișinău. Sesțiuni individuale și de grup, pregătire pentru competiții, participare la turnee. Peste 15 ani de experiență și 500+ de elevi."
+    },
+    "/about": {
+      "title": "Despre clubul de badminton Altius | Chișinău, din 2010",
+      "desc": "Antrenament profesional de badminton în Chișinău din 2010. Peste 500 de elevi, antrenori experimentați, rezultate la competiții.",
+      "h1": "Despre Clubul Altius",
+      "body": "Dezvoltăm badmintonul în Moldova din 2010. Peste 500 de elevi, antrenori experimentați, rezultate la competiții naționale și internaționale."
+    },
+    "/services": {
+      "title": "Servicii — Antrenamente de Badminton | Altius",
+      "desc": "Antrenamente de grup și individuale de badminton în Chișinău. Programe pentru copii și adulți, pregătire pentru competiții.",
+      "h1": "Servicii — Antrenamente de Badminton",
+      "body": "Antrenamente de grup și individuale de badminton în Chișinău. Programe pentru copii și adulți, pregătire pentru competiții. Alegeți formatul potrivit pentru a vă atinge obiectivele."
+    },
+    "/gyms": {
+      "title": "Săli de badminton în Chișinău | Altius — 3 locații",
+      "desc": "3 săli moderne cu echipament profesional în diferite cartiere ale Chișinăului.",
+      "h1": "Sălile Noastre",
+      "body": "3 săli moderne cu echipament profesional în diferite cartiere ale Chișinăului. Fiecare sală oferă condiții optime pentru antrenamente de badminton la toate nivelurile."
+    },
+    "/gyms/malaya-malian-24": {
+      "title": "Sala Malaya Malyan 24 | Altius Badminton",
+      "desc": "Sala de badminton pe str. Malaya Malyan 24, echipament profesional, accesibil în Chișinău.",
+      "h1": "Sala Malaya Malyan 24",
+      "body": "Sala de badminton pe str. Malaya Malyan 24, echipament profesional, accesibil în Chișinău. Condiții optime pentru antrenamente individuale și de grup."
+    },
+    "/gyms/31-avgusta-1989": {
+      "title": "Sala 31 August 1989 | Altius Badminton",
+      "desc": "Sala de badminton pe str. 31 August 1989, echipament profesional, accesibil în Chișinău.",
+      "h1": "Sala 31 August 1989",
+      "body": "Sala de badminton pe str. 31 August 1989, echipament profesional, accesibil în Chișinău. Condiții optime pentru antrenamente individuale și de grup."
+    },
+    "/gyms/ion-creanga-1": {
+      "title": "Sala Ion Creangă 1 | Altius Badminton",
+      "desc": "Sala de badminton pe str. Ion Creangă 1/2, echipament profesional, accesibil în Chișinău.",
+      "h1": "Sala Ion Creangă 1",
+      "body": "Sala de badminton pe str. Ion Creangă 1/2, echipament profesional, accesibil în Chișinău. Condiții optime pentru antrenamente individuale și de grup."
+    },
+    "/gallery": {
+      "title": "Galerie foto și video | Clubul de badminton Altius",
+      "desc": "Fotografii și videoclipuri din sălile de badminton Altius, turnee și evenimente.",
+      "h1": "Galerie",
+      "body": "Fotografii ale clubului nostru, antrenori, antrenamente și turnee. Videoclipuri din sălile de badminton Altius și evenimentele la care participăm."
+    },
+    "/blog": {
+      "title": "Știri și evenimente badminton | Clubul Altius Chișinău",
+      "desc": "Ultimele știri de la clubul nostru și evenimentele mondiale de badminton.",
+      "h1": "Știri",
+      "body": "Urmăriți ultimele știri de la clubul nostru și evenimentele mondiale de badminton. Articole despre turnee, antrenori, elevi și realizările clubului Altius."
+    },
+    "/contact": {
+      "title": "Contact — înscrie-te la antrenamente | Altius Chișinău",
+      "desc": "Sunați, scrieți sau vizitați-ne la oricare dintre sălile noastre din Chișinău.",
+      "h1": "Contact",
+      "body": "Sunați, scrieți sau vizitați-ne la oricare dintre sălile noastre din Chișinău. Telefon: +373 69 509 892. Adresă: str. Ion Creangă 1/2, Chișinău."
+    }
+  },
+  "ru": {
+    "": {
+      "title": "Altius — Бадминтонный клуб Кишинёв | Профессиональные тренировки",
+      "desc": "Профессиональный бадминтонный клуб Altius в Кишиневе. Тренировки для детей и взрослых, индивидуальные и групповые занятия, участие в турнирах. 15+ лет…",
+      "h1": "Бадминтонный клуб Altius Кишинев",
+      "body": "Профессиональные тренировки по бадминтону для детей и взрослых в Кишиневе. Индивидуальные и групповые занятия, подготовка к соревнованиям, участие в турнирах. Более 15 лет опыта и 500+ учеников."
+    },
+    "/about": {
+      "title": "О бадминтонном клубе Altius | Кишинёв, с 2010 года",
+      "desc": "Мы развиваем бадминтон в Молдове с 2010 года. Более 500 учеников, опытные тренеры, результаты на соревнованиях.",
+      "h1": "О клубе Altius",
+      "body": "Мы развиваем бадминтон в Молдове с 2010 года. Более 500 учеников, опытные тренеры, результаты на национальных и международных соревнованиях."
+    },
+    "/services": {
+      "title": "Услуги — Тренировки по бадминтону | Altius",
+      "desc": "Групповые и индивидуальные тренировки по бадминтону в Кишиневе. Программы для детей и взрослых, подготовка к соревнованиям.",
+      "h1": "Услуги — Тренировки по бадминтону",
+      "body": "Групповые и индивидуальные тренировки по бадминтону в Кишиневе. Программы для детей и взрослых, подготовка к соревнованиям. От начинающих до профессионалов — у нас есть программа для каждого."
+    },
+    "/gyms": {
+      "title": "Залы для бадминтона в Кишинёве | Altius — 3 локации",
+      "desc": "3 современных зала с профессиональным оборудованием в разных районах Кишинева.",
+      "h1": "Наши залы",
+      "body": "3 современных зала с профессиональным оборудованием в разных районах Кишинева. Каждый зал предлагает оптимальные условия для тренировок по бадминтону на любом уровне."
+    },
+    "/gyms/malaya-malian-24": {
+      "title": "Зал Малая Малян 24 | Altius Badminton",
+      "desc": "Зал для бадминтона на ул. Малая Малян 24, профессиональное оборудование, Кишинев.",
+      "h1": "Зал Малая Малян 24",
+      "body": "Зал для бадминтона на ул. Малая Малян 24, профессиональное оборудование, Кишинев. Оптимальные условия для индивидуальных и групповых тренировок."
+    },
+    "/gyms/31-avgusta-1989": {
+      "title": "Зал 31 Августа 1989 | Altius Badminton",
+      "desc": "Зал для бадминтона на ул. 31 Августа 1989, профессиональное оборудование, Кишинев.",
+      "h1": "Зал 31 Августа 1989",
+      "body": "Зал для бадминтона на ул. 31 Августа 1989, профессиональное оборудование, Кишинев. Оптимальные условия для индивидуальных и групповых тренировок."
+    },
+    "/gyms/ion-creanga-1": {
+      "title": "Зал Ион Крянэ 1 | Altius Badminton",
+      "desc": "Зал для бадминтона на ул. Ион Крянэ 1/2, профессиональное оборудование, Кишинев.",
+      "h1": "Зал Ион Крянэ 1",
+      "body": "Зал для бадминтона на ул. Ион Крянэ 1/2, профессиональное оборудование, Кишинев. Оптимальные условия для индивидуальных и групповых тренировок."
+    },
+    "/gallery": {
+      "title": "Фото и видео галерея | Бадминтонный клуб Altius",
+      "desc": "Фотографии и видео из залов бадминтона Altius, турниров и мероприятий.",
+      "h1": "Галерея",
+      "body": "Фотографии нашего клуба, тренеров, тренировок и турниров. Видео из залов бадминтона Altius и мероприятий, в которых мы участвуем."
+    },
+    "/blog": {
+      "title": "Новости и события бадминтона | Клуб Altius Кишинёв",
+      "desc": "Следите за последними новостями нашего клуба и мировыми событиями в бадминтоне.",
+      "h1": "Новости",
+      "body": "Следите за последними новостями нашего клуба и мировыми событиями в бадминтоне. Статьи о турнирах, тренерах, учениках и достижениях клуба Altius."
+    },
+    "/contact": {
+      "title": "Контакты — запись на тренировки | Altius Кишинёв",
+      "desc": "Звоните, пишите или посетите нас в любом из наших залов в Кишиневе.",
+      "h1": "Контакты",
+      "body": "Позвоните, напишите или приходите к нам в любой из наших залов в Кишиневе. Телефон: +373 69 509 892. Адрес: str. Ion Creangă 1/2, Chișinău."
+    }
+  },
+  "en": {
+    "": {
+      "title": "Altius — Badminton Club in Chisinau | Professional Training",
+      "desc": "Professional badminton club Altius in Chisinau. Training for children and adults, individual and group sessions, tournament participation. 15+ years…",
+      "h1": "Altius Badminton Club Chisinau",
+      "body": "Professional badminton training for children and adults in Chisinau. Individual and group sessions, competition preparation, tournament participation. Over 15 years of experience and 500+ students."
+    },
+    "/about": {
+      "title": "About Altius Badminton Club | Chișinău, since 2010",
+      "desc": "We have been developing badminton in Moldova since 2010. Over 500 students, experienced coaches, competition results.",
+      "h1": "About Club Altius",
+      "body": "We have been developing badminton in Moldova since 2010. Over 500 students, experienced coaches, results at national and international competitions."
+    },
+    "/services": {
+      "title": "Services — Badminton Training | Altius",
+      "desc": "Group and individual badminton training in Chisinau. Programs for children and adults, competition preparation.",
+      "h1": "Services — Badminton Training",
+      "body": "Group and individual badminton training in Chisinau. Programs for children and adults, competition preparation. From beginners to professionals — we have a program for everyone."
+    },
+    "/gyms": {
+      "title": "Badminton gyms in Chișinău | Altius — 3 locations",
+      "desc": "3 modern facilities with professional equipment in different districts of Chisinau.",
+      "h1": "Our Gyms",
+      "body": "3 modern facilities with professional equipment in different districts of Chisinau. Each gym offers optimal conditions for badminton training at all levels."
+    },
+    "/gyms/malaya-malian-24": {
+      "title": "Gym Malaya Malyan 24 | Altius Badminton",
+      "desc": "Badminton gym at Malaya Malyan 24, professional equipment, Chisinau.",
+      "h1": "Gym Malaya Malyan 24",
+      "body": "Badminton gym at Malaya Malyan 24, professional equipment, Chisinau. Optimal conditions for individual and group training."
+    },
+    "/gyms/31-avgusta-1989": {
+      "title": "Gym 31 August 1989 | Altius Badminton",
+      "desc": "Badminton gym at 31 August 1989, professional equipment, Chisinau.",
+      "h1": "Gym 31 August 1989",
+      "body": "Badminton gym at 31 August 1989, professional equipment, Chisinau. Optimal conditions for individual and group training."
+    },
+    "/gyms/ion-creanga-1": {
+      "title": "Gym Ion Creanga 1 | Altius Badminton",
+      "desc": "Badminton gym at Ion Creanga 1/2, professional equipment, Chisinau.",
+      "h1": "Gym Ion Creanga 1",
+      "body": "Badminton gym at Ion Creanga 1/2, professional equipment, Chisinau. Optimal conditions for individual and group training."
+    },
+    "/gallery": {
+      "title": "Photo and video gallery | Altius Badminton Club",
+      "desc": "Photos and videos from Altius badminton gyms, tournaments and events.",
+      "h1": "Gallery",
+      "body": "Photos of our club, coaches, training and tournaments. Videos from Altius badminton gyms and events we participate in."
+    },
+    "/blog": {
+      "title": "Badminton news and events | Altius Club Chișinău",
+      "desc": "Follow the latest news from our club and world badminton events.",
+      "h1": "News",
+      "body": "Follow the latest news from our club and world badminton events. Articles about tournaments, coaches, students and achievements of Club Altius."
+    },
+    "/contact": {
+      "title": "Contact — join badminton training | Altius Chișinău",
+      "desc": "Call, write or visit us at any of our gyms in Chisinau.",
+      "h1": "Contact",
+      "body": "Call, write or visit us at any of our gyms in Chisinau. Phone: +373 69 509 892. Address: str. Ion Creangă 1/2, Chișinău."
+    }
+  }
+}

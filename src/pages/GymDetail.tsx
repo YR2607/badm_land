@@ -8,6 +8,7 @@ import { addCmsDevMarkers } from '../utils/cmsDevMarker'
 import Breadcrumbs from '../components/Breadcrumbs'
 import SEO from '../components/SEO'
 import JsonLd from '../components/JsonLd'
+import { canonicalUrl } from '../lib/seo'
 
 // SEO/OG images must be absolute URLs — social crawlers don't resolve relative paths
 const toAbsoluteUrl = (url?: string): string | undefined =>
@@ -15,7 +16,7 @@ const toAbsoluteUrl = (url?: string): string | undefined =>
 
 const GymDetail: FC = () => {
   const { slug } = useParams<{ slug: string }>()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [gym, setGym] = useState<CmsGym | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -25,7 +26,7 @@ const GymDetail: FC = () => {
       try {
         setLoading(true)
         if (!slug) { setError(t('common.error')); setLoading(false); return }
-        const g = await fetchGymBySlug(slug)
+        const g = await fetchGymBySlug(slug, i18n.language)
         setGym(g ? addCmsDevMarkers(g) : null)
         setError(null)
       } catch (e) {
@@ -35,7 +36,7 @@ const GymDetail: FC = () => {
       }
     }
     load()
-  }, [slug, t])
+  }, [slug, i18n.language, t])
 
   if (loading) {
     return (
@@ -74,7 +75,7 @@ const GymDetail: FC = () => {
           "@context": "https://schema.org",
           "@type": "SportsActivityLocation",
           "name": gym.name,
-          "url": `https://altius.md/gyms/${slug}`,
+          "url": canonicalUrl(`/gyms/${slug}`, i18n.language),
           ...(gym.phone && { "telephone": gym.phone }),
           "address": gym.address ? {
             "@type": "PostalAddress",

@@ -1,6 +1,15 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import {
+  LOCALE_MAP,
+  SITE_NAME,
+  SUPPORTED_LANGS,
+  buildSeoMetadata,
+  hreflangAlternates,
+  isSupportedLang,
+  type SupportedLang,
+} from '../lib/seo';
 
 interface SEOProps {
   title?: string;
@@ -12,13 +21,8 @@ interface SEOProps {
   author?: string;
   publishedTime?: string;
   modifiedTime?: string;
+  noIndex?: boolean;
 }
-
-const LOCALE_MAP: Record<string, string> = {
-  ru: 'ru_RU',
-  en: 'en_US',
-  ro: 'ro_RO',
-};
 
 const SEO = ({
   title = 'Altius - Бадминтонный клуб в Кишиневе',
@@ -26,30 +30,35 @@ const SEO = ({
   image = 'https://altius.md/og-image.jpg',
   url,
   type = 'website',
-  keywords = 'бадминтон Кишинев, бадминтонный клуб, секция бадминтона, тренировки по бадминтону, badminton Chisinau, badminton club Moldova, занятия бадминтоном, детский бадминтон',
-  author = 'Altius Badminton Club',
+  keywords,
+  author = SITE_NAME,
   publishedTime,
   modifiedTime,
+  noIndex = false,
 }: SEOProps) => {
   const location = useLocation();
   const { i18n } = useTranslation();
-  const currentUrl = url || `https://altius.md${location.pathname}`;
-  const siteName = 'Altius Badminton Club';
-  const currentLocale = LOCALE_MAP[i18n.language] || 'ro_RO';
-
-  // Path without lang prefix for generating hreflang alternates
-  const pathWithoutLang = location.pathname.replace(/^\/(ro|ru|en)(?=\/|$)/, '') || '/';
-  const hreflangBase = 'https://altius.md';
-  const supportedLangs = ['ro', 'ru', 'en'];
+  const language: SupportedLang = isSupportedLang(i18n.language) ? i18n.language : 'ro';
+  const metadata = buildSeoMetadata({
+    title,
+    description,
+    ogImage: image,
+    canonicalUrl: url,
+    type,
+    keywords,
+    author,
+    publishedAt: publishedTime,
+    updatedAt: modifiedTime,
+    noIndex,
+    language,
+    pathname: location.pathname,
+  });
+  const currentLocale = LOCALE_MAP[language];
 
   useEffect(() => {
-    // Update document title
-    document.title = title;
+    document.title = metadata.title;
+    document.documentElement.lang = language;
 
-    // Update <html lang> to match the active language
-    document.documentElement.lang = i18n.language || 'ro';
-
-    // Update or create meta tags
     const updateMetaTag = (name: string, content: string, isProperty = false) => {
       const attribute = isProperty ? 'property' : 'name';
       let element = document.querySelector(`meta[${attribute}="${name}"]`);
@@ -63,76 +72,80 @@ const SEO = ({
       element.setAttribute('content', content);
     };
 
-    // Basic meta tags
-    updateMetaTag('description', description);
-    updateMetaTag('keywords', keywords);
-    updateMetaTag('author', author);
+    const removeMetaTags = (selector: string) => {
+      document.querySelectorAll(selector).forEach((element) => element.remove());
+    };
 
-    // Open Graph tags
-    updateMetaTag('og:title', title, true);
-    updateMetaTag('og:description', description, true);
-    updateMetaTag('og:image', image, true);
+    updateMetaTag('description', metadata.description);
+    updateMetaTag('author', metadata.author || SITE_NAME);
+    updateMetaTag('robots', metadata.noIndex ? 'noindex, nofollow' : 'index, follow');
+
+    if (metadata.keywords) updateMetaTag('keywords', metadata.keywords);
+    else removeMetaTags('meta[name="keywords"]');
+
+    updateMetaTag('og:title', metadata.title, true);
+    updateMetaTag('og:description', metadata.description, true);
+    updateMetaTag('og:image', metadata.ogImage, true);
     updateMetaTag('og:image:width', '1200', true);
     updateMetaTag('og:image:height', '630', true);
-    updateMetaTag('og:url', currentUrl, true);
-    updateMetaTag('og:type', type, true);
-    updateMetaTag('og:site_name', siteName, true);
+    updateMetaTag('og:url', metadata.canonicalUrl, true);
+    updateMetaTag('og:type', metadata.type, true);
+    updateMetaTag('og:site_name', SITE_NAME, true);
     updateMetaTag('og:locale', currentLocale, true);
-    // OG locale alternates — all languages except current
-    supportedLangs
-      .filter(l => l !== i18n.language)
-      .forEach(l => updateMetaTag('og:locale:alternate', LOCALE_MAP[l], true));
 
-    // Remove stale property-based twitter tags (pre-fix duplicates)
-    document.querySelectorAll('meta[property^="twitter:"]').forEach(el => el.remove());
+    removeMetaTags('meta[property="og:locale:alternate"]');
+    SUPPORTED_LANGS.filter((lang) => lang !== language).forEach((lang) => {
+      const element = document.createElement('meta');
+      element.setAttribute('property', 'og:locale:alternate');
+      element.setAttribute('content', LOCALE_MAP[lang]);
+      document.head.appendChild(element);
+    });
 
-    // Twitter Card tags
+    removeMetaTags('meta[property^="twitter:"]');
     updateMetaTag('twitter:card', 'summary_large_image');
-    updateMetaTag('twitter:title', title);
-    updateMetaTag('twitter:description', description);
-    updateMetaTag('twitter:image', image);
-    updateMetaTag('twitter:url', currentUrl);
+    updateMetaTag('twitter:title', metadata.title);
+    updateMetaTag('twitter:description', metadata.description);
+    updateMetaTag('twitter:image', metadata.ogImage);
+    updateMetaTag('twitter:url', metadata.canonicalUrl);
 
-    // Article specific tags
-    if (type === 'article') {
-      if (publishedTime) {
-        updateMetaTag('article:published_time', publishedTime, true);
-      }
-      if (modifiedTime) {
-        updateMetaTag('article:modified_time', modifiedTime, true);
-      }
-      updateMetaTag('article:author', author, true);
+    removeMetaTags('meta[property^="article:"]');
+    if (metadata.type === 'article') {
+      if (metadata.publishedAt) updateMetaTag('article:published_time', metadata.publishedAt, true);
+      if (metadata.updatedAt) updateMetaTag('article:modified_time', metadata.updatedAt, true);
+      updateMetaTag('article:author', metadata.author || SITE_NAME, true);
     }
 
-    // Canonical URL
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', currentUrl);
+    canonical.setAttribute('href', metadata.canonicalUrl);
 
-    // Hreflang alternate tags — one URL per language
-    // Remove existing hreflang tags first
-    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
-
-    const addHreflang = (hreflang: string, href: string) => {
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((element) => element.remove());
+    hreflangAlternates(location.pathname).forEach(({ hreflang, href }) => {
       const link = document.createElement('link');
       link.setAttribute('rel', 'alternate');
       link.setAttribute('hreflang', hreflang);
       link.setAttribute('href', href);
       document.head.appendChild(link);
-    };
-
-    supportedLangs.forEach(l => {
-      const altUrl = `${hreflangBase}/${l}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
-      addHreflang(l, altUrl);
     });
-    // x-default points to the default language (ro)
-    addHreflang('x-default', `${hreflangBase}/ro${pathWithoutLang === '/' ? '' : pathWithoutLang}`);
-
-  }, [title, description, image, currentUrl, type, keywords, author, publishedTime, modifiedTime, i18n.language, currentLocale, location.pathname, pathWithoutLang]);
+  }, [
+    metadata.title,
+    metadata.description,
+    metadata.author,
+    metadata.noIndex,
+    metadata.keywords,
+    metadata.ogImage,
+    metadata.canonicalUrl,
+    metadata.type,
+    metadata.publishedAt,
+    metadata.updatedAt,
+    currentLocale,
+    language,
+    location.pathname,
+  ]);
 
   return null;
 };

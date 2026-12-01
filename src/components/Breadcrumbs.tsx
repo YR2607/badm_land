@@ -3,6 +3,7 @@ import { ChevronRight, Home } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LocalizedLink from './LocalizedLink';
 import JsonLd from './JsonLd';
+import { canonicalUrl } from '../lib/seo';
 
 interface BreadcrumbItem {
   label: string;
@@ -17,7 +18,7 @@ interface BreadcrumbsProps {
 
 const Breadcrumbs = ({ items, className = '', isDark = false }: BreadcrumbsProps) => {
   const location = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Автоматическая генерация breadcrumbs из URL если items не переданы
   const generateBreadcrumbs = (): BreadcrumbItem[] => {
@@ -76,7 +77,9 @@ const Breadcrumbs = ({ items, className = '', isDark = false }: BreadcrumbsProps
       "@type": "ListItem",
       "position": index + 1,
       "name": item.label,
-      ...(item.path ? { "item": `https://altius.md${item.path}` } : {})
+      "item": item.path
+        ? canonicalUrl(item.path, i18n.language)
+        : canonicalUrl(location.pathname, i18n.language)
     }))
   };
 

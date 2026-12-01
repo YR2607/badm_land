@@ -8,6 +8,7 @@ import SocialMediaHubLive from '../components/SocialMediaHubLive';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
 import { fetchHomePage, CmsHomePage } from '../lib/cms';
+import { organizationSchema } from '../lib/seo';
 
 const Home: FC = () => {
   const { t, i18n } = useTranslation();
@@ -57,16 +58,7 @@ const Home: FC = () => {
         keywords={cmsData?.seo?.keywords || "бадминтон Кишинев, badminton Chisinau, спортивный клуб, тренировки бадминтон, детский бадминтон, взрослый бадминтон, Altius"}
         image="https://altius.md/og-home.jpg"
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": cmsData?.seo?.metaTitle || "Altius Badminton Club",
-          "description": cmsData?.seo?.metaDescription || "Профессиональный бадминтонный клуб Altius в Кишиневе. Тренировки для детей и взрослых, индивидуальные и групповые занятия, участие в турнирах. 15+ лет опыта, 500+ учеников.",
-          "url": "https://altius.md/",
-          "logo": "https://altius.md/altLGOO.jpg"
-        }}
-      />
+      <JsonLd data={organizationSchema()} />
       {loading ? (
         <div aria-busy="true" aria-label={t('common.loading', 'Загрузка...')}>
           {/* Hero skeleton */}

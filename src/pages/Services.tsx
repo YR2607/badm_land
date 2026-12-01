@@ -5,6 +5,7 @@ import LocalizedLink from '../components/LocalizedLink';
 import InnerHero from '../components/InnerHero';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
+import { canonicalUrl } from '../lib/seo';
 import { fetchServicesPage, CmsServicesPage, fetchServicesHero, type CmsHero, fetchHomePage, type CmsHomePage } from '../lib/cms';
 import { addCmsDevMarkers } from '../utils/cmsDevMarker';
 import ServicesSection from '../components/ServicesSection';
@@ -78,7 +79,7 @@ const Services: FC = () => {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": cmsData?.seo?.metaTitle || "Услуги - Тренировки по бадминтону | Altius",
-        "url": "https://altius.md/services",
+        "url": canonicalUrl('/services', i18n.language),
         "description": cmsData?.seo?.metaDescription || "Групповые и индивидуальные тренировки по бадминтону в Кишиневе.",
         "isPartOf": {
           "@type": "WebSite",

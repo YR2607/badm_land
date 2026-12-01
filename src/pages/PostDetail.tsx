@@ -7,6 +7,7 @@ import { PortableText } from '@portabletext/react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
+import { articleSchema, canonicalUrl } from '../lib/seo';
 import { proxied } from '../utils/blockFacebookImages';
 import { isCmsEnabled, fetchPostBySlug } from '../lib/cms';
 
@@ -66,36 +67,24 @@ const PostDetail: React.FC = () => {
   return (
     <div className="min-h-screen bg-zenith-white">
       <SEO
-        title={post.title}
-        description={post.excerpt || ''}
+        title={post.seoTitle || post.title}
+        description={post.seoDescription || post.excerpt || ''}
         image={toAbsoluteUrl(post.image) || 'https://altius.md/og-post.jpg'}
         type="article"
         author={post.author || 'Altius Badminton Club'}
         publishedTime={post.date}
-        modifiedTime={post.date}
+        modifiedTime={post._updatedAt || post.date}
       />
-      <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": post.title,
-        "description": post.excerpt || '',
-        "image": toAbsoluteUrl(post.image) || 'https://altius.md/og-post.jpg',
-        "datePublished": post.date,
-        "dateModified": post.date,
-        "author": {
-          "@type": "Organization",
-          "name": post.author || 'Altius Badminton Club'
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Altius Badminton Club",
-          "logo": "https://altius.md/altLGOO.jpg"
-        },
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": `https://altius.md/blog/${slug}`
-        }
-      }} />
+      <JsonLd data={articleSchema({
+        title: post.seoTitle || post.title,
+        description: post.seoDescription || post.excerpt || '',
+        url: canonicalUrl(`/blog/${slug}`, i18n.language),
+        image: toAbsoluteUrl(post.image) || 'https://altius.md/og-post.jpg',
+        publishedAt: post.date,
+        updatedAt: post._updatedAt || post.date,
+        author: post.author || 'Altius Badminton Club',
+        language: i18n.language,
+      })} />
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 relative z-20">
         <Breadcrumbs
           items={[

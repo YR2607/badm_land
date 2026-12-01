@@ -205,7 +205,10 @@ export async function fetchPostBySlug(slug: string): Promise<any | null> {
     const post = await (await getClient()).fetch(`
       *[_type == "post" && slug.current == $slug][0] {
         _id,
+        _updatedAt,
         title,
+        seoTitle,
+        seoDescription,
         slug,
         excerpt,
         content,

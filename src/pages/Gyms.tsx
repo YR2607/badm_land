@@ -8,6 +8,7 @@ import { GymCardSkeleton } from '../components/Skeletons';
 import InnerHero from '../components/InnerHero';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
+import { canonicalUrl } from '../lib/seo';
 
 const Gyms: FC = () => {
   const { t, i18n } = useTranslation();
@@ -109,7 +110,7 @@ const Gyms: FC = () => {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": `Altius — ${t('navigation.gyms')}`,
-        "url": "https://altius.md/gyms",
+        "url": canonicalUrl('/gyms', i18n.language),
         "description": t('gyms.hero.subtitle', 'Современные залы с профессиональным оборудованием'),
         "isPartOf": {
           "@type": "WebSite",
