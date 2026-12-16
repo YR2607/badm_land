@@ -298,7 +298,8 @@
     "noContent": "No Content Found",
     "tiktokLabel": "TikTok",
     "facebookLabel": "Facebook",
-    "close": "Close"
+    "close": "Close",
+    "youtubeViewAll": "All videos"
   },
   "breadcrumbs": {
     "navigation": "Breadcrumb navigation",
