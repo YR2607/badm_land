@@ -131,18 +131,13 @@ const Hero = ({ cmsData }: HeroProps) => {
           <h1
             className="text-7xl md:text-[8rem] lg:text-[12rem] font-extrabold font-display leading-[0.85] mb-8 tracking-tighter uppercase text-white drop-shadow-2xl"
           >
-            {cmsData?.title || t('hero.title', 'ALTIUS')}
+            {cmsData?.title || t('hero.title', 'ALTIUS')}{' '}
+            <span className="block mt-8 text-base leading-none">
+              <span className="inline-block px-8 py-4 bg-zenith-crimson text-white text-2xl md:text-3xl lg:text-5xl font-extrabold leading-tight tracking-tight transform -skew-x-12">
+                {cmsData?.subtitle ? `${cmsData.subtitle} ${t('hero.city')}` : t('hero.kicker')}
+              </span>
+            </span>
           </h1>
-          <p className="sr-only">
-            {t('hero.seoH1', 'Бадминтонный клуб Altius в Кишиневе — профессиональные тренировки по бадминтону для детей и взрослых, секция бадминтона в Кишиневе')}
-          </p>
-          {cmsData?.subtitle && (
-            <div className="mb-8">
-              <div className="inline-block px-8 py-4 bg-zenith-crimson text-white text-2xl md:text-3xl lg:text-5xl font-extrabold font-display uppercase tracking-tight transform -skew-x-12">
-                {cmsData.subtitle}
-              </div>
-            </div>
-          )}
           {cmsData?.description && (
             <p
               className="text-xl md:text-2xl text-white/90 font-medium mb-12 max-w-4xl mx-auto leading-relaxed"
@@ -170,7 +165,7 @@ const Hero = ({ cmsData }: HeroProps) => {
 
         </div>
       </div>
-      <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 text-zenith-black">
+      <div className="hidden md:block absolute bottom-12 left-1/2 transform -translate-x-1/2 text-zenith-black">
         <div className="flex flex-col items-center space-y-4">
           <span className="text-sm font-bold uppercase tracking-[0.4em]">{t('hero.scrollDown', 'Scroll')}</span>
           <div className="w-[2px] h-24 bg-gradient-to-b from-zenith-black to-transparent" />

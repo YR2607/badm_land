@@ -106,6 +106,8 @@ const TikTokEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
       script.onload = () => {
         setLoading(false)
       }
+      // blocked or offline: drop the spinner, the profile link stays
+      script.onerror = () => setLoading(false)
       document.body.appendChild(script)
     }
 
@@ -118,7 +120,7 @@ const TikTokEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
   return (
     <div className="h-full">
       <div className="h-full flex flex-col group">
-        <div className="bg-zenith-black rounded-t-[2.5rem] p-8 flex flex-col md:flex-row items-center justify-between gap-6 transition-colors duration-500 group-hover:bg-black">
+        <div className="bg-zenith-black rounded-t-[2.5rem] p-8 flex flex-wrap items-center justify-center sm:justify-between gap-6 transition-colors duration-500 group-hover:bg-black">
           <div className="flex items-center gap-6">
             <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white/10 transition-colors">
               <TikTokIcon className="w-10 h-10 text-white" />
@@ -290,7 +292,7 @@ const YouTubeEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
                     className="group/video relative aspect-video rounded-[2rem] overflow-hidden bg-gray-100 hover:scale-[1.05] transition-all duration-500 shadow-xl hover:shadow-2xl text-left"
                   >
                     <img
-                      src={video.thumbnail}
+                      src={video.thumbnail.replace('maxresdefault', 'hqdefault')}
                       alt={video.title}
                       loading="lazy"
                       decoding="async"
@@ -319,7 +321,7 @@ const YouTubeEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-4 px-12 py-6 bg-zenith-black text-white rounded-2xl font-black uppercase tracking-[0.3em] text-xs hover:bg-zenith-crimson transition-all hover:scale-105 shadow-2xl"
                 >
-                  {t('home.worldNews.viewAll')}
+                  {t('socialHub.youtubeViewAll')}
                   <ArrowRight size={18} />
                 </a>
               </div>
@@ -352,7 +354,7 @@ const FacebookEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
 
       const script = document.createElement('script')
       script.id = 'facebook-jssdk'
-      script.src = 'https://connect.facebook.net/ru_RU/sdk.js#xfbml=1&version=v18.0'
+      script.src = `https://connect.facebook.net/${{ ro: 'ro_RO', ru: 'ru_RU', en: 'en_US' }[document.documentElement.lang] || 'ro_RO'}/sdk.js#xfbml=1&version=v18.0`
       script.async = true
       script.defer = true
       script.crossOrigin = 'anonymous'
@@ -362,6 +364,7 @@ const FacebookEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
         }
         setSdkLoaded(true)
       }
+      script.onerror = () => setSdkLoaded(true)
       document.body.appendChild(script)
     }
 
@@ -374,7 +377,7 @@ const FacebookEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
   return (
     <div className="h-full">
       <div className="h-full flex flex-col group">
-        <div className="bg-zenith-black rounded-t-[2.5rem] p-8 flex flex-col md:flex-row items-center justify-between gap-6 transition-colors duration-500 group-hover:bg-black">
+        <div className="bg-zenith-black rounded-t-[2.5rem] p-8 flex flex-wrap items-center justify-center sm:justify-between gap-6 transition-colors duration-500 group-hover:bg-black">
           <div className="flex items-center gap-6">
             <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white/10 transition-colors">
               <FacebookIcon className="w-10 h-10 text-white" />
@@ -407,7 +410,7 @@ const FacebookEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
 
           <div className="w-full p-4 flex justify-center">
             <div
-              className="fb-page w-full max-w-full"
+              className="fb-page w-full max-w-[500px]"
               data-href={SOCIAL_CONFIG.facebook.url}
               data-tabs="timeline"
               data-width="700"
@@ -477,11 +480,11 @@ const SocialMediaHubLive: FC = () => {
 
         {isVisible && (
           <div className="space-y-16">
-            <div className="flex flex-col lg:flex-row gap-10">
-              <div className="w-full lg:w-[700px] xl:w-[750px] lg:flex-shrink-0">
+            <div className="flex flex-col xl:flex-row gap-10">
+              <div className="w-full min-w-0 xl:flex-[7]">
                 <FacebookEmbed isActive={true} />
               </div>
-              <div className="w-full lg:flex-1">
+              <div className="w-full min-w-0 xl:flex-[5]">
                 <TikTokEmbed isActive={true} />
               </div>
             </div>

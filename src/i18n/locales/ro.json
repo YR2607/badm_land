@@ -7,12 +7,15 @@
     "gallery": "Galerie",
     "contacts": "Contact",
     "news": "Știri",
-    "languageSelect": "Selectare limbă"
+    "languageSelect": "Selectare limbă",
+    "openMenu": "Deschide meniul",
+    "closeMenu": "Închide meniul"
   },
   "hero": {
     "title": "ALTIUS",
     "scrollDown": "Derulează în jos",
-    "seoH1": "Club de badminton Altius Chișinău — antrenamente profesionale de badminton pentru copii și adulți, secție de badminton în Chișinău"
+    "kicker": "Club de badminton în Chișinău",
+    "city": "în Chișinău"
   },
   "services": {
     "hero": {
@@ -29,7 +32,7 @@
       "questions": {
         "howToSignUp": {
           "q": "Cum să mă înscriu la antrenament?",
-          "a": "Sunați-ne sau completați formularul de pe site. Vom găsi un timp și o sală convenabile pentru dumneavoastră."
+          "a": "Sunați-ne sau scrieți-ne pe email. Vom găsi un timp și o sală convenabile pentru dumneavoastră."
         },
         "trialSession": {
           "q": "Există o sesiune de probă?",
@@ -50,7 +53,7 @@
   },
   "about": {
     "hero": {
-      "subtitle": "Antrenament profesional de badminton în Chișinău din 2010"
+      "subtitle": "Antrenament profesional de badminton în Chișinău din 2023"
     },
     "team": {
       "title": "Echipa Noastră",
@@ -175,6 +178,10 @@
       "phone": "Telefon",
       "email": "Email",
       "openMap": "Deschide harta"
+    },
+    "list": {
+      "title": "Alege sala",
+      "subtitle": "Grupe pentru copii și adulți"
     }
   },
   "gallery": {
@@ -291,7 +298,8 @@
     "noContent": "Conținut indisponibil",
     "tiktokLabel": "TikTok",
     "facebookLabel": "Facebook",
-    "close": "Închide"
+    "close": "Închide",
+    "youtubeViewAll": "Vezi toate videoclipurile"
   },
   "breadcrumbs": {
     "navigation": "Navigare breadcrumbs",

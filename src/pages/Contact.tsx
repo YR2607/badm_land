@@ -5,6 +5,7 @@ import { addCmsDevMarkers } from '../utils/cmsDevMarker';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
+import { canonicalUrl } from '../lib/seo';
 import InnerHero from '../components/InnerHero';
 
 const Contact: FC = () => {
@@ -56,7 +57,7 @@ const Contact: FC = () => {
           "@context": "https://schema.org",
           "@type": "SportsActivityLocation",
           "name": "Altius Badminton Club",
-          "url": "https://altius.md/contact",
+          "url": canonicalUrl('/contact', i18n.language),
           ...((contactCms?.contacts || []).find(c => c.type === 'phone')?.value && {
             "telephone": (contactCms?.contacts || []).find(c => c.type === 'phone')?.value
           }),
@@ -144,7 +145,7 @@ const Contact: FC = () => {
                       )}
                     </div>
 
-                    <h3 className="text-xl md:text-3xl font-black text-zenith-black mb-2 uppercase tracking-tight group-hover:text-zenith-crimson transition-colors break-words [overflow-wrap:anywhere]">{g.name}</h3>
+                    <h3 className="text-xl md:text-3xl font-black text-zenith-black mb-2 uppercase tracking-tight group-hover:text-zenith-crimson transition-colors break-words">{g.name}</h3>
                     {(g.hasChildren || g.hasAdults) && (
                       <div className="flex flex-wrap gap-2 mb-8">
                         {g.hasChildren && <span className="text-[10px] font-black text-zenith-crimson uppercase tracking-widest">{t('gyms.tags.children')}</span>}

@@ -85,6 +85,8 @@ const Footer: React.FC = () => {
                   { path: '/', label: t('navigation.home') },
                   { path: '/about', label: t('navigation.about') },
                   { path: '/services', label: t('navigation.services') },
+                  { path: '/gyms', label: t('navigation.gyms') },
+                  { path: '/gallery', label: t('navigation.gallery') },
                   { path: '/blog', label: t('navigation.news') },
                   { path: '/contact', label: t('navigation.contacts') }
                 ].map((link) => (

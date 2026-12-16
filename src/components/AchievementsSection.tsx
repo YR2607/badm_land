@@ -51,7 +51,7 @@ const AchievementsSection = ({ cmsData }: AchievementsSectionProps) => {
           <h2 className="text-8xl md:text-[12rem] font-black font-display leading-[0.8] tracking-tighter uppercase text-zenith-black opacity-10 absolute -top-10 left-0 pointer-events-none select-none">
             {t('home.achievements.decorative', 'IMPACT')}
           </h2>
-          <h2 className="text-4xl md:text-8xl font-black font-display leading-tight-impact tracking-tighter uppercase text-zenith-black relative z-10 break-words [overflow-wrap:anywhere]">
+          <h2 className="text-4xl md:text-8xl font-black font-display leading-tight-impact tracking-tighter uppercase text-zenith-black relative z-10 break-words">
             {cmsData?.title || t('home.achievements.title', 'Наши достижения')}
           </h2>
           <div className="w-32 h-4 bg-zenith-crimson mt-8" />
@@ -73,7 +73,7 @@ const AchievementsSection = ({ cmsData }: AchievementsSectionProps) => {
               </div>
 
               <div>
-                <div className="text-5xl md:text-7xl font-black font-display tracking-tighter mb-4 leading-none break-words [overflow-wrap:anywhere]">
+                <div className="text-5xl md:text-7xl font-black font-display tracking-tighter mb-4 leading-none break-words">
                   {item.count}
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tight mb-4">
@@ -92,7 +92,7 @@ const AchievementsSection = ({ cmsData }: AchievementsSectionProps) => {
           className="mt-6 bento-card bg-zenith-black text-white p-12 md:p-20 flex flex-col md:flex-row items-center justify-between gap-12"
         >
           <div className="max-w-2xl">
-            <h3 className="text-3xl md:text-5xl font-black font-display uppercase tracking-tight leading-none mb-8 break-words [overflow-wrap:anywhere]">
+            <h3 className="text-3xl md:text-5xl font-black font-display uppercase tracking-tight leading-none mb-8 break-words">
               {t('home.achievements.timeline.title', 'История успеха')}
             </h3>
             <p className="text-xl md:text-2xl opacity-70 font-medium leading-relaxed">

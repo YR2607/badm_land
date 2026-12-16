@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import InnerHero from '../components/InnerHero';
 import JsonLd from '../components/JsonLd';
+import { canonicalUrl } from '../lib/seo';
 import { NewsCardSkeleton } from '../components/Skeletons';
 
 type BwfItem = { title: string; href: string; img?: string; preview?: string; date?: string };
@@ -232,7 +233,7 @@ const Blog: FC = () => {
         "@context": "https://schema.org",
         "@type": "Blog",
         "name": "Altius News",
-        "url": "https://altius.md/blog",
+        "url": canonicalUrl('/blog', i18n.language),
         "publisher": {
           "@type": "Organization",
           "name": "Altius Badminton Club",

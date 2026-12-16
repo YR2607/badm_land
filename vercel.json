@@ -8,13 +8,28 @@
   },
   "redirects": [
     {
+      "source": "/:lang(ro|ru|en)/gyms/:old(malaya-malian-24|31-avgusta-1989|ion-creanga-1)",
+      "destination": "/:lang/gyms",
+      "permanent": true
+    },
+    {
+      "source": "/gyms/:old(malaya-malian-24|31-avgusta-1989|ion-creanga-1)",
+      "destination": "/ro/gyms",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/ro",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.altius.md" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.altius.md"
+        }
+      ],
       "destination": "https://altius.md/:path*",
       "permanent": true
     },
@@ -65,14 +80,65 @@
     }
   ],
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/static/:path*", "destination": "/admin/static/:path*" },
-    { "source": "/vendor/:path*", "destination": "/admin/vendor/:path*" },
-    { "source": "/manifest.webmanifest", "destination": "/admin/manifest.webmanifest" },
-    { "source": "/favicon.ico", "destination": "/admin/favicon.ico" },
-    { "source": "/favicon.svg", "destination": "/admin/favicon.svg" },
-    { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/admin/:path*", "destination": "/admin/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/static/:path*",
+      "destination": "/admin/static/:path*"
+    },
+    {
+      "source": "/vendor/:path*",
+      "destination": "/admin/vendor/:path*"
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "destination": "/admin/manifest.webmanifest"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/admin/favicon.ico"
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "/admin/favicon.svg"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/admin/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }

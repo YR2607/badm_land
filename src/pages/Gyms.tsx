@@ -1,13 +1,14 @@
 import { useState, useEffect, type FC } from 'react';
 import LocalizedLink from '../components/LocalizedLink';
 import { ArrowRight } from 'lucide-react';
-import { fetchGyms, type CmsGym, fetchGymsHero, type CmsHero, fetchGymsPageLabels, type CmsGymsPageLabels } from '../lib/cms';
+import { fetchGyms, type CmsGym, fetchGymsHero, type CmsHero, fetchGymsPageLabels, type CmsGymsPageLabels, sized } from '../lib/cms';
 import { addCmsDevMarkers } from '../utils/cmsDevMarker';
 import { useTranslation } from 'react-i18next';
 import { GymCardSkeleton } from '../components/Skeletons';
 import InnerHero from '../components/InnerHero';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
+import { canonicalUrl } from '../lib/seo';
 
 const Gyms: FC = () => {
   const { t, i18n } = useTranslation();
@@ -109,7 +110,7 @@ const Gyms: FC = () => {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": `Altius — ${t('navigation.gyms')}`,
-        "url": "https://altius.md/gyms",
+        "url": canonicalUrl('/gyms', i18n.language),
         "description": t('gyms.hero.subtitle', 'Современные залы с профессиональным оборудованием'),
         "isPartOf": {
           "@type": "WebSite",
@@ -172,7 +173,8 @@ const Gyms: FC = () => {
 
                     <div className="relative h-64 overflow-hidden">
                       <img
-                        src={gym.heroImage || gym.gallery?.[0] || '/images/gym-placeholder.jpg'}
+                        src={sized(gym.heroImage || gym.gallery?.[0] || '/altLGOO.jpg', 900)}
+                        loading="lazy"
                         alt={gym.name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />

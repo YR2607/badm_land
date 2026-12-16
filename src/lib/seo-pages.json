@@ -1,0 +1,134 @@
+{
+  "ro": {
+    "": {
+      "title": "Altius — Club de Badminton Chișinău | Antrenamente profesionale",
+      "desc": "Club de badminton Altius în Chișinău. Antrenamente pentru copii și adulți, sesiuni individuale și de grup, participare la turnee. Din 2023.",
+      "h1": "Club de Badminton Altius Chișinău",
+      "body": "Antrenamente profesionale de badminton pentru copii și adulți în Chișinău. Sesțiuni individuale și de grup, pregătire pentru competiții, participare la turnee. Din 2023, peste 500 de elevi."
+    },
+    "/about": {
+      "title": "Despre clubul de badminton Altius | Chișinău, din 2023",
+      "desc": "Antrenament profesional de badminton în Chișinău din 2023. Peste 500 de elevi, antrenori experimentați, rezultate la competiții.",
+      "h1": "Despre Clubul Altius",
+      "body": "Dezvoltăm badmintonul în Moldova din 2023. Peste 500 de elevi, antrenori experimentați, rezultate la competiții naționale și internaționale."
+    },
+    "/services": {
+      "title": "Servicii — Antrenamente de Badminton | Altius",
+      "desc": "Antrenamente de grup și individuale de badminton în Chișinău. Programe pentru copii și adulți, pregătire pentru competiții.",
+      "h1": "Servicii — Antrenamente de Badminton",
+      "body": "Antrenamente de grup și individuale de badminton în Chișinău. Programe pentru copii și adulți, pregătire pentru competiții. Alegeți formatul potrivit pentru a vă atinge obiectivele."
+    },
+    "/gyms": {
+      "title": "Săli de badminton în Chișinău | Altius — 3 locații",
+      "desc": "3 săli moderne cu echipament profesional în diferite cartiere ale Chișinăului.",
+      "h1": "Sălile Noastre",
+      "body": "3 săli moderne cu echipament profesional în diferite cartiere ale Chișinăului. Fiecare sală oferă condiții optime pentru antrenamente de badminton la toate nivelurile."
+    },
+    "/gallery": {
+      "title": "Galerie foto și video | Clubul de badminton Altius",
+      "desc": "Fotografii și videoclipuri din sălile de badminton Altius, turnee și evenimente.",
+      "h1": "Galerie",
+      "body": "Fotografii ale clubului nostru, antrenori, antrenamente și turnee. Videoclipuri din sălile de badminton Altius și evenimentele la care participăm."
+    },
+    "/blog": {
+      "title": "Știri și evenimente badminton | Clubul Altius Chișinău",
+      "desc": "Ultimele știri de la clubul nostru și evenimentele mondiale de badminton.",
+      "h1": "Știri",
+      "body": "Urmăriți ultimele știri de la clubul nostru și evenimentele mondiale de badminton. Articole despre turnee, antrenori, elevi și realizările clubului Altius."
+    },
+    "/contact": {
+      "title": "Contact — înscrie-te la antrenamente | Altius Chișinău",
+      "desc": "Sunați, scrieți sau vizitați-ne la oricare dintre sălile noastre din Chișinău.",
+      "h1": "Contact",
+      "body": "Sunați, scrieți sau vizitați-ne la oricare dintre sălile noastre din Chișinău. Telefon: +373 69 509 892. Adresă: str. Ion Creangă 1/2, Chișinău."
+    }
+  },
+  "ru": {
+    "": {
+      "title": "Altius — Бадминтонный клуб Кишинёв | Профессиональные тренировки",
+      "desc": "Профессиональный бадминтонный клуб Altius в Кишиневе. Тренировки для детей и взрослых, индивидуальные и групповые занятия, участие в турнирах. С 2023 года.",
+      "h1": "Бадминтонный клуб Altius Кишинев",
+      "body": "Профессиональные тренировки по бадминтону для детей и взрослых в Кишиневе. Индивидуальные и групповые занятия, подготовка к соревнованиям, участие в турнирах. С 2023 года, 500+ учеников."
+    },
+    "/about": {
+      "title": "О бадминтонном клубе Altius | Кишинёв, с 2023 года",
+      "desc": "Мы развиваем бадминтон в Молдове с 2023 года. Более 500 учеников, опытные тренеры, результаты на соревнованиях.",
+      "h1": "О клубе Altius",
+      "body": "Мы развиваем бадминтон в Молдове с 2023 года. Более 500 учеников, опытные тренеры, результаты на национальных и международных соревнованиях."
+    },
+    "/services": {
+      "title": "Услуги — Тренировки по бадминтону | Altius",
+      "desc": "Групповые и индивидуальные тренировки по бадминтону в Кишиневе. Программы для детей и взрослых, подготовка к соревнованиям.",
+      "h1": "Услуги — Тренировки по бадминтону",
+      "body": "Групповые и индивидуальные тренировки по бадминтону в Кишиневе. Программы для детей и взрослых, подготовка к соревнованиям. От начинающих до профессионалов — у нас есть программа для каждого."
+    },
+    "/gyms": {
+      "title": "Залы для бадминтона в Кишинёве | Altius — 3 локации",
+      "desc": "3 современных зала с профессиональным оборудованием в разных районах Кишинева.",
+      "h1": "Наши залы",
+      "body": "3 современных зала с профессиональным оборудованием в разных районах Кишинева. Каждый зал предлагает оптимальные условия для тренировок по бадминтону на любом уровне."
+    },
+    "/gallery": {
+      "title": "Фото и видео галерея | Бадминтонный клуб Altius",
+      "desc": "Фотографии и видео из залов бадминтона Altius, турниров и мероприятий.",
+      "h1": "Галерея",
+      "body": "Фотографии нашего клуба, тренеров, тренировок и турниров. Видео из залов бадминтона Altius и мероприятий, в которых мы участвуем."
+    },
+    "/blog": {
+      "title": "Новости и события бадминтона | Клуб Altius Кишинёв",
+      "desc": "Следите за последними новостями нашего клуба и мировыми событиями в бадминтоне.",
+      "h1": "Новости",
+      "body": "Следите за последними новостями нашего клуба и мировыми событиями в бадминтоне. Статьи о турнирах, тренерах, учениках и достижениях клуба Altius."
+    },
+    "/contact": {
+      "title": "Контакты — запись на тренировки | Altius Кишинёв",
+      "desc": "Звоните, пишите или посетите нас в любом из наших залов в Кишиневе.",
+      "h1": "Контакты",
+      "body": "Позвоните, напишите или приходите к нам в любой из наших залов в Кишиневе. Телефон: +373 69 509 892. Адрес: str. Ion Creangă 1/2, Chișinău."
+    }
+  },
+  "en": {
+    "": {
+      "title": "Altius — Badminton Club in Chisinau | Professional Training",
+      "desc": "Professional badminton club Altius in Chisinau. Training for children and adults, individual and group sessions, tournament participation. Since 2023.",
+      "h1": "Altius Badminton Club Chisinau",
+      "body": "Professional badminton training for children and adults in Chisinau. Individual and group sessions, competition preparation, tournament participation. Since 2023, with 500+ students."
+    },
+    "/about": {
+      "title": "About Altius Badminton Club | Chișinău, since 2023",
+      "desc": "We have been developing badminton in Moldova since 2023. Over 500 students, experienced coaches, competition results.",
+      "h1": "About Club Altius",
+      "body": "We have been developing badminton in Moldova since 2023. Over 500 students, experienced coaches, results at national and international competitions."
+    },
+    "/services": {
+      "title": "Services — Badminton Training | Altius",
+      "desc": "Group and individual badminton training in Chisinau. Programs for children and adults, competition preparation.",
+      "h1": "Services — Badminton Training",
+      "body": "Group and individual badminton training in Chisinau. Programs for children and adults, competition preparation. From beginners to professionals — we have a program for everyone."
+    },
+    "/gyms": {
+      "title": "Badminton gyms in Chișinău | Altius — 3 locations",
+      "desc": "3 modern facilities with professional equipment in different districts of Chisinau.",
+      "h1": "Our Gyms",
+      "body": "3 modern facilities with professional equipment in different districts of Chisinau. Each gym offers optimal conditions for badminton training at all levels."
+    },
+    "/gallery": {
+      "title": "Photo and video gallery | Altius Badminton Club",
+      "desc": "Photos and videos from Altius badminton gyms, tournaments and events.",
+      "h1": "Gallery",
+      "body": "Photos of our club, coaches, training and tournaments. Videos from Altius badminton gyms and events we participate in."
+    },
+    "/blog": {
+      "title": "Badminton news and events | Altius Club Chișinău",
+      "desc": "Follow the latest news from our club and world badminton events.",
+      "h1": "News",
+      "body": "Follow the latest news from our club and world badminton events. Articles about tournaments, coaches, students and achievements of Club Altius."
+    },
+    "/contact": {
+      "title": "Contact — join badminton training | Altius Chișinău",
+      "desc": "Call, write or visit us at any of our gyms in Chisinau.",
+      "h1": "Contact",
+      "body": "Call, write or visit us at any of our gyms in Chisinau. Phone: +373 69 509 892. Address: str. Ion Creangă 1/2, Chișinău."
+    }
+  }
+}

@@ -1,0 +1,159 @@
+name: SEO Audit
+
+on:
+  pull_request:
+    branches: [main, redesign]
+  push:
+    branches: [main, redesign]
+  schedule:
+    # Weekly audit: Mondays 06:00 UTC
+    - cron: '0 6 * * 1'
+  workflow_dispatch: {}
+
+env:
+  VITE_SANITY_PROJECT_ID: ${{ vars.VITE_SANITY_PROJECT_ID }}
+  VITE_SANITY_DATASET: ${{ vars.VITE_SANITY_DATASET || 'production' }}
+
+jobs:
+  build-and-validate:
+    name: Build + SEO validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build (vite + prerender + sitemap + llms + seo validation)
+        run: npm run build
+        # npm run build fails the job only when seo-validate finds CRITICAL issues
+
+      - name: Upload SEO report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-report
+          path: dist/seo-report.json
+          if-no-files-found: warn
+
+      - name: Print SEO report summary
+        if: always()
+        run: |
+          if [ -f dist/seo-report.json ]; then
+            node -e "
+              const r = require('./dist/seo-report.json');
+              console.log('pages:', r.pages, '| sitemap URLs:', r.sitemapUrls);
+              console.log('counts:', JSON.stringify(r.counts));
+              for (const f of r.findings.slice(0, 60)) {
+                console.log('[' + f.severity + ']', f.message, f.file ? '(' + f.file + ')' : '');
+              }
+            "
+          else
+            echo 'no seo-report.json produced'
+          fi
+
+      - name: Broken internal link check (linkinator)
+        if: success()
+        run: |
+          npx --yes serve@14 dist -l 4199 --no-clipboard &>/tmp/serve.log &
+          SERVE_PID=$!
+          sleep 3
+          # Feed every sitemap URL (rewritten to the local server) so the check
+          # covers all prerendered pages, not just links reachable from /ro.
+          URLS=$(node -e "
+            const fs = require('fs');
+            const xml = fs.readFileSync('dist/sitemap.xml', 'utf8');
+            const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+              .map(m => m[1])
+              .filter(u => !/\.(jpg|jpeg|png|webp|mp4|webm)(\?|$)/i.test(u));
+            console.log(urls.map(u => u.replace('https://altius.md', 'http://localhost:4199')).join(' '));
+          ")
+          npx --yes linkinator $URLS \
+            --skip "^(?!http://localhost:4199)" \
+            --skip "/admin" \
+            --url-rewrite-search "https://altius.md" \
+            --url-rewrite-replace "http://localhost:4199" \
+            --timeout 10000 \
+            --format json > /tmp/links.json || true
+          kill $SERVE_PID 2>/dev/null || true
+          node -e "
+            const rows = require('/tmp/links.json');
+            const links = Array.isArray(rows) ? rows : rows.links || [];
+            const broken = links.filter(l => l.state === 'BROKEN');
+            console.log('links scanned:', links.length, '| broken:', broken.length);
+            for (const b of broken.slice(0, 30)) console.log(' ', b.url, 'status:', b.status);
+            if (broken.length > 0) process.exit(1);
+          "
+        # Fails the job on genuinely broken internal links (4xx/5xx on our own pages)
+
+      - name: Static SEO/GEO crawl of build output (booltools, advisory)
+        if: success()
+        uses: booltools/booltools-seo-crawler@v0
+        continue-on-error: true
+        with:
+          mode: static
+          dir: ./dist
+          fail-on: critical
+          exclude-urls: /admin/*
+
+      - name: Lighthouse audit (advisory, non-blocking)
+        if: success()
+        run: |
+          npx --yes serve@14 dist -l 4198 --no-clipboard &>/tmp/serve-lh.log &
+          sleep 2
+          mkdir -p lighthouse-results
+          for path in /ro /ro/services /ro/blog /ro/contact; do
+            name=$(echo "$path" | tr '/' '_')
+            npx --yes lighthouse@12 "http://localhost:4198$path" \
+              --preset=desktop \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json --output-path="lighthouse-results/${name}.json" \
+              --chrome-flags="--headless --no-sandbox" \
+              --quiet || echo "lighthouse failed for $path (non-blocking)"
+          done
+          node -e "
+            const fs = require('fs');
+            for (const f of fs.readdirSync('lighthouse-results')) {
+              try {
+                const r = JSON.parse(fs.readFileSync('lighthouse-results/' + f));
+                const c = r.categories;
+                console.log(f,
+                  '| perf:', Math.round((c.performance && c.performance.score || 0) * 100),
+                  '| seo:', Math.round((c.seo && c.seo.score || 0) * 100),
+                  '| a11y:', Math.round((c.accessibility && c.accessibility.score || 0) * 100),
+                  '| bp:', Math.round((c['best-practices'] && c['best-practices'].score || 0) * 100));
+              } catch (e) {}
+            }
+          " | tee lighthouse-results/summary.txt || true
+
+      - name: Upload Lighthouse results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-results
+          path: lighthouse-results/
+          if-no-files-found: ignore
+
+  weekly-crawl:
+    name: Weekly production crawl (booltools SEO crawler)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crawl production site
+        uses: booltools/booltools-seo-crawler@v0
+        with:
+          mode: full
+          url: https://altius.md
+          max-pages: 100
+          fail-on: critical
+        # Advisory on scheduled runs: external service flakiness must not block main.
+        continue-on-error: true
