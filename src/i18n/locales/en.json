@@ -12,7 +12,8 @@
   "hero": {
     "title": "ALTIUS",
     "scrollDown": "Scroll down",
-    "kicker": "Badminton club in Chisinau"
+    "kicker": "Badminton club in Chisinau",
+    "city": "in Chisinau"
   },
   "services": {
     "hero": {
