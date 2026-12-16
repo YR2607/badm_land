@@ -22,14 +22,14 @@ function buildLlms(gyms) {
 
   return `# Altius Badminton Club
 
-> Professional badminton club in Chișinău, Moldova. Training for children and adults, individual and group sessions, and competition preparation. Operating since 2010.
+> Professional badminton club in Chișinău, Moldova. Training for children and adults, individual and group sessions, and competition preparation. Operating since 2023.
 
 ## Key facts
 - Location: Chișinău, Moldova
 - Phone: +37369509892
 - Email: info@altius.md
 - Languages: Romanian, Russian, English
-- Founded: 2010
+- Founded: 2023
 - Students: 500+
 - Training formats: group, individual, competition preparation
 
