@@ -400,7 +400,7 @@ const Gallery: FC = () => {
 
                                 {/* Card content */}
                                 <div className="p-6">
-                                  <h3 className="text-xl font-black font-display text-zenith-black group-hover:text-zenith-crimson transition-colors uppercase tracking-tight mb-3 leading-tight break-words [overflow-wrap:anywhere]">
+                                  <h3 className="text-xl font-black font-display text-zenith-black group-hover:text-zenith-crimson transition-colors uppercase tracking-tight mb-3 leading-tight break-words">
                                     {cat.name}
                                   </h3>
                                   {cat.tags && cat.tags.length > 0 && (

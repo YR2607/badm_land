@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import LocalizedLink from '../components/LocalizedLink'
 import { useTranslation } from 'react-i18next'
 import { MapPin, Phone, Mail, ArrowLeft, Clock, CheckCircle } from 'lucide-react'
-import { fetchGymBySlug, type CmsGym } from '../lib/cms'
+import { fetchGymBySlug, sized, type CmsGym } from '../lib/cms'
 import { addCmsDevMarkers } from '../utils/cmsDevMarker'
 import Breadcrumbs from '../components/Breadcrumbs'
 import SEO from '../components/SEO'
@@ -100,11 +100,11 @@ const GymDetail: FC = () => {
       <section className="py-12 md:py-20 px-4">
         <div className="max-w-[1600px] mx-auto">
           {/* Gym Header Section */}
-          <div className="relative h-[450px] md:h-[600px] rounded-[3.5rem] overflow-hidden shadow-2xl border-2 border-white mb-16">
+          <div className="relative min-h-[450px] md:min-h-[600px] flex flex-col justify-end rounded-[3.5rem] overflow-hidden shadow-2xl border-2 border-white mb-16">
             <img
               src={gym.heroImage || gym.gallery?.[0] || '/images/gym-placeholder.jpg'}
               alt={gym.name}
-              className="w-full h-full object-cover transition-transform duration-1000"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-zenith-black via-zenith-black/30 to-transparent" />
 
@@ -118,14 +118,14 @@ const GymDetail: FC = () => {
               </LocalizedLink>
             </div>
 
-            <div className="absolute bottom-12 left-10 right-10 md:bottom-20 md:left-16 md:right-16 text-white z-20">
+            <div className="relative px-6 pt-32 pb-10 md:px-16 md:pb-20 text-white z-20">
               <div>
                 {gym.badge && (
                   <div className="inline-block px-6 py-2 rounded-full bg-zenith-crimson text-[10px] font-black uppercase tracking-[0.2em] mb-8 shadow-[0_0_20px_rgba(220,38,38,0.5)]">
                     {gym.badge}
                   </div>
                 )}
-                <h1 className="text-5xl md:text-8xl font-black font-display uppercase tracking-tighter leading-none mb-6 text-white drop-shadow-2xl">
+                <h1 className="text-3xl md:text-8xl font-black font-display uppercase tracking-tighter leading-none mb-6 text-white drop-shadow-2xl">
                   {gym.name}
                 </h1>
                 {gym.description && (
@@ -211,12 +211,15 @@ const GymDetail: FC = () => {
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {gym.gallery.map((src, idx) => (
-                      <div
+                      <a
                         key={idx}
-                        className="aspect-[4/5] bg-gray-100 rounded-[2rem] overflow-hidden shadow-lg border-2 border-transparent hover:border-zenith-crimson transition-all hover:scale-[1.03]"
+                        href={src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block aspect-[4/5] bg-gray-100 rounded-[2rem] overflow-hidden shadow-lg border-2 border-transparent hover:border-zenith-crimson transition-all hover:scale-[1.03]"
                       >
-                        <img src={src} alt={`${gym.name} ${idx + 1}`} className="w-full h-full object-cover" />
-                      </div>
+                        <img src={sized(src, 600)} loading="lazy" alt={`${gym.name} ${idx + 1}`} className="w-full h-full object-cover" />
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -306,7 +309,7 @@ const GymDetail: FC = () => {
                       <div key={i} className="flex items-center gap-5 p-5 bg-gray-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all border border-transparent hover:border-gray-100 group">
                         {tr.photo ? (
                           <img
-                            src={tr.photo}
+                            src={sized(tr.photo, 200)}
                             alt={tr.name}
                             className="w-16 h-16 rounded-2xl object-cover shadow-lg group-hover:scale-110 transition-transform duration-500"
                           />

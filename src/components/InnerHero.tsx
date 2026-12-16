@@ -9,7 +9,7 @@ interface InnerHeroProps {
 
 const InnerHero: FC<InnerHeroProps> = ({ title, subtitle, children }) => {
     return (
-        <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 bg-zenith-black overflow-hidden">
+        <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 md:min-h-[44rem] bg-zenith-black overflow-hidden">
             {/* Decorative SVG Badminton Court Background */}
             <div className="absolute inset-0 opacity-10">
                 <svg viewBox="0 0 1200 600" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
@@ -43,7 +43,7 @@ const InnerHero: FC<InnerHeroProps> = ({ title, subtitle, children }) => {
                                 {subtitle}
                             </span>
                         )}
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-black font-display leading-[0.85] tracking-tighter uppercase text-white mb-4 break-words [overflow-wrap:anywhere]">
+                        <h1 className="text-[clamp(2.25rem,10vw,3rem)] md:text-7xl font-black font-display leading-[0.85] tracking-tighter uppercase text-white mb-4 break-words">
                             {title}
                         </h1>
                     </div>

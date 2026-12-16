@@ -290,7 +290,7 @@ const YouTubeEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
                     className="group/video relative aspect-video rounded-[2rem] overflow-hidden bg-gray-100 hover:scale-[1.05] transition-all duration-500 shadow-xl hover:shadow-2xl text-left"
                   >
                     <img
-                      src={video.thumbnail}
+                      src={video.thumbnail.replace('maxresdefault', 'hqdefault')}
                       alt={video.title}
                       loading="lazy"
                       decoding="async"
@@ -352,7 +352,7 @@ const FacebookEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
 
       const script = document.createElement('script')
       script.id = 'facebook-jssdk'
-      script.src = 'https://connect.facebook.net/ru_RU/sdk.js#xfbml=1&version=v18.0'
+      script.src = `https://connect.facebook.net/${{ ro: 'ro_RO', ru: 'ru_RU', en: 'en_US' }[document.documentElement.lang] || 'ro_RO'}/sdk.js#xfbml=1&version=v18.0`
       script.async = true
       script.defer = true
       script.crossOrigin = 'anonymous'

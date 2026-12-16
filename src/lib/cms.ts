@@ -6,14 +6,35 @@ const groq = String.raw;
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID as string | undefined;
 const dataset = import.meta.env.VITE_SANITY_DATASET as string | undefined;
 const apiVersion = import.meta.env.VITE_SANITY_API_VERSION as string | undefined;
-const useCdn = false; // Отключаем CDN для получения свежих данных
+const useCdn = true; // Sanity purges its CDN on publish
+
+// Sanity serves originals unless asked: cap the width and let it pick WebP/AVIF.
+function optimizeImages(value: any): any {
+  if (typeof value === 'string') {
+    return value.startsWith('https://cdn.sanity.io/images/') && !value.includes('?')
+      ? `${value}?w=1600&fit=max&auto=format&q=75`
+      : value;
+  }
+  if (Array.isArray(value)) return value.map(optimizeImages);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, optimizeImages(v)]));
+  }
+  return value;
+}
+
+/** Smaller variant of an optimized Sanity image, for cards and thumbnails. */
+export const sized = (url: string, width: number) => url.replace('?w=1600&', `?w=${width}&`);
 
 // Lazy-load @sanity/client to keep it out of the initial bundle
 let _client: any = null;
 async function getClient() {
   if (_client) return _client;
   const { createClient } = await import('@sanity/client');
-  _client = createClient({ projectId, dataset, apiVersion, useCdn });
+  const client = createClient({ projectId, dataset, apiVersion, useCdn });
+  _client = {
+    fetch: async (query: string, params: Record<string, unknown> = {}) =>
+      optimizeImages(await client.fetch(query, params)),
+  };
   return _client;
 }
 

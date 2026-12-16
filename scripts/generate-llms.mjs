@@ -12,7 +12,7 @@ function pageUrl(lang, path) {
 
 function buildLlms(gyms) {
   const gymLines = gyms.length
-    ? gyms.map((gym, index) => `${index + 1}. ${gym.name} — ${gym.address || 'Chișinău'} — ${gym.phone || '+37369509892'}`).join('\n')
+    ? gyms.map((gym, index) => `${index + 1}. ${localizedField(gym, 'name', 'en')} — ${gym.address || 'Chișinău'} — ${gym.phone || '+37369509892'}`).join('\n')
     : '- See https://altius.md/ro/gyms';
 
   const pageLines = CORE_PAGES.map((path) => {
@@ -82,7 +82,7 @@ function buildLlmsFull(gyms, posts) {
     sections.push('# Gyms\n');
     for (const gym of gyms) {
       const description = localizedField(gym, 'description', 'ro') || gym.description || '';
-      sections.push(`## ${gym.name}\nURL: ${pageUrl('ro', `/gyms/${gym.slug}`)}\nAddress: ${gym.address || 'Chișinău'}\nPhone: ${gym.phone || '+37369509892'}\n\n${description}\n`);
+      sections.push(`## ${localizedField(gym, 'name', 'ro')}\nURL: ${pageUrl('ro', `/gyms/${gym.slug}`)}\nAddress: ${gym.address || 'Chișinău'}\nPhone: ${gym.phone || '+37369509892'}\n\n${description}\n`);
     }
   }
 

@@ -117,6 +117,19 @@ function schemasFor({ lang, pagePath, canonical, title, desc, image, overrides }
     }));
   }
 
+  if (pagePath === '/services') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      inLanguage: lang,
+      mainEntity: faqFor(lang).map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
+
   const breadcrumbs = breadcrumbFor(lang, pagePath, overrides.h1 || title);
   if (breadcrumbs) schemas.push(breadcrumbs);
   return schemas;
@@ -124,6 +137,37 @@ function schemasFor({ lang, pagePath, canonical, title, desc, image, overrides }
 
 function replaceMeta(html, pattern, replacement) {
   return html.replace(pattern, replacement);
+}
+
+const LOCALES = Object.fromEntries(LANGS.map((lang) => [
+  lang,
+  JSON.parse(readFileSync(join(process.cwd(), `src/i18n/locales/${lang}.json`), 'utf-8')),
+]));
+
+function faqFor(lang) {
+  return Object.values(LOCALES[lang].services?.faq?.questions || {}).filter((item) => item.q && item.a);
+}
+
+// Text for crawlers that don't run JavaScript (most AI crawlers).
+function extraContent(lang, pagePath, gyms) {
+  let html = '';
+  if (['', '/gyms', '/contact'].includes(pagePath) && gyms.length) {
+    const items = gyms.map((gym) => {
+      const description = localizedField(gym, 'description', lang);
+      const details = [gym.address, gym.phone].filter(Boolean).map(escapeHtml).join(' · ');
+      return `      <section>
+        <h2><a href="${canonicalUrl(`/gyms/${gym.slug}`, lang)}">${escapeHtml(localizedField(gym, 'name', lang))}</a></h2>
+        <p>${details}</p>
+        <p>${escapeHtml(description)}</p>
+      </section>`;
+    });
+    html += `\n${items.join('\n')}`;
+  }
+  if (pagePath === '/services') {
+    const faq = faqFor(lang).map((item) => `      <h3>${escapeHtml(item.q)}</h3>\n      <p>${escapeHtml(item.a)}</p>`);
+    html += `\n      <h2>${escapeHtml(LOCALES[lang].services.faq.title)}</h2>\n${faq.join('\n')}`;
+  }
+  return html;
 }
 
 function generate(lang, pagePath, overrides = {}) {
@@ -255,7 +299,7 @@ ${langSwitch}
     <main>
       <h1>${h1}</h1>
       <p>${body}</p>
-${publishedHtml}
+${publishedHtml}${extraContent(lang, pagePath, overrides.gyms || [])}
     </main>
     <footer>
       <ul>
@@ -313,7 +357,7 @@ async function main() {
 
   for (const lang of LANGS) {
     for (const pagePath of CORE_PAGES) {
-      writeRoute(lang, pagePath, generate(lang, pagePath, { gymLinks: gymLinksByLang[lang] }));
+      writeRoute(lang, pagePath, generate(lang, pagePath, { gymLinks: gymLinksByLang[lang], gyms }));
       count++;
     }
   }

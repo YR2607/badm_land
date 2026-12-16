@@ -7,7 +7,9 @@
     "gallery": "Gallery",
     "contacts": "Contacts",
     "news": "News",
-    "languageSelect": "Language Select"
+    "languageSelect": "Language Select",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "title": "ALTIUS",
@@ -33,7 +35,7 @@
           "q": "Do I need my own equipment?"
         },
         "howToSignUp": {
-          "a": "Call us by phone or fill out the form on the website. We will find a convenient time and hall.",
+          "a": "Call us or send us an email. We will find a time and a gym that suit you.",
           "q": "How to sign up for training?"
         },
         "trialSession": {
@@ -176,6 +178,10 @@
       "phone": "Phone",
       "email": "Email",
       "openMap": "Open map"
+    },
+    "list": {
+      "title": "Choose a gym",
+      "subtitle": "Groups for children and adults"
     }
   },
   "gallery": {

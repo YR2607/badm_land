@@ -165,7 +165,7 @@ const Hero = ({ cmsData }: HeroProps) => {
 
         </div>
       </div>
-      <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 text-zenith-black">
+      <div className="hidden md:block absolute bottom-12 left-1/2 transform -translate-x-1/2 text-zenith-black">
         <div className="flex flex-col items-center space-y-4">
           <span className="text-sm font-bold uppercase tracking-[0.4em]">{t('hero.scrollDown', 'Scroll')}</span>
           <div className="w-[2px] h-24 bg-gradient-to-b from-zenith-black to-transparent" />

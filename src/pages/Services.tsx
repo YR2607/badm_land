@@ -131,7 +131,7 @@ const Services: FC = () => {
           <div
             className="text-center"
           >
-            <h2 className="text-4xl md:text-7xl font-black font-display text-zenith-black mb-6 uppercase tracking-tighter break-words [overflow-wrap:anywhere]">{t('services.gyms.title')}</h2>
+            <h2 className="text-4xl md:text-7xl font-black font-display text-zenith-black mb-6 uppercase tracking-tighter break-words">{t('services.gyms.title')}</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-12 font-medium">
               {t('services.gyms.subtitle')}
             </p>
@@ -157,7 +157,7 @@ const Services: FC = () => {
           <div
             className="text-center mb-24"
           >
-            <h2 className="text-4xl md:text-6xl font-black font-display text-zenith-black mb-6 uppercase tracking-tighter leading-none break-words [overflow-wrap:anywhere]">{t('services.faq.title')}</h2>
+            <h2 className="text-4xl md:text-6xl font-black font-display text-zenith-black mb-6 uppercase tracking-tighter leading-none break-words">{t('services.faq.title')}</h2>
             <div className="w-24 h-2 bg-zenith-crimson mx-auto mb-8 rounded-full" />
             <p className="text-xl text-gray-500 font-bold uppercase tracking-widest">{t('services.faq.subtitle')}</p>
           </div>
@@ -202,7 +202,7 @@ const Services: FC = () => {
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h2
-            className="text-4xl md:text-6xl font-black font-display mb-8 uppercase tracking-tighter break-words [overflow-wrap:anywhere]"
+            className="text-4xl md:text-6xl font-black font-display mb-8 uppercase tracking-tighter break-words"
           >
             {t('services.cta.title')}
           </h2>
