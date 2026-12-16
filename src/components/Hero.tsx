@@ -132,10 +132,10 @@ const Hero = ({ cmsData }: HeroProps) => {
             className="text-7xl md:text-[8rem] lg:text-[12rem] font-extrabold font-display leading-[0.85] mb-8 tracking-tighter uppercase text-white drop-shadow-2xl"
           >
             {cmsData?.title || t('hero.title', 'ALTIUS')}
+            <span className="block mt-6 text-sm md:text-xl font-bold tracking-widest leading-snug normal-case">
+              {t('hero.kicker')}
+            </span>
           </h1>
-          <p className="sr-only">
-            {t('hero.seoH1', 'Бадминтонный клуб Altius в Кишиневе — профессиональные тренировки по бадминтону для детей и взрослых, секция бадминтона в Кишиневе')}
-          </p>
           {cmsData?.subtitle && (
             <div className="mb-8">
               <div className="inline-block px-8 py-4 bg-zenith-crimson text-white text-2xl md:text-3xl lg:text-5xl font-extrabold font-display uppercase tracking-tight transform -skew-x-12">

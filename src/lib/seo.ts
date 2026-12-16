@@ -1,3 +1,5 @@
+import pages from './seo-pages.json';
+
 export const SITE_URL = 'https://altius.md';
 export const SITE_NAME = 'Altius Badminton Club';
 export const DEFAULT_LANG = 'ro';
@@ -70,6 +72,13 @@ export function langFromPath(pathname: string): SupportedLang | null {
 export function localizedPath(pathWithoutLang: string, lang: SupportedLang): string {
   const clean = stripLangPrefix(pathWithoutLang);
   return clean === '/' ? `/${lang}` : `/${lang}${clean}`;
+}
+
+/** Title/description of a static route in the given language, if it has one. */
+export function staticSeo(pathname: string, language: string): { title: string; desc: string } | undefined {
+  const path = stripLangPrefix(pathname);
+  const lang = isSupportedLang(language) ? language : DEFAULT_LANG;
+  return (pages[lang] as Record<string, { title: string; desc: string }>)[path === '/' ? '' : path];
 }
 
 export function absoluteUrl(value?: string, fallback = '/og-image.jpg'): string {

@@ -24,24 +24,6 @@
       "h1": "Sălile Noastre",
       "body": "3 săli moderne cu echipament profesional în diferite cartiere ale Chișinăului. Fiecare sală oferă condiții optime pentru antrenamente de badminton la toate nivelurile."
     },
-    "/gyms/malaya-malian-24": {
-      "title": "Sala Malaya Malyan 24 | Altius Badminton",
-      "desc": "Sala de badminton pe str. Malaya Malyan 24, echipament profesional, accesibil în Chișinău.",
-      "h1": "Sala Malaya Malyan 24",
-      "body": "Sala de badminton pe str. Malaya Malyan 24, echipament profesional, accesibil în Chișinău. Condiții optime pentru antrenamente individuale și de grup."
-    },
-    "/gyms/31-avgusta-1989": {
-      "title": "Sala 31 August 1989 | Altius Badminton",
-      "desc": "Sala de badminton pe str. 31 August 1989, echipament profesional, accesibil în Chișinău.",
-      "h1": "Sala 31 August 1989",
-      "body": "Sala de badminton pe str. 31 August 1989, echipament profesional, accesibil în Chișinău. Condiții optime pentru antrenamente individuale și de grup."
-    },
-    "/gyms/ion-creanga-1": {
-      "title": "Sala Ion Creangă 1 | Altius Badminton",
-      "desc": "Sala de badminton pe str. Ion Creangă 1/2, echipament profesional, accesibil în Chișinău.",
-      "h1": "Sala Ion Creangă 1",
-      "body": "Sala de badminton pe str. Ion Creangă 1/2, echipament profesional, accesibil în Chișinău. Condiții optime pentru antrenamente individuale și de grup."
-    },
     "/gallery": {
       "title": "Galerie foto și video | Clubul de badminton Altius",
       "desc": "Fotografii și videoclipuri din sălile de badminton Altius, turnee și evenimente.",
@@ -86,24 +68,6 @@
       "h1": "Наши залы",
       "body": "3 современных зала с профессиональным оборудованием в разных районах Кишинева. Каждый зал предлагает оптимальные условия для тренировок по бадминтону на любом уровне."
     },
-    "/gyms/malaya-malian-24": {
-      "title": "Зал Малая Малян 24 | Altius Badminton",
-      "desc": "Зал для бадминтона на ул. Малая Малян 24, профессиональное оборудование, Кишинев.",
-      "h1": "Зал Малая Малян 24",
-      "body": "Зал для бадминтона на ул. Малая Малян 24, профессиональное оборудование, Кишинев. Оптимальные условия для индивидуальных и групповых тренировок."
-    },
-    "/gyms/31-avgusta-1989": {
-      "title": "Зал 31 Августа 1989 | Altius Badminton",
-      "desc": "Зал для бадминтона на ул. 31 Августа 1989, профессиональное оборудование, Кишинев.",
-      "h1": "Зал 31 Августа 1989",
-      "body": "Зал для бадминтона на ул. 31 Августа 1989, профессиональное оборудование, Кишинев. Оптимальные условия для индивидуальных и групповых тренировок."
-    },
-    "/gyms/ion-creanga-1": {
-      "title": "Зал Ион Крянэ 1 | Altius Badminton",
-      "desc": "Зал для бадминтона на ул. Ион Крянэ 1/2, профессиональное оборудование, Кишинев.",
-      "h1": "Зал Ион Крянэ 1",
-      "body": "Зал для бадминтона на ул. Ион Крянэ 1/2, профессиональное оборудование, Кишинев. Оптимальные условия для индивидуальных и групповых тренировок."
-    },
     "/gallery": {
       "title": "Фото и видео галерея | Бадминтонный клуб Altius",
       "desc": "Фотографии и видео из залов бадминтона Altius, турниров и мероприятий.",
@@ -147,24 +111,6 @@
       "desc": "3 modern facilities with professional equipment in different districts of Chisinau.",
       "h1": "Our Gyms",
       "body": "3 modern facilities with professional equipment in different districts of Chisinau. Each gym offers optimal conditions for badminton training at all levels."
-    },
-    "/gyms/malaya-malian-24": {
-      "title": "Gym Malaya Malyan 24 | Altius Badminton",
-      "desc": "Badminton gym at Malaya Malyan 24, professional equipment, Chisinau.",
-      "h1": "Gym Malaya Malyan 24",
-      "body": "Badminton gym at Malaya Malyan 24, professional equipment, Chisinau. Optimal conditions for individual and group training."
-    },
-    "/gyms/31-avgusta-1989": {
-      "title": "Gym 31 August 1989 | Altius Badminton",
-      "desc": "Badminton gym at 31 August 1989, professional equipment, Chisinau.",
-      "h1": "Gym 31 August 1989",
-      "body": "Badminton gym at 31 August 1989, professional equipment, Chisinau. Optimal conditions for individual and group training."
-    },
-    "/gyms/ion-creanga-1": {
-      "title": "Gym Ion Creanga 1 | Altius Badminton",
-      "desc": "Badminton gym at Ion Creanga 1/2, professional equipment, Chisinau.",
-      "h1": "Gym Ion Creanga 1",
-      "body": "Badminton gym at Ion Creanga 1/2, professional equipment, Chisinau. Optimal conditions for individual and group training."
     },
     "/gallery": {
       "title": "Photo and video gallery | Altius Badminton Club",

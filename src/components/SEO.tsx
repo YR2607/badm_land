@@ -8,6 +8,7 @@ import {
   buildSeoMetadata,
   hreflangAlternates,
   isSupportedLang,
+  staticSeo,
   type SupportedLang,
 } from '../lib/seo';
 
@@ -39,9 +40,10 @@ const SEO = ({
   const location = useLocation();
   const { i18n } = useTranslation();
   const language: SupportedLang = isSupportedLang(i18n.language) ? i18n.language : 'ro';
+  const page = staticSeo(location.pathname, language);
   const metadata = buildSeoMetadata({
-    title,
-    description,
+    title: page?.title ?? title,
+    description: page?.desc ?? description,
     ogImage: image,
     canonicalUrl: url,
     type,

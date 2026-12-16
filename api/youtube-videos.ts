@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 
-const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY || 'AIzaSyA3MgZqAkuEnM-QbxabUABFDCT_bUGPTQ0'
+const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY
 const CHANNEL_HANDLE = '@Badminton_4Life'
 
 interface YouTubeVideo {

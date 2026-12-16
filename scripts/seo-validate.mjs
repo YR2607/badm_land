@@ -158,7 +158,12 @@ function main() {
     process.exit(1);
   }
 
-  const htmlFiles = collectHtml(DIST).filter((f) => !f.endsWith(join('admin', 'index.html')));
+  const htmlFiles = collectHtml(DIST).filter(
+    (f) => !f.endsWith(join('admin', 'index.html')) && f !== join(DIST, '404.html'),
+  );
+  const notFoundFile = join(DIST, '404.html');
+  if (!existsSync(notFoundFile)) critical('dist/404.html not found');
+  else if (!/name="robots" content="noindex/.test(readFileSync(notFoundFile, 'utf-8'))) high('404.html is indexable');
   console.log(`[seo-validate] checking ${htmlFiles.length} prerendered HTML files`);
 
   const meta = htmlFiles.map(validateHtmlFile);

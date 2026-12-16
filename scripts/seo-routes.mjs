@@ -7,5 +7,3 @@ export const STATIC_ROUTES = [
   { path: '/blog', priority: '0.8', changefreq: 'daily' },
   { path: '/contact', priority: '0.8', changefreq: 'monthly' },
 ];
-
-export const FALLBACK_GYM_SLUGS = ['malaya-malian-24', '31-avgusta-1989', 'ion-creanga-1'];

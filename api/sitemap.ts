@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { buildSitemapXml, fetchSeoContent } from '../scripts/seo-core.mjs'
-import { FALLBACK_GYM_SLUGS, STATIC_ROUTES } from '../scripts/seo-routes.mjs'
+import { STATIC_ROUTES } from '../scripts/seo-routes.mjs'
 
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8')
@@ -9,7 +9,7 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
   try {
     const { posts, gyms } = await fetchSeoContent()
 
-    const gymRoutes = (gyms.length ? gyms : FALLBACK_GYM_SLUGS.map((slug) => ({ slug })))
+    const gymRoutes = gyms
       .filter((gym: any) => gym.slug)
       .map((gym: any) => ({
         path: `/gyms/${gym.slug}`,
@@ -30,13 +30,6 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
     res.status(200).send(buildSitemapXml([...STATIC_ROUTES, ...gymRoutes, ...postRoutes]))
   } catch {
     // Never make the sitemap a hard 500 because a CMS/API dependency is down.
-    res.status(200).send(buildSitemapXml([
-      ...STATIC_ROUTES,
-      ...FALLBACK_GYM_SLUGS.map((slug) => ({
-        path: `/gyms/${slug}`,
-        priority: '0.8',
-        changefreq: 'weekly',
-      })),
-    ]))
+    res.status(200).send(buildSitemapXml(STATIC_ROUTES))
   }
 }

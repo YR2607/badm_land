@@ -96,7 +96,7 @@ with `@context`/`@type` by `seo-validate.mjs`.
 `dist/sitemap.xml` — generated at build time, includes:
 
 - all static routes × 3 languages, with `xhtml:link` hreflang alternates + x-default
-- gym detail pages from Sanity CMS (fallback: 3 known slugs)
+- gym detail pages from Sanity CMS (a Vercel build fails if the CMS returns none; other URLs get dist/404.html)
 - blog posts from Sanity when present (currently the CMS has no `post` documents)
 - video sitemap entries for the homepage training video
 - `lastmod` only from real CMS timestamps (`_updatedAt`) — never fabricated

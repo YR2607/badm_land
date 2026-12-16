@@ -13,7 +13,7 @@ function pageUrl(lang, path) {
 function buildLlms(gyms) {
   const gymLines = gyms.length
     ? gyms.map((gym, index) => `${index + 1}. ${gym.name} — ${gym.address || 'Chișinău'} — ${gym.phone || '+37369509892'}`).join('\n')
-    : '1. Club Sportiv "Altius" — Strada Ion Creangă 1/2, Chișinău — +37369509892\n2. Complexul Sportiv USMF "Nicolae Testemițanu" (Centru) — 31 August 1989 St 141, Chișinău — +37369111553\n3. USMF University Sports Complex (Mălina Mică) — Strada Nicolae Testemițanu 24/5, Chișinău — +37369111553';
+    : '- See https://altius.md/ro/gyms';
 
   const pageLines = CORE_PAGES.map((path) => {
     const label = meta.ro[path]?.h1 || path || 'Home';

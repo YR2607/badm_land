@@ -1,7 +1,7 @@
 import { writeFileSync, existsSync, mkdirSync } from 'fs';
 import { join } from 'path';
 import { buildSitemapXml, fetchSeoContent } from './seo-core.mjs';
-import { FALLBACK_GYM_SLUGS, STATIC_ROUTES } from './seo-routes.mjs';
+import { STATIC_ROUTES } from './seo-routes.mjs';
 
 const DIST = join(process.cwd(), 'dist');
 
@@ -12,7 +12,7 @@ async function main() {
   if (!existsSync(DIST)) mkdirSync(DIST, { recursive: true });
   const { posts, gyms, cmsEnabled } = await fetchSeoContent();
 
-  const gymRoutes = (gyms.length ? gyms : FALLBACK_GYM_SLUGS.map((slug) => ({ slug })))
+  const gymRoutes = gyms
     .filter((gym) => gym.slug)
     .map((gym) => ({
       path: `/gyms/${gym.slug}`,

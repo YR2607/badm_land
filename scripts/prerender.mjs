@@ -35,7 +35,6 @@ const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
 const META = JSON.parse(readFileSync(join(process.cwd(), 'src/lib/seo-pages.json'), 'utf-8'));
 
 const CORE_PAGES = ['', '/about', '/services', '/gyms', '/gallery', '/blog', '/contact'];
-const FALLBACK_GYM_SLUGS = ['malaya-malian-24', '31-avgusta-1989', 'ion-creanga-1'];
 
 const NAV_LABELS = {
   ro: { '': 'Acasă', '/about': 'Despre', '/services': 'Servicii', '/gyms': 'Săli', '/gallery': 'Galerie', '/blog': 'Știri', '/contact': 'Contact' },
@@ -228,7 +227,7 @@ function generate(lang, pagePath, overrides = {}) {
     .map((l) => `        <li><a href="${canonicalUrl(pathPart, l)}" hreflang="${l}">${l.toUpperCase()}</a></li>`)
     .join('\n');
 
-  const gymLinks = (overrides.gymLinks || FALLBACK_GYM_SLUGS.map((slug) => ({ path: `/gyms/${slug}`, label: pageMeta(lang, `/gyms/${slug}`).h1 })))
+  const gymLinks = (overrides.gymLinks || [])
     .map((gym) => `        <li><a href="${canonicalUrl(gym.path, lang)}">${escapeHtml(gym.label)}</a></li>`)
     .join('\n');
 
@@ -281,7 +280,7 @@ function writeRoute(lang, pagePath, html) {
 }
 
 function gymOverrides(gym, lang, fallbackPath) {
-  const fallback = pageMeta(lang, fallbackPath);
+  const fallback = pageMeta(lang, '/gyms');
   const name = localizedField(gym, 'name', lang) || fallback.h1;
   const description = localizedField(gym, 'description', lang) || fallback.body;
   return {
@@ -298,13 +297,17 @@ function gymOverrides(gym, lang, fallbackPath) {
 
 async function main() {
   const { posts, gyms, cmsEnabled } = await fetchSeoContent();
+  // Fail the deploy instead of publishing a site without gym pages.
+  if (process.env.VERCEL && !gyms.length) {
+    throw new Error('No gyms from Sanity: check VITE_SANITY_PROJECT_ID / VITE_SANITY_DATASET');
+  }
   let count = 0;
 
   const gymLinksByLang = Object.fromEntries(LANGS.map((lang) => [
     lang,
-    (gyms.length ? gyms : FALLBACK_GYM_SLUGS.map((slug) => ({ slug }))).map((gym) => ({
+    gyms.filter((gym) => gym.slug).map((gym) => ({
       path: `/gyms/${gym.slug}`,
-      label: localizedField(gym, 'name', lang) || pageMeta(lang, `/gyms/${gym.slug}`).h1,
+      label: localizedField(gym, 'name', lang) || gym.slug,
     })),
   ]));
 
@@ -315,9 +318,7 @@ async function main() {
     }
   }
 
-  const gymRoutes = gyms.length
-    ? gyms.filter((gym) => gym.slug).map((gym) => ({ slug: gym.slug, gym }))
-    : FALLBACK_GYM_SLUGS.map((slug) => ({ slug, gym: { slug } }));
+  const gymRoutes = gyms.filter((gym) => gym.slug).map((gym) => ({ slug: gym.slug, gym }));
 
   for (const { slug, gym } of gymRoutes) {
     for (const lang of LANGS) {
@@ -357,6 +358,13 @@ async function main() {
   // to /ro, and / redirects there anyway) so even the fallback carries correct
   // metadata, hreflang alternates, structured data and semantic content.
   copyFileSync(join(DIST, 'ro', 'index.html'), join(DIST, 'index.html'));
+
+  const notFound = template
+    .replace(/<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex, nofollow"')
+    .replace(/\s*<link rel="canonical"[^>]*>/, '')
+    .replace(/\s*<meta (?:property="og:url"|name="twitter:url")[^>]*>/g, '')
+    .replace(/<title>[^<]*<\/title>/, '<title>404 | Altius Badminton Club</title>');
+  writeFileSync(join(DIST, '404.html'), notFound);
 
   console.log(`[prerender] Generated ${count} prerendered HTML files in dist/ (${posts.length} posts, ${gymRoutes.length} gyms, cms=${cmsEnabled})`);
 }

@@ -122,6 +122,9 @@ export async function fetchSeoContent() {
     `),
   ]);
 
+  // A silently empty result would drop every gym page from the build.
+  if (gymsResult.status === 'rejected') throw gymsResult.reason;
+
   return {
     posts: postsResult.status === 'fulfilled' && Array.isArray(postsResult.value) ? postsResult.value : [],
     gyms: gymsResult.status === 'fulfilled' && Array.isArray(gymsResult.value) ? gymsResult.value : [],
