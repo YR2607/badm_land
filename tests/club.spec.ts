@@ -52,7 +52,7 @@ for(const path of ['ro/services','en/gyms','ru/contact','ro/gyms/club-sportiv-al
  await page.goto('/'+path);
  await expect(page.locator('h1')).toBeVisible({timeout:12000});
  await expect(page.locator('footer a[href^="tel:"]')).toBeVisible({timeout:12000});
- if(path.includes('club-sportiv'))await expect(page.locator('main')).toContainText('Sâ–Du');
+ if(path.includes('club-sportiv'))await expect(page.locator('main')).toContainText('Sâ / Du: 10:00–12:00');
  if(path.includes('/services'))await expect(page.locator('article [data-book]').first()).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(await page.locator('main').innerText()).not.toMatch(/\d+\s*(?:MDL|лей|lei\b)|06:00-22:00/i);
