@@ -1,3 +1,4 @@
+import {clubPhone,tel} from '../lib/club';
 import { FC, useState, useEffect } from 'react';
 import { ChevronDown, Phone, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -90,25 +91,12 @@ const Services: FC = () => {
       <InnerHero
         title={heroData?.title || t('navigation.services')}
         subtitle={heroData?.subtitle || t('services.hero.subtitle', 'Групповые и индивидуальные тренировки')}
-      >
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white/5 backdrop-blur-md rounded-[2.5rem] p-8 border border-white/10">
-          {(heroData?.statistics || []).map((stat, i) => (
-            <div key={i} className={`text-center group ${(heroData?.statistics || []).length % 2 !== 0 && i === (heroData?.statistics || []).length - 1 ? 'col-span-2' : ''}`}>
-              <div className="text-3xl md:text-4xl font-black font-display text-zenith-crimson group-hover:scale-110 transition-transform duration-300">
-                {stat.number}
-              </div>
-              <div className="text-[10px] text-white/50 uppercase tracking-widest font-black leading-tight">
-                {stat.description}
-              </div>
-            </div>
-          ))}
-        </div>
-      </InnerHero>
+      />
 
       {loading ? (
-        <section className="py-32 bg-zenith-white relative overflow-hidden" aria-busy="true" aria-label={t('common.loading', 'Загрузка...')}>
+        <section className="py-12 md:py-16 bg-zenith-white relative overflow-hidden" aria-busy="true" aria-label={t('common.loading', 'Загрузка...')}>
           <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="mb-32 text-center md:text-right">
+            <div className="mb-12 text-center md:text-right">
               <div className="animate-pulse h-16 w-64 bg-gray-100 rounded-2xl mx-auto md:ml-auto md:mr-0" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
@@ -123,7 +111,7 @@ const Services: FC = () => {
       ) : null}
 
       <section
-        className="py-24 bg-zenith-white relative overflow-hidden"
+        className="py-10 md:py-14 bg-zenith-white relative overflow-hidden"
       >
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-zenith-crimson/5 blur-3xl rounded-full" />
 
@@ -151,11 +139,11 @@ const Services: FC = () => {
 
       {/* FAQ SECTION */}
       <section
-        className="py-32 bg-zenith-white relative overflow-hidden"
+        className="py-12 md:py-16 bg-zenith-white relative overflow-hidden"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div
-            className="text-center mb-24"
+            className="text-center mb-10"
           >
             <h2 className="text-4xl md:text-6xl font-black font-display text-zenith-black mb-6 uppercase tracking-tighter leading-none break-words">{t('services.faq.title')}</h2>
             <div className="w-24 h-2 bg-zenith-crimson mx-auto mb-8 rounded-full" />
@@ -194,7 +182,7 @@ const Services: FC = () => {
 
       {/* CTA SECTION */}
       <section
-        className="py-24 bg-zenith-black text-white relative overflow-hidden"
+        className="py-10 md:py-14 bg-zenith-black text-white relative overflow-hidden"
       >
         {/* Dynamic background elements */}
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-zenith-crimson/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
@@ -221,7 +209,7 @@ const Services: FC = () => {
               {t('services.cta.contact')}
             </LocalizedLink>
             <a
-              href="tel:+37369509892"
+              href={tel(clubPhone)}
               className="inline-flex items-center justify-center px-10 py-5 bg-transparent border-2 border-white/20 text-white font-black rounded-full hover:bg-white/10 hover:border-white transition-all duration-300 uppercase tracking-widest text-sm group"
             >
               <Phone className="w-5 h-5 mr-3 group-hover:animate-bounce" />

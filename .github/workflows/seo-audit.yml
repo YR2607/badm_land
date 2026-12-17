@@ -11,7 +11,7 @@ on:
   workflow_dispatch: {}
 
 env:
-  VITE_SANITY_PROJECT_ID: ${{ vars.VITE_SANITY_PROJECT_ID }}
+  VITE_SANITY_PROJECT_ID: ${{ vars.VITE_SANITY_PROJECT_ID || 'ctgwxc8c' }}
   VITE_SANITY_DATASET: ${{ vars.VITE_SANITY_DATASET || 'production' }}
 
 jobs:
@@ -30,6 +30,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
+
+      - name: Type check and test the booking flow
+        run: |
+          npm run check
+          npx playwright install --with-deps chromium
+          npm test
 
       - name: Build (vite + prerender + sitemap + llms + seo validation)
         run: npm run build

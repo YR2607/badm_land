@@ -1,5 +1,5 @@
 import { type FC, useEffect, useRef, useState } from 'react';
-import { fetchGallerySections, fetchTournamentCategories, isCmsEnabled } from '../lib/cms';
+import { sized, fetchGallerySections, fetchTournamentCategories, isCmsEnabled } from '../lib/cms';
 import { addCmsDevMarkers } from '../utils/cmsDevMarker';
 import { Image as ImageIcon, Video as VideoIcon, X, ArrowLeft, ArrowRight, Trophy, Search, RotateCcw, Maximize2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -241,7 +241,7 @@ const Gallery: FC = () => {
                     {/* Masonry — natural photo proportions, no cropping */}
                     <div className="columns-2 md:columns-3 lg:columns-4 gap-4">
                       {(sectionImages[s.id] || []).map((src, i) => (
-                        <div
+                        <button type="button"
                           key={i}
                           className="relative group rounded-2xl overflow-hidden cursor-pointer mb-4 break-inside-avoid shadow-sm hover:shadow-2xl transition-shadow duration-500"
                           onClick={() => openLightbox(
@@ -250,7 +250,7 @@ const Gallery: FC = () => {
                           )}
                         >
                           <img
-                            src={src}
+                            src={sized(src,640)}
                             alt={`${s.title} — ${t('gallery.title')} ${i + 1}`}
                             loading="lazy"
                             className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
@@ -263,7 +263,7 @@ const Gallery: FC = () => {
                               </div>
                             </div>
                           </div>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </>

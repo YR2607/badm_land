@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import ClubEvents from './components/ClubEvents';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop';
 import LangGate from './components/LangGate';
@@ -9,6 +10,8 @@ import { useTranslation } from 'react-i18next';
 import './i18n';
 
 // Lazy load all pages for smaller initial bundle
+import {programs} from './lib/programs';
+const Program = lazy(()=>import('./pages/Program'));
 const Home = lazy(() => import('./pages/Home'));
 const Blog = lazy(() => import('./pages/Blog'));
 const About = lazy(() => import('./pages/About'));
@@ -77,11 +80,12 @@ function App() {
 
   return (
     <Layout>
-      <ScrollToTop />
+      <ScrollToTop /><ClubEvents/>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Language-prefixed routes */}
           <Route path="/:lang" element={<LangGate />}>
+            {programs.map(path=><Route key={path} path={path.slice(1)} element={<Program path={path}/>}/>)}
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
             <Route path="gallery" element={<Gallery />} />

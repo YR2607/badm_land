@@ -5,7 +5,7 @@ const groq = String.raw;
 
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID as string | undefined;
 const dataset = import.meta.env.VITE_SANITY_DATASET as string | undefined;
-const apiVersion = import.meta.env.VITE_SANITY_API_VERSION as string | undefined;
+const apiVersion = import.meta.env.VITE_SANITY_API_VERSION || '2024-01-01';
 const useCdn = true; // Sanity purges its CDN on publish
 
 // Sanity serves originals unless asked: cap the width and let it pick WebP/AVIF.
@@ -53,6 +53,8 @@ export async function fetchGallerySections(): Promise<Record<string, string[]>> 
       result[it.key] = it.images || [];
     }
   });
+  const photos = await (await getClient()).fetch(groq`*[_type=="gym"].gallery[].asset->url`);
+  result.hall = Array.from(new Set([...result.hall,...(photos || [])].flat().filter(Boolean)));
   return result;
 }
 
@@ -86,6 +88,7 @@ export type CmsContactGymCard = {
   description?: string;
   phone?: string;
   email?: string;
+  location?: {lat:number;lng:number};
   mapUrl?: string;
   features?: string[];
   schedule?: CmsGym['schedule'];
@@ -110,6 +113,7 @@ export async function fetchContactGymsCards(lang: string = 'ru'): Promise<CmsCon
       description: g.description,
       phone: g.phone,
       email: g.email,
+      location:g.location,
       mapUrl: g.mapUrl,
       features: g.features,
       schedule: g.schedule,
@@ -255,6 +259,8 @@ export async function fetchPostBySlug(slug: string): Promise<any | null> {
 }
 
 export interface CmsHomePage {
+  reviews?:Array<{author:string;text:string}>;
+  events?:Array<{title:string;venue?:string;start:string}>;
   title?: string;
   hero?: {
     badge?: { icon: string; text: string };
@@ -303,6 +309,8 @@ export const fetchHomePage = async (lang: string = 'ru'): Promise<CmsHomePage | 
     const data = await (await getClient()).fetch(`
       *[_type == "homePage"][0] {
         title,
+        "reviews":reviews[approved==true]{author,"text":select($lang=="ro"=>ro,$lang=="en"=>en,ru)},
+        "events":events[]{start,venue,"title":select($lang=="ro"=>ro,$lang=="en"=>en,ru)},
         hero {
           badge { icon, "text": select($lang == "en" && defined(text_en) => text_en, $lang == "ro" && defined(text_ro) => text_ro, text) },
           "title": select($lang == "en" && defined(title_en) => title_en, $lang == "ro" && defined(title_ro) => title_ro, title),
@@ -318,7 +326,6 @@ export const fetchHomePage = async (lang: string = 'ru'): Promise<CmsHomePage | 
             "title": select($lang == "en" && defined(title_en) => title_en, $lang == "ro" && defined(title_ro) => title_ro, title),
             "description": select($lang == "en" && defined(description_en) => description_en, $lang == "ro" && defined(description_ro) => description_ro, description),
             icon,
-            "price": select($lang == "en" && defined(price_en) => price_en, $lang == "ro" && defined(price_ro) => price_ro, price),
             "features": select($lang == "en" && defined(features_en) => features_en, $lang == "ro" && defined(features_ro) => features_ro, features),
             color
           }
@@ -614,10 +621,6 @@ export const fetchServicesPage = async (lang: string = 'ru'): Promise<CmsService
             "description": select($lang=="en" && defined(description_en)=>description_en, $lang=="ro" && defined(description_ro)=>description_ro, description),
             icon,
             "features": select($lang=="en" && defined(features_en)=>features_en, $lang=="ro" && defined(features_ro)=>features_ro, features),
-            pricing { 
-              "monthly": select($lang=="en" && defined(monthly_en)=>monthly_en, $lang=="ro" && defined(monthly_ro)=>monthly_ro, monthly),
-              "perSession": select($lang=="en" && defined(perSession_en)=>perSession_en, $lang=="ro" && defined(perSession_ro)=>perSession_ro, perSession)
-            }
           }
         }
       }
@@ -647,6 +650,7 @@ export type CmsGym = {
   address?: string;
   phone?: string;
   email?: string;
+  location?: {lat:number;lng:number};
   mapUrl?: string;
   gallery?: string[];
   features?: string[];
@@ -712,7 +716,7 @@ export const fetchGyms = async (lang: string = 'ru'): Promise<CmsGym[]> => {
       address,
       phone,
       email,
-      mapUrl,
+      mapUrl,location,
       "gallery": gallery[].asset->url,
       "features": select($lang=="en" && defined(features_en)=>features_en, $lang=="ro" && defined(features_ro)=>features_ro, features),
       hasChildren,
@@ -720,25 +724,13 @@ export const fetchGyms = async (lang: string = 'ru'): Promise<CmsGym[]> => {
       schedule {
         children {
           "title": select($lang=="en" && defined(title_en)=>title_en, $lang=="ro" && defined(title_ro)=>title_ro, title),
-          times,
+          "times": select($lang=="en" && defined(times_en)=>times_en, $lang=="ro" && defined(times_ro)=>times_ro, times),
           "details": select($lang=="en" && defined(details_en)=>details_en, $lang=="ro" && defined(details_ro)=>details_ro, details)
         },
         adults {
           "title": select($lang=="en" && defined(title_en)=>title_en, $lang=="ro" && defined(title_ro)=>title_ro, title),
-          times,
+          "times": select($lang=="en" && defined(times_en)=>times_en, $lang=="ro" && defined(times_ro)=>times_ro, times),
           "details": select($lang=="en" && defined(details_en)=>details_en, $lang=="ro" && defined(details_ro)=>details_ro, details)
-        }
-      },
-      pricing {
-        children {
-          "monthly": select($lang=="en" && defined(monthly_en)=>monthly_en, $lang=="ro" && defined(monthly_ro)=>monthly_ro, monthly),
-          "single": select($lang=="en" && defined(single_en)=>single_en, $lang=="ro" && defined(single_ro)=>single_ro, single),
-          "trial": select($lang=="en" && defined(trial_en)=>trial_en, $lang=="ro" && defined(trial_ro)=>trial_ro, trial)
-        },
-        adults {
-          "monthly": select($lang=="en" && defined(monthly_en)=>monthly_en, $lang=="ro" && defined(monthly_ro)=>monthly_ro, monthly),
-          "single": select($lang=="en" && defined(single_en)=>single_en, $lang=="ro" && defined(single_ro)=>single_ro, single),
-          "trial": select($lang=="en" && defined(trial_en)=>trial_en, $lang=="ro" && defined(trial_ro)=>trial_ro, trial)
         }
       },
       trainers[]-> {
@@ -789,7 +781,7 @@ export const fetchGymBySlug = async (slug: string, lang: string = 'ru'): Promise
       address,
       phone,
       email,
-      mapUrl,
+      mapUrl,location,
       "gallery": gallery[].asset->url,
       "features": select($lang=="en" && defined(features_en)=>features_en, $lang=="ro" && defined(features_ro)=>features_ro, features),
       hasChildren,
@@ -797,25 +789,13 @@ export const fetchGymBySlug = async (slug: string, lang: string = 'ru'): Promise
       schedule {
         children {
           "title": select($lang=="en" && defined(title_en)=>title_en, $lang=="ro" && defined(title_ro)=>title_ro, title),
-          times,
+          "times": select($lang=="en" && defined(times_en)=>times_en, $lang=="ro" && defined(times_ro)=>times_ro, times),
           "details": select($lang=="en" && defined(details_en)=>details_en, $lang=="ro" && defined(details_ro)=>details_ro, details)
         },
         adults {
           "title": select($lang=="en" && defined(title_en)=>title_en, $lang=="ro" && defined(title_ro)=>title_ro, title),
-          times,
+          "times": select($lang=="en" && defined(times_en)=>times_en, $lang=="ro" && defined(times_ro)=>times_ro, times),
           "details": select($lang=="en" && defined(details_en)=>details_en, $lang=="ro" && defined(details_ro)=>details_ro, details)
-        }
-      },
-      pricing {
-        children {
-          "monthly": select($lang=="en" && defined(monthly_en)=>monthly_en, $lang=="ro" && defined(monthly_ro)=>monthly_ro, monthly),
-          "single": select($lang=="en" && defined(single_en)=>single_en, $lang=="ro" && defined(single_ro)=>single_ro, single),
-          "trial": select($lang=="en" && defined(trial_en)=>trial_en, $lang=="ro" && defined(trial_ro)=>trial_ro, trial)
-        },
-        adults {
-          "monthly": select($lang=="en" && defined(monthly_en)=>monthly_en, $lang=="ro" && defined(monthly_ro)=>monthly_ro, monthly),
-          "single": select($lang=="en" && defined(single_en)=>single_en, $lang=="ro" && defined(single_ro)=>single_ro, single),
-          "trial": select($lang=="en" && defined(trial_en)=>trial_en, $lang=="ro" && defined(trial_ro)=>trial_ro, trial)
         }
       },
       trainers[]-> {

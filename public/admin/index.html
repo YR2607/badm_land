@@ -1,46 +1,68 @@
-<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="same-origin"><link rel="icon" href="/static/favicon.ico" sizes="any"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="manifest" href="/static/manifest.webmanifest"><title>Sanity Studio</title><script>
+<!DOCTYPE html><html lang="en"><head>
+<script>try {
+  const params = location.hash.slice(1).split('&');
+  const kept = params.filter(function (param) {
+    var match = /^(sid|token|claim)=(.*)$/.exec(param);
+    if (!match) return true;
+    var found = (globalThis.__SANITY_AUTH_HASH_PARAMS__ = globalThis.__SANITY_AUTH_HASH_PARAMS__ || {});
+    if (!(match[1] in found)) found[match[1]] = match[2];
+    return false;
+  });
+  if (kept.length !== params.length) {
+    history.replaceState(history.state, '', location.pathname + location.search + (kept.length ? '#' + kept.join('&') : ''));
+  }
+} catch (err) {}</script><meta charSet="utf-8"/><link rel="preconnect" href="https://ctgwxc8c.api.sanity.io" crossorigin><link rel="preconnect" href="https://ctgwxc8c.api.sanity.io" crossorigin="use-credentials"><link rel="dns-prefetch" href="https://ctgwxc8c.api.sanity.io"><meta content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" name="viewport"/><meta content="noindex" name="robots"/><meta content="same-origin" name="referrer"/><link href="/static/favicon.ico" rel="icon" sizes="any"/><link href="/static/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/static/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/static/manifest.webmanifest" rel="manifest"/><title>Sanity Studio</title><script>
 ;(function () {
-  // The error channel is provided so that error handling can be delegated to a view component.
-  // If there is a subscriber to the error channel at the time the error happens, the error will be pushed to the subscriber instead of handled here.
+  var _caughtErrors = []
+
   var errorChannel = (function () {
-    var subscribers = Object.create(null)
-    var nextId = 0
-    function subscribe(subscriber) {
-      var id = nextId++
-      subscribers[id] = subscriber
-      return function unsubscribe() {
-        delete subscribers[id]
+    var subscribers = []
+
+    function publish(msg) {
+      for (var i = 0; i < subscribers.length; i += 1) {
+        subscribers[i](msg)
       }
     }
 
-    function publish(event) {
-      for (var id in subscribers) {
-        if (Object.hasOwn(subscribers, id)) {
-          subscribers[id](event)
+    function subscribe(subscriber) {
+      subscribers.push(subscriber)
+
+      return function () {
+        var idx = subscribers.indexOf(subscriber)
+
+        if (idx > -1) {
+          subscribers.splice(idx, 1)
         }
       }
     }
-    return {
-      subscribers,
-      publish,
-      subscribe
-    }
+
+    return {publish, subscribe, subscribers}
   })()
 
-  // NOTE: Store the error channel instance in the global scope so that the Studio application can
+  // NOTE: Store the error channel instance in the global scope so that the application can
   // access it and subscribe to errors.
   window.__sanityErrorChannel = {
-    subscribe: errorChannel.subscribe
+    subscribe: errorChannel.subscribe,
   }
 
-  function _handleError(event) {
-    // If there are error channel subscribers, then we assume they will own error rendering,
-    // and we defer to them (no console error).
-    if (Object.keys(errorChannel.subscribers).length > 0) {
-      errorChannel.publish(event)
-    } else {
-      _renderErrorOverlay(event)
-    }
+  function _nextTick(callback) {
+    setTimeout(callback, 0)
+  }
+
+  function _handleError(error, params) {
+    _nextTick(function () {
+      // - If there are error channel subscribers, then we notify them (no console error).
+      // - If there are no subscribers, then we log the error to the console and render the error overlay.
+      if (errorChannel.subscribers.length) {
+        errorChannel.publish({error, params})
+      } else if (error) {
+        // Browsers fire some error events without an error object (a ResizeObserver loop,
+        // a cross-origin "Script error."), and there is nothing useful to show for them.
+        console.error(error)
+
+        _renderErrorOverlay(error, params)
+      }
+    })
   }
 
   var ERROR_BOX_STYLE = [
@@ -68,12 +90,11 @@
     'margin: 0',
   ].join(';')
 
-  function _renderErrorOverlay(event) {
+  function _renderErrorOverlay(error, params) {
     var errorElement = document.querySelector('#__sanityError') || document.createElement('div')
-    var error = event.error
-    var colno = event.colno
-    var lineno = event.lineno
-    var filename = event.filename
+    var colno = params.event.colno
+    var lineno = params.event.lineno
+    var filename = params.event.filename
 
     errorElement.id = '__sanityError'
     errorElement.innerHTML = [
@@ -105,23 +126,58 @@
     document.body.appendChild(errorElement)
   }
 
-  // Error listener
-  window.addEventListener('error', (event) => {
-    _handleError({
-      type: 'error',
-      error: event.error,
+  // NOTE:
+  // Yes – we're attaching 2 error listeners below 👀
+  // This is because React makes the same error throw twice (in development mode).
+  // See: https://github.com/facebook/react/issues/10384
+
+  // Error listener #1
+  window.onerror = function (event, source, lineno, colno, error) {
+    _nextTick(function () {
+      if (_caughtErrors.indexOf(error) !== -1) return
+
+      _caughtErrors.push(error)
+
+      _handleError(error, {
+        event,
+        lineno,
+        colno,
+        source,
+      })
+
+      _nextTick(function () {
+        var idx = _caughtErrors.indexOf(error)
+
+        if (idx > -1) _caughtErrors.splice(idx, 1)
+      })
+    })
+
+    // IMPORTANT: this callback must return `true` to prevent the error from being rendered in
+    // the browser’s console.
+    return true
+  }
+
+  // Error listener #2
+  window.addEventListener('error', function (event) {
+    if (_caughtErrors.indexOf(event.error) !== -1) return true
+
+    _caughtErrors.push(event.error)
+
+    _handleError(event.error, {
+      event,
       lineno: event.lineno,
       colno: event.colno,
-      filename: event.filename
     })
-  })
 
-  // Error listener
-  window.addEventListener('unhandledrejection', (event) => {
-    _handleError({
-      type: 'rejection',
-      error: event.reason
+    _nextTick(function () {
+      _nextTick(function () {
+        var idx = _caughtErrors.indexOf(event.error)
+
+        if (idx > -1) _caughtErrors.splice(idx, 1)
+      })
     })
+
+    return true
   })
 })()
 </script><style>
@@ -226,32 +282,114 @@
     margin: 0;
     -webkit-font-smoothing: antialiased;
   }
-</style><script type="application/json" id="__imports">{"imports":{"react":"/vendor/react/index-UVLIDrUC.mjs","react/jsx-runtime":"/vendor/react/jsx-runtime-B3JXuCMp.mjs","react/jsx-dev-runtime":"/vendor/react/jsx-dev-runtime-Cq3eOYjv.mjs","react/package.json":"/vendor/react/package.json-Dh3vNG08.mjs","react-dom":"/vendor/react-dom/index-DcGbPXMH.mjs","react-dom/server":"/vendor/react-dom/server-DImow60P.mjs","react-dom/package.json":"/vendor/react-dom/package.json-C_I3dUMg.mjs","styled-components":"/vendor/styled-components/index-D3vWXbni.mjs","styled-components/package.json":"/vendor/styled-components/package.json-CcTdcSoj.mjs","react-dom/client":"/vendor/react-dom/client-cMVxq-NV.mjs","react-dom/server.browser":"/vendor/react-dom/server.browser-Cd__LAck.mjs","sanity":"https://sanity-cdn.com/v1/modules/sanity/default/%5E4.22.0/t1796120540","sanity/":"https://sanity-cdn.com/v1/modules/sanity/default/%5E4.22.0/t1796120540/","@sanity/vision":"https://sanity-cdn.com/v1/modules/@sanity__vision/default/%5E4.22.0/t1796120540","@sanity/vision/":"https://sanity-cdn.com/v1/modules/@sanity__vision/default/%5E4.22.0/t1796120540/"}}</script><script>
+</style><script type="application/json" id="__imports">{"imports":{"react-dom/client":"/vendor/react-dom/client-mL3NaGBw.mjs","react-dom":"/vendor/react-dom/index-DoAsUKID.mjs","react-dom/package.json":"/vendor/react-dom/package.json-B1-7UnzI.mjs","react-dom/server":"/vendor/react-dom/server-C6n096Ez.mjs","react-dom/server.browser":"/vendor/react-dom/server.browser-C6n096Ez.mjs","react-dom/static":"/vendor/react-dom/static-q84ZsS7G.mjs","react-dom/static.browser":"/vendor/react-dom/static.browser-q84ZsS7G.mjs","react/compiler-runtime":"/vendor/react/compiler-runtime-CfGNBfxB.mjs","react":"/vendor/react/index-CxEqUU1-.mjs","react/jsx-dev-runtime":"/vendor/react/jsx-dev-runtime-nGf5kV6i.mjs","react/jsx-runtime":"/vendor/react/jsx-runtime-t4gvvli_.mjs","react/package.json":"/vendor/react/package.json-BNngdy2L.mjs","styled-components":"/vendor/styled-components/index-DJynGMfe.mjs","styled-components/package.json":"/vendor/styled-components/package.json-B2TpZkoe.mjs","sanity":"https://sanity-cdn.com/v1/modules/sanity/default/%5E7.1.0/t1797497478","sanity/":"https://sanity-cdn.com/v1/modules/sanity/default/%5E7.1.0/t1797497478/","@sanity/vision":"https://sanity-cdn.com/v1/modules/@sanity__vision/default/%5E7.1.0/t1797497478","@sanity/vision/":"https://sanity-cdn.com/v1/modules/@sanity__vision/default/%5E7.1.0/t1797497478/"},"css":["https://sanity-cdn.com/v1/modules/sanity/default/%5E7.1.0/t1797497478/index.css","https://sanity-cdn.com/v1/modules/@sanity__vision/default/%5E7.1.0/t1797497478/index.css"]}</script><script>
   // auto-generated script to add import map with timestamp
   const importsJson = document.getElementById('__imports')?.textContent;
-  const { imports = {}, ...rest } = importsJson ? JSON.parse(importsJson) : {};
+  const { imports = {}, css = [], ...rest } = importsJson ? JSON.parse(importsJson) : {};
   const importMapEl = document.createElement('script');
   importMapEl.type = 'importmap';
-  const newTimestamp = `/t${Math.floor(Date.now() / 1000)}`;
+  // The Studio team decides the final bucket size.
+  const TIMESTAMP_BUCKET_SECONDS = 60;
+  const newTimestamp = `/t${
+    Math.floor(Date.now() / 1000 / TIMESTAMP_BUCKET_SECONDS) * TIMESTAMP_BUCKET_SECONDS
+  }`;
+
+  function isSanityCdnHost(hostname) {
+    return /^sanity-cdn\.[a-zA-Z]+$/.test(hostname);
+  }
+
+  function isSanityCdnUrl(urlStr) {
+    try {
+      return isSanityCdnHost(new URL(urlStr).hostname);
+    } catch {
+      return false;
+    }
+  }
+
+  function replaceTimestamp(urlStr) {
+    try {
+      const url = new URL(urlStr);
+      if (isSanityCdnHost(url.hostname)) {
+        url.pathname = url.pathname.replace(/\/t\d+/, newTimestamp);
+      }
+      return url.toString();
+    } catch {
+      return urlStr;
+    }
+  }
+
   importMapEl.textContent = JSON.stringify({
     imports: Object.fromEntries(
-      Object.entries(imports).map(([specifier, path]) => {
-        try {
-          const url = new URL(path);
-          if (/^sanity-cdn\.[a-zA-Z]+$/.test(url.hostname)) {
-            url.pathname = url.pathname.replace(/\/t\d+/, newTimestamp);
-          }
-          return [specifier, url.toString()];
-        } catch {
-          return [specifier, path];
-        }
-      })
+      Object.entries(imports).map(([specifier, path]) => [specifier, replaceTimestamp(path)])
     ),
     ...rest,
   });
   document.head.appendChild(importMapEl);
+
+  // Creates <link rel="stylesheet"> tags with fresh timestamps.
+  for (const cssUrl of css) {
+    const linkEl = document.createElement('link');
+    linkEl.rel = 'stylesheet';
+    linkEl.href = replaceTimestamp(cssUrl);
+    // The module server resolves the version range per `Origin`. Module
+    // scripts always send it, a plain stylesheet request does not, so without
+    // crossorigin the CSS can resolve to a different release than the JS.
+    if (isSanityCdnUrl(cssUrl)) {
+      linkEl.crossOrigin = 'anonymous';
+    }
+    document.head.appendChild(linkEl);
+  }
+
+  // The CDN serves the `sanity` module via a cross-origin 302
+  // (sanity-cdn.com -> modules.sanity-cdn.com). WebKit mishandles a
+  // `modulepreload` that follows a cross-origin redirect: it forces the CORS
+  // credentials flag true even for `crossorigin="anonymous"`, then rejects the
+  // redirect because the CDN sends no `Access-Control-Allow-Credentials`,
+  // which blanks the studio. (This is why these hints were reverted; see
+  // PR #1400.)
+  //
+  // `preconnect` only warms a socket; it never follows the redirect or fetches
+  // the module, so it is safe in every engine and runs unconditionally.
+  const firstCdnImport = Object.values(imports).find(isSanityCdnUrl);
+
+  if (firstCdnImport) {
+    const preconnectEl = document.createElement('link');
+    preconnectEl.rel = 'preconnect';
+    preconnectEl.href = new URL(firstCdnImport).origin;
+    // Module fetches are CORS; without crossorigin the warmed socket is not reused.
+    preconnectEl.crossOrigin = 'anonymous';
+    document.head.appendChild(preconnectEl);
+  }
+
+  // `modulepreload` is the hint that follows the redirect and can blank the
+  // studio in WebKit, so it is gated behind a positive allowlist: it runs only
+  // for engines confirmed to handle the cross-origin redirect, i.e. Chromium or
+  // Gecko. Every Chromium variant (Edge, Opera, Samsung Internet, ...) carries
+  // the `Chrome` token, so matching `Chrom(e|ium)|Firefox` covers them without
+  // enumerating brands. The iOS device-name exclusion is the hard guard for the
+  // brick-prone platform: every iOS browser is WebKit regardless of brand, and
+  // iOS in-app webviews carry messy UAs, so nothing on an iOS device is ever
+  // treated as safe. Anything unrecognised falls through to no preload, costing
+  // a missed download rather than bricking the studio.
+  const userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent || '';
+  const isKnownSafeEngine =
+    !/\b(iPad|iPhone|iPod)\b/.test(userAgent) && /Chrom(e|ium)|Firefox/.test(userAgent);
+
+  // The href reuses replaceTimestamp so it matches the importmap entry exactly;
+  // a stale timestamp here would double-fetch the largest chunk.
+  const sanityModuleUrl = imports['sanity'];
+  if (isKnownSafeEngine && typeof sanityModuleUrl === 'string' && isSanityCdnUrl(sanityModuleUrl)) {
+    const preloadEl = document.createElement('link');
+    preloadEl.rel = 'modulepreload';
+    preloadEl.href = replaceTimestamp(sanityModuleUrl);
+    // Must match the preconnect's credentials mode, otherwise the browser
+    // treats them as separate connections and the warmed cross-origin socket
+    // is not reused for this fetch.
+    preloadEl.crossOrigin = 'anonymous';
+    document.head.appendChild(preloadEl);
+  }
 </script><script src="https://core.sanity-cdn.com/bridge.js" async type="module" data-sanity-core></script>
-</head><body><div id="sanity"></div><script type="module" src="/static/sanity-f45T-fVv.js"></script><noscript><div class="sanity-app-no-js__root"><div class="sanity-app-no-js__content"><style type="text/css">
+</head><body><div id="sanity"></div><script src="/static/sanity-C5ax7JCk.js" type="module"></script><noscript><div class="sanity-app-no-js__root"><div class="sanity-app-no-js__content"><style type="text/css">
 .sanity-app-no-js__root {
   position: absolute;
   top: 0;

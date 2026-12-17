@@ -279,7 +279,7 @@ const YouTubeEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
 
         <div className="bg-white rounded-b-[3rem] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.05)] p-10 border-x border-b border-gray-100">
           {loading ? (
-            <div className="flex items-center justify-center py-24">
+            <div className="flex items-center justify-center py-10 md:py-14">
               <div className="w-16 h-16 border-4 border-gray-100 border-t-zenith-crimson rounded-full animate-spin" />
             </div>
           ) : videos.length > 0 ? (
@@ -438,6 +438,7 @@ const SocialMediaHubLive: FC = () => {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
+    if(matchMedia('(max-width: 767px)').matches) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -456,9 +457,9 @@ const SocialMediaHubLive: FC = () => {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-24 md:py-32 bg-zenith-white overflow-hidden">
+    <section ref={sectionRef} className="py-12 md:py-16 bg-zenith-white overflow-hidden">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-24 relative text-center">
+        <div className="mb-10 relative text-center">
           <div className="inline-flex items-center gap-3 px-6 py-2 bg-zenith-black text-white rounded-full mb-8 font-black uppercase tracking-[0.3em] text-[10px] border border-white/10">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-zenith-crimson opacity-75"></span>
@@ -467,7 +468,7 @@ const SocialMediaHubLive: FC = () => {
             <span>{t('socialHub.badge', 'Мы в соцсетях')}</span>
           </div>
 
-          <h2 className="text-4xl md:text-6xl lg:text-[8rem] font-black font-display text-zenith-black mb-8 uppercase tracking-tighter leading-[0.9]">
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black font-display text-zenith-black mb-8 uppercase tracking-tighter leading-[0.9]">
             {t('socialHub.title', 'Live: Altius в соцсетях')}
           </h2>
 
@@ -478,6 +479,7 @@ const SocialMediaHubLive: FC = () => {
           </p>
         </div>
 
+        {!isVisible&&<div className="text-center"><button className="action" onClick={()=>setIsVisible(true)}>Facebook · TikTok · YouTube +</button></div>}
         {isVisible && (
           <div className="space-y-16">
             <div className="flex flex-col xl:flex-row gap-10">

@@ -1,4 +1,5 @@
-import { type FC, useEffect, useState } from 'react';
+import {clubPhone,tel} from '../lib/club';
+import { lazy,Suspense,type FC, useEffect, useState } from 'react';
 import { MapPin, Phone, Mail, Clock, ExternalLink } from 'lucide-react';
 import { isCmsEnabled, fetchContactHero, type CmsHero, fetchContactInfo, type CmsContactInfo, fetchContactGymsCards, type CmsContactGymCard } from '../lib/cms';
 import { addCmsDevMarkers } from '../utils/cmsDevMarker';
@@ -8,6 +9,7 @@ import JsonLd from '../components/JsonLd';
 import { canonicalUrl } from '../lib/seo';
 import InnerHero from '../components/InnerHero';
 
+const GymMap=lazy(()=>import('../components/GymMap'));
 const Contact: FC = () => {
   const { t, i18n } = useTranslation();
   const [heroData, setHeroData] = useState<CmsHero | null>(null);
@@ -36,15 +38,9 @@ const Contact: FC = () => {
   }, [i18n.language]);
 
 
-  const contactInfo = (contactCms?.contacts || []).map((c) => ({
-    icon: c.type === 'address' ? <MapPin className="w-6 h-6" aria-hidden="true" /> : c.type === 'phone' ? <Phone className="w-6 h-6" aria-hidden="true" /> : c.type === 'email' ? <Mail className="w-6 h-6" aria-hidden="true" /> : <Clock className="w-6 h-6" aria-hidden="true" />,
-    title: t(`contact.labels.${c.type}`, c.label),
-    content: c.value,
-    color: c.type === 'address' ? 'from-primary-blue to-blue-600' : c.type === 'phone' ? 'from-primary-orange to-orange-600' : c.type === 'email' ? 'from-primary-yellow to-yellow-600' : 'from-gray-600 to-gray-800'
-  })) as Array<{ icon: JSX.Element; title: string; content: string; color: string }>;
-
-  // No i18n fallback: page relies solely on CMS
-
+  const contacts=contactCms?.contacts||[];
+  const phone=contacts.find(c=>c.type==='phone')?.value||clubPhone;
+  const mail=contacts.find(c=>c.type==='email')?.value;
   return (
     <div className="min-h-screen bg-zenith-white">
       <SEO
@@ -77,63 +73,24 @@ const Contact: FC = () => {
       <InnerHero
         title={heroData?.title || t('navigation.contacts')}
         subtitle={heroData?.subtitle || t('contact.heroDescription')}
-      >
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white/5 backdrop-blur-md rounded-[2.5rem] p-8 border border-white/10">
-          {(heroData?.statistics || []).map((stat, i) => (
-            <div key={i} className={`text-center group ${i === (heroData?.statistics || []).length - 1 && (heroData?.statistics || []).length % 2 !== 0 ? 'col-span-2' : ''}`}>
-              <div className="text-3xl md:text-4xl font-black font-display text-zenith-crimson group-hover:scale-110 transition-transform duration-300">
-                {stat.number}
-              </div>
-              <div className="text-[10px] text-white/50 uppercase tracking-widest font-black leading-tight">
-                {stat.description}
-              </div>
-            </div>
-          ))}
-        </div>
-      </InnerHero>
+      />
 
       {/* Contact Info Cards */}
-      <section className="py-24 bg-zenith-white">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" role="list" aria-label={t('contact.info.title', 'Полезная информация')}>
+      <div className="club-wrap flex flex-wrap gap-3 py-6">
+      <a className="action" href={tel(phone)}><Phone size={18}/>{phone}</a>
+      {mail&&<a className="action secondary" href={'mailto:'+mail}><Mail size={18}/>{mail}</a>}
+      </div>
+      <section><div className="club-wrap pb-16">{!!contactGyms.length&&<Suspense fallback={<div className="h-80"/>}><GymMap gyms={contactGyms}/></Suspense>}<div className="grid gap-5 lg:grid-cols-3">
             {loading && [0, 1, 2].map((i) => (
               <div key={i} className="animate-pulse rounded-[2.5rem] bg-gray-100 h-64" />
             ))}
-            {!loading && contactInfo.length === 0 && (
+            {!loading && contactGyms.length === 0 && (
               <div className="col-span-full text-center text-gray-400">{t('contact.emptySection')}</div>
             )}
-            {!loading && contactInfo.map((info, index) => (
-              <div
-                key={index}
-                className="group relative bg-white rounded-[2.5rem] p-10 text-center shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border-2 border-transparent hover:border-zenith-crimson/20 transition-all duration-500 overflow-hidden h-full hover:-translate-y-3"
-                role="listitem"
-              >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-crimson/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-zenith-crimson/10 transition-colors pointer-events-none" />
-
-                <div className={`w-20 h-20 bg-zenith-black rounded-3xl flex items-center justify-center text-white mx-auto mb-8 group-hover:bg-zenith-crimson transition-all duration-500 group-hover:scale-110 shadow-lg group-hover:rotate-6`}>
-                  {info.icon}
-                </div>
-                <h3 className="text-2xl font-black text-zenith-black mb-4 uppercase tracking-tight">{info.title}</h3>
-                <p className="text-lg text-gray-500 font-bold leading-relaxed whitespace-pre-line group-hover:text-zenith-black transition-colors">{info.content}</p>
-
-                <div className="mt-8 w-12 h-1 bg-gray-100 group-hover:bg-zenith-crimson/50 mx-auto rounded-full transition-colors" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Gym Locations from CMS */}
-      <section className="py-24 bg-zenith-white">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-            {loading && [0, 1, 2].map((i) => (
-              <div key={i} className="animate-pulse rounded-[2.5rem] bg-gray-100 h-96" />
-            ))}
             {!loading && contactGyms.map((g, idx) => (
               <div key={g.id || idx}>
                 <div className="h-full bg-white rounded-[2.5rem] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col group hover:border-zenith-crimson/20 transition-all duration-500">
-                  <div className="p-10 flex flex-col h-full">
+                  <div className="p-6 flex flex-col h-full">
                     <div className="flex items-center justify-between mb-8">
                       <div className="w-16 h-16 bg-zenith-black rounded-[1.25rem] flex items-center justify-center group-hover:bg-zenith-crimson transition-colors duration-500 shadow-lg">
                         <MapPin className="w-8 h-8 text-white" />
@@ -145,7 +102,7 @@ const Contact: FC = () => {
                       )}
                     </div>
 
-                    <h3 className="text-xl md:text-3xl font-black text-zenith-black mb-2 uppercase tracking-tight group-hover:text-zenith-crimson transition-colors break-words">{g.name}</h3>
+                    <h3 className="text-xl md:text-3xl font-black text-zenith-black mb-2 uppercase tracking-tight group-hover:text-zenith-crimson transition-colors break-words">{idx+1}. {g.name}</h3>
                     {(g.hasChildren || g.hasAdults) && (
                       <div className="flex flex-wrap gap-2 mb-8">
                         {g.hasChildren && <span className="text-[10px] font-black text-zenith-crimson uppercase tracking-widest">{t('gyms.tags.children')}</span>}
@@ -178,7 +135,7 @@ const Contact: FC = () => {
                       </div>
                     </div>
 
-                    <button
+                    <button data-map
                       onClick={() => window.open(g.mapUrl || `https://maps.google.com/?q=${encodeURIComponent(g.address || g.name)}`, '_blank', 'noopener')}
                       className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-zenith-black text-white rounded-2xl hover:bg-zenith-crimson transition-all duration-500 font-black uppercase tracking-widest text-xs shadow-xl hover:shadow-zenith-crimson/20"
                     >

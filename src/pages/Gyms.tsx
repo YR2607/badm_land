@@ -121,16 +121,7 @@ const Gyms: FC = () => {
       <InnerHero
         title={heroData?.title || t('navigation.gyms')}
         subtitle={heroData?.subtitle || t('gyms.hero.subtitle')}
-      >
-        <div className="hidden md:flex flex-col items-end gap-1">
-          <div className="text-4xl font-black font-display text-zenith-crimson uppercase tracking-tighter">
-            {cmsGyms.length}
-          </div>
-          <div className="text-[10px] text-white/50 uppercase tracking-widest font-black">
-            {t('gyms.hero.stats.locations', 'Локаций')}
-          </div>
-        </div>
-      </InnerHero>
+      />
 
       <section className="py-20 bg-zenith-white">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -173,7 +164,7 @@ const Gyms: FC = () => {
 
                     <div className="relative h-64 overflow-hidden">
                       <img
-                        src={sized(gym.heroImage || gym.gallery?.[0] || '/altLGOO.jpg', 900)}
+                        src={sized(gym.gallery?.[0] || gym.heroImage || '/altLGOO.jpg', 900)}
                         loading="lazy"
                         alt={gym.name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

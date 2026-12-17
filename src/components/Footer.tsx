@@ -1,3 +1,4 @@
+import {tel,useClub} from '../lib/club';
 import React, { useEffect, useState } from 'react';
 import LocalizedLink from './LocalizedLink';
 import { MapPin, Phone, Clock, Facebook, Youtube } from 'lucide-react';
@@ -29,7 +30,7 @@ const Footer: React.FC = () => {
   const logoUrl = footerCms?.logo || '/altLGOO.jpg';
   const description = footerCms?.description || t('footer.description');
   const social = footerCms?.socialMedia || {};
-  const workingHours = footerCms?.contact?.workingHours;
+  const c=useClub();
 
   const socialLinks = [
     { icon: <Facebook size={24} />, href: social.facebook || DEFAULT_SOCIAL.facebook, label: 'Facebook', color: 'hover:bg-[#1877F2]' },
@@ -38,7 +39,7 @@ const Footer: React.FC = () => {
   ].filter(s => s.href);
 
   return (
-    <footer className="bg-zenith-white pt-24 pb-12">
+    <footer className="bg-zenith-white pt-12 pb-12">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
 
@@ -47,10 +48,10 @@ const Footer: React.FC = () => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-zenith-crimson/20 blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-zenith-crimson/30 transition-colors duration-700" />
 
             <div className="relative z-10">
-              <LocalizedLink to="/" className="flex items-center space-x-4 mb-10">
+              <LocalizedLink to="/" className="flex items-center space-x-4 mb-5">
                 <img
                   src={logoUrl}
-                  alt={brandName}
+                  alt=""
                   className="h-14 w-14 rounded-2xl object-cover"
                 />
                 <span className="text-4xl md:text-5xl font-display font-black uppercase tracking-tighter">{brandName}</span>
@@ -79,7 +80,7 @@ const Footer: React.FC = () => {
           {/* Navigation Block */}
           <div className="md:col-span-6 lg:col-span-3 bg-white border border-gray-100 rounded-[2.5rem] p-10 md:p-12 flex flex-col justify-between">
             <div>
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/30 mb-10">{t('footer.quickLinks')}</h3>
+              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/30 mb-5">{t('footer.quickLinks')}</h3>
               <ul className="space-y-4">
                 {[
                   { path: '/', label: t('navigation.home') },
@@ -105,8 +106,8 @@ const Footer: React.FC = () => {
             <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-black/5 rotate-45 translate-x-12 -translate-y-12" />
 
             <div>
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/30 mb-10">{t('footer.contactInfo', 'Контактная информация')}</h3>
-              <ul className="space-y-8">
+              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/30 mb-5">{t('footer.contactInfo', 'Контактная информация')}</h3>
+              <ul className="space-y-4">
                 {cmsAddress && (
                 <li className="flex items-start space-x-4">
                   <div className="w-12 h-12 bg-zenith-black rounded-xl flex items-center justify-center text-white shrink-0">
@@ -125,7 +126,7 @@ const Footer: React.FC = () => {
                   </div>
                   <div>
                     <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/60 mb-1">{t('footer.labels.phone', 'Телефон')}</span>
-                    <span className="text-lg font-bold text-zenith-black">{cmsPhone}</span>
+                    <a href={tel(cmsPhone)} className="font-bold underline">{cmsPhone}</a>
                   </div>
                 </li>
                 )}
@@ -136,14 +137,7 @@ const Footer: React.FC = () => {
                   <div>
                     <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/60 mb-1">{t('footer.labels.workingHours', 'Часы работы')}</span>
                     <div className="text-lg font-bold text-zenith-black leading-tight">
-                      {workingHours ? (
-                        <div className="whitespace-pre-line">{workingHours}</div>
-                      ) : (
-                        <>
-                          <div>{t('footer.contact.hours.weekdays')}</div>
-                          <div>{t('footer.contact.hours.weekends')}</div>
-                        </>
-                      )}
+                      <LocalizedLink className="underline" to="/gyms">{c.hours}</LocalizedLink>
                     </div>
                   </div>
                 </li>

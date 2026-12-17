@@ -30,7 +30,6 @@ function buildLlms(gyms) {
 - Email: info@altius.md
 - Languages: Romanian, Russian, English
 - Founded: 2023
-- Students: 500+
 - Training formats: group, individual, competition preparation
 
 ## Locations

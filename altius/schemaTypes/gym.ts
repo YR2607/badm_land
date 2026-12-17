@@ -5,6 +5,7 @@ export default defineType({
   title: 'Спортзал',
   type: 'document',
   fields: [
+    defineField({name:'location',title:'Координаты зала',type:'geopoint'}),
     defineField({ name: 'name', title: 'Название зала (RU)', type: 'string', validation: r => r.required() }),
     defineField({ name: 'name_en', title: 'Название зала (EN)', type: 'string' }),
     defineField({ name: 'name_ro', title: 'Название зала (RO)', type: 'string' }),
@@ -108,7 +109,9 @@ export default defineType({
             { name: 'title', title: 'Название (RU)', type: 'string' },
             { name: 'title_en', title: 'Название (EN)', type: 'string' },
             { name: 'title_ro', title: 'Название (RO)', type: 'string' },
-            { name: 'times', title: 'Время', type: 'string' },
+            { name: 'times', title: 'Время (RU)', type: 'string' },
+            { name: 'times_ro', title: 'Program (RO)', type: 'string' },
+            { name: 'times_en', title: 'Schedule (EN)', type: 'string' },
             { name: 'details', title: 'Детали (RU)', type: 'text' },
             { name: 'details_en', title: 'Детали (EN)', type: 'text' },
             { name: 'details_ro', title: 'Детали (RO)', type: 'text' }
@@ -122,7 +125,9 @@ export default defineType({
             { name: 'title', title: 'Название (RU)', type: 'string' },
             { name: 'title_en', title: 'Название (EN)', type: 'string' },
             { name: 'title_ro', title: 'Название (RO)', type: 'string' },
-            { name: 'times', title: 'Время', type: 'string' },
+            { name: 'times', title: 'Время (RU)', type: 'string' },
+            { name: 'times_ro', title: 'Program (RO)', type: 'string' },
+            { name: 'times_en', title: 'Schedule (EN)', type: 'string' },
             { name: 'details', title: 'Детали (RU)', type: 'text' },
             { name: 'details_en', title: 'Детали (EN)', type: 'text' },
             { name: 'details_ro', title: 'Детали (RO)', type: 'text' }

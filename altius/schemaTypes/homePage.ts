@@ -13,6 +13,16 @@ export default defineType({
     { name: 'seo', title: '🔍 SEO настройки' },
   ],
   fields: [
+    defineField({name:'reviews',group:'news',title:'Отзывы с согласием на публикацию',type:'array',of:[{type:'object',fields:[
+      {name:'author',type:'string',title:'Автор',validation:r=>r.required()},
+      {name:'approved',type:'boolean',title:'Автор разрешил публикацию',initialValue:false},
+      ...['ru','ro','en'].map(name=>({name,type:'text',title:name.toUpperCase()})),
+    ]}]}),
+    defineField({name:'events',group:'news',title:'Предстоящие турниры и события',type:'array',of:[{type:'object',fields:[
+      {name:'start',type:'datetime',title:'Дата и время',validation:r=>r.required()},
+      {name:'venue',type:'string',title:'Место'},
+      ...['ru','ro','en'].map(name=>({name,type:'string',title:name.toUpperCase()})),
+    ]}]}),
     defineField({
       name: 'title',
       title: 'Название страницы',

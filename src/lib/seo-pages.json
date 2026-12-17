@@ -4,13 +4,13 @@
       "title": "Altius — Club de Badminton Chișinău | Antrenamente profesionale",
       "desc": "Club de badminton Altius în Chișinău. Antrenamente pentru copii și adulți, sesiuni individuale și de grup, participare la turnee. Din 2023.",
       "h1": "Club de Badminton Altius Chișinău",
-      "body": "Antrenamente profesionale de badminton pentru copii și adulți în Chișinău. Sesțiuni individuale și de grup, pregătire pentru competiții, participare la turnee. Din 2023, peste 500 de elevi."
+      "body": "Antrenamente profesionale de badminton pentru copii și adulți în Chișinău. Sesiuni individuale și de grup, pregătire pentru competiții, participare la turnee. Din 2023."
     },
     "/about": {
       "title": "Despre clubul de badminton Altius | Chișinău, din 2023",
-      "desc": "Antrenament profesional de badminton în Chișinău din 2023. Peste 500 de elevi, antrenori experimentați, rezultate la competiții.",
+      "desc": "Antrenament profesional de badminton în Chișinău din 2023. Antrenori experimentați, rezultate la competiții.",
       "h1": "Despre Clubul Altius",
-      "body": "Dezvoltăm badmintonul în Moldova din 2023. Peste 500 de elevi, antrenori experimentați, rezultate la competiții naționale și internaționale."
+      "body": "Dezvoltăm badmintonul în Moldova din 2023. Antrenori experimentați, rezultate la competiții naționale și internaționale."
     },
     "/services": {
       "title": "Servicii — Antrenamente de Badminton | Altius",
@@ -41,6 +41,30 @@
       "desc": "Sunați, scrieți sau vizitați-ne la oricare dintre sălile noastre din Chișinău.",
       "h1": "Contact",
       "body": "Sunați, scrieți sau vizitați-ne la oricare dintre sălile noastre din Chișinău. Telefon: +373 69 509 892. Adresă: str. Ion Creangă 1/2, Chișinău."
+    },
+    "/badminton-copii": {
+      "title": "Badminton pentru copii | Altius Chișinău",
+      "desc": "Copiii învață să țină racheta, să se deplaseze pe teren și să lovească fluturașul. La înscriere, spune-ne vârsta copilului și dacă a mai jucat.",
+      "h1": "Badminton pentru copii",
+      "body": "Pentru prima ședință, pregătiți apă, echipament lejer și încălțăminte de sală. Întrebați antrenorul dacă aveți nevoie de rachetă."
+    },
+    "/badminton-adulti": {
+      "title": "Badminton pentru adulți | Altius Chișinău",
+      "desc": "Alege o sală în funcție de programul tău. Spune-i antrenorului dacă ești la început sau dacă vrei să revii pe teren după o pauză.",
+      "h1": "Badminton pentru adulți",
+      "body": "Pentru joc în grup, întreabă ce nivel au ceilalți jucători și când te poți alătura. Ia cu tine apă și încălțăminte pentru sală."
+    },
+    "/antrenamente-individuale": {
+      "title": "Antrenamente individuale | Altius Chișinău",
+      "desc": "Lucrează cu un antrenor la serviciu, deplasare sau precizia loviturilor. Alege un obiectiv pentru prima ședință și discută-l cu antrenorul.",
+      "h1": "Antrenamente individuale",
+      "body": "Sună la sala preferată și propune câteva intervale orare. Ședințele individuale se stabilesc direct cu antrenorul."
+    },
+    "/inchiriere-teren": {
+      "title": "Închiriere teren de badminton | Altius Chișinău",
+      "desc": "Pentru o partidă de simplu sau de dublu, sună la sala aleasă. Spune data, ora și durata jocului pentru a verifica disponibilitatea terenului.",
+      "h1": "Închiriere teren de badminton",
+      "body": "Înainte să pornești, confirmă rezervarea și întreabă dacă trebuie să aduci rachete și fluturași."
     }
   },
   "ru": {
@@ -48,13 +72,13 @@
       "title": "Altius — Бадминтонный клуб Кишинёв | Профессиональные тренировки",
       "desc": "Профессиональный бадминтонный клуб Altius в Кишиневе. Тренировки для детей и взрослых, индивидуальные и групповые занятия, участие в турнирах. С 2023 года.",
       "h1": "Бадминтонный клуб Altius Кишинев",
-      "body": "Профессиональные тренировки по бадминтону для детей и взрослых в Кишиневе. Индивидуальные и групповые занятия, подготовка к соревнованиям, участие в турнирах. С 2023 года, 500+ учеников."
+      "body": "Профессиональные тренировки по бадминтону для детей и взрослых в Кишиневе. Индивидуальные и групповые занятия, подготовка к соревнованиям, участие в турнирах. С 2023 года."
     },
     "/about": {
       "title": "О бадминтонном клубе Altius | Кишинёв, с 2023 года",
-      "desc": "Мы развиваем бадминтон в Молдове с 2023 года. Более 500 учеников, опытные тренеры, результаты на соревнованиях.",
+      "desc": "Мы развиваем бадминтон в Молдове с 2023 года. Опытные тренеры, результаты на соревнованиях.",
       "h1": "О клубе Altius",
-      "body": "Мы развиваем бадминтон в Молдове с 2023 года. Более 500 учеников, опытные тренеры, результаты на национальных и международных соревнованиях."
+      "body": "Мы развиваем бадминтон в Молдове с 2023 года. Опытные тренеры, результаты на национальных и международных соревнованиях."
     },
     "/services": {
       "title": "Услуги — Тренировки по бадминтону | Altius",
@@ -85,6 +109,30 @@
       "desc": "Звоните, пишите или посетите нас в любом из наших залов в Кишиневе.",
       "h1": "Контакты",
       "body": "Позвоните, напишите или приходите к нам в любой из наших залов в Кишиневе. Телефон: +373 69 509 892. Адрес: str. Ion Creangă 1/2, Chișinău."
+    },
+    "/badminton-copii": {
+      "title": "Бадминтон для детей | Altius Кишинёв",
+      "desc": "Дети учатся держать ракетку, перемещаться по корту и отбивать волан. При записи назовите возраст ребёнка и расскажите, играл ли он раньше.",
+      "h1": "Бадминтон для детей",
+      "body": "На первое занятие возьмите воду, удобную спортивную форму и сменную обувь для зала. Уточните у тренера, нужна ли своя ракетка."
+    },
+    "/badminton-adulti": {
+      "title": "Бадминтон для взрослых | Altius Кишинёв",
+      "desc": "Выберите зал с удобным расписанием. Расскажите тренеру, начинаете ли вы с нуля или возвращаетесь на корт после перерыва.",
+      "h1": "Бадминтон для взрослых",
+      "body": "Для занятий в группе уточните уровень игроков и ближайшую дату, когда можно присоединиться. Возьмите воду и сменную обувь для зала."
+    },
+    "/antrenamente-individuale": {
+      "title": "Индивидуальные тренировки | Altius Кишинёв",
+      "desc": "На занятии с тренером можно разобрать подачу, перемещение по корту или точность ударов. Выберите цель для первой встречи.",
+      "h1": "Индивидуальные тренировки",
+      "body": "Позвоните в удобный зал и предложите несколько вариантов времени. Расписание индивидуальных занятий согласуйте с тренером."
+    },
+    "/inchiriere-teren": {
+      "title": "Аренда корта для бадминтона | Altius Кишинёв",
+      "desc": "Для одиночной или парной игры позвоните в выбранный зал. Назовите дату, время и продолжительность игры, чтобы проверить доступность корта.",
+      "h1": "Аренда корта для бадминтона",
+      "body": "Перед поездкой подтвердите бронирование и уточните, нужно ли взять с собой ракетки и воланы."
     }
   },
   "en": {
@@ -92,13 +140,13 @@
       "title": "Altius — Badminton Club in Chisinau | Professional Training",
       "desc": "Professional badminton club Altius in Chisinau. Training for children and adults, individual and group sessions, tournament participation. Since 2023.",
       "h1": "Altius Badminton Club Chisinau",
-      "body": "Professional badminton training for children and adults in Chisinau. Individual and group sessions, competition preparation, tournament participation. Since 2023, with 500+ students."
+      "body": "Professional badminton training for children and adults in Chisinau. Individual and group sessions, competition preparation, tournament participation. Since 2023."
     },
     "/about": {
       "title": "About Altius Badminton Club | Chișinău, since 2023",
-      "desc": "We have been developing badminton in Moldova since 2023. Over 500 students, experienced coaches, competition results.",
+      "desc": "We have been developing badminton in Moldova since 2023. Experienced coaches, competition results.",
       "h1": "About Club Altius",
-      "body": "We have been developing badminton in Moldova since 2023. Over 500 students, experienced coaches, results at national and international competitions."
+      "body": "We have been developing badminton in Moldova since 2023. Experienced coaches, results at national and international competitions."
     },
     "/services": {
       "title": "Services — Badminton Training | Altius",
@@ -129,6 +177,30 @@
       "desc": "Call, write or visit us at any of our gyms in Chisinau.",
       "h1": "Contact",
       "body": "Call, write or visit us at any of our gyms in Chisinau. Phone: +373 69 509 892. Address: str. Ion Creangă 1/2, Chișinău."
+    },
+    "/badminton-copii": {
+      "title": "Badminton for kids | Altius Chișinău",
+      "desc": "Children learn how to hold a racket, move around the court and hit the shuttle. Tell the coach your child’s age and whether they have played before.",
+      "h1": "Badminton for kids",
+      "body": "Bring water, sportswear and indoor shoes to the first session. Ask the coach if your child needs a racket."
+    },
+    "/badminton-adulti": {
+      "title": "Badminton for adults | Altius Chișinău",
+      "desc": "Choose a gym that fits your schedule. Tell the coach if you are starting from scratch or returning to the court after a break.",
+      "h1": "Badminton for adults",
+      "body": "For group practice, ask about the players’ level and the next session you can join. Bring water and indoor shoes."
+    },
+    "/antrenamente-individuale": {
+      "title": "Individual coaching | Altius Chișinău",
+      "desc": "Work with a coach on serves, footwork or shot placement. Choose a goal for the first session and discuss it with your coach.",
+      "h1": "Individual coaching",
+      "body": "Call your preferred gym with a few possible times. Confirm your individual session directly with the coach."
+    },
+    "/inchiriere-teren": {
+      "title": "Badminton court rental | Altius Chișinău",
+      "desc": "For a singles or doubles game, call your preferred gym. Share the date, start time and length of your game to check court availability.",
+      "h1": "Badminton court rental",
+      "body": "Confirm the booking before you travel and ask whether to bring your own rackets and shuttles."
     }
   }
 }
