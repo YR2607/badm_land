@@ -60,6 +60,7 @@ for(const path of ['ro/services','en/gyms','ru/contact','ro/gyms/club-sportiv-al
 }
 test('Map shows all club markers and opens directions',async({page})=>{
  await page.goto('/ro/contact');
+ await page.locator('[data-club-map]').scrollIntoViewIfNeeded();
  const pins=page.locator('.venue-pin');
  await expect(pins).toHaveCount(3,{timeout:12000});
  await pins.first().click();
