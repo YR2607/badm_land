@@ -1,5 +1,5 @@
 import Booking from './Booking';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,9 @@ import { usePathWithoutLang } from '../hooks/usePathWithoutLang';
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menuOpenRef = useRef(false);
+  menuOpenRef.current = isMenuOpen;
   const pathWithoutLang = usePathWithoutLang();
   const isHome = pathWithoutLang === '/';
   const [scrolled, setScrolled] = useState(false);
@@ -33,7 +36,7 @@ const Header: React.FC = () => {
 
   useEffect(()=>{setIsMenuOpen(false)},[pathWithoutLang,i18n.language]);
   useEffect(()=>{
-    function escape(e:KeyboardEvent){if(e.key==='Escape'&&!document.querySelector('dialog[open]'))setIsMenuOpen(false)}
+    function escape(e:KeyboardEvent){if(e.key==='Escape'&&menuOpenRef.current&&!document.querySelector('dialog[open]')){setIsMenuOpen(false);menuButton.current?.focus()}}
     window.addEventListener('keydown',escape);
     return ()=>window.removeEventListener('keydown',escape)
   },[]);
@@ -71,11 +74,12 @@ const Header: React.FC = () => {
             <span className={`text-xl sm:text-3xl font-display font-black uppercase tracking-tighter transition-colors duration-300 ${isHome && !scrolled ? 'text-white' : 'text-zenith-black'}`}>{brandName}</span>
           </LocalizedLink>
 
-          <nav className="hidden xl:flex items-center space-x-5">
+          <nav aria-label={t('navigation.mainMenu')} className="hidden xl:flex items-center space-x-5">
             {navItems.map((item) => (
               <LocalizedLink
                 key={item.path}
                 to={item.path}
+              aria-current={isActive(item.path) ? 'page' : undefined}
                 className={`relative text-xs font-black uppercase tracking-[0.09em] transition-all duration-300 hover:text-zenith-crimson ${isActive(item.path)
                   ? 'text-zenith-crimson'
                   : isHome && !scrolled ? 'text-white/80 hover:text-white' : 'text-zenith-black/60 hover:text-zenith-black'
@@ -95,7 +99,7 @@ const Header: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2"><Booking/>
-          <button aria-expanded={isMenuOpen} aria-controls="mobile-nav"
+          <button ref={menuButton} type="button" aria-expanded={isMenuOpen} aria-controls="mobile-nav"
             className={`xl:hidden p-3 rounded-2xl transition-colors ${isHome && !scrolled ? 'text-white bg-white/10' : 'text-zenith-black bg-gray-100'}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? t('navigation.closeMenu') : t('navigation.openMenu')}
@@ -106,7 +110,7 @@ const Header: React.FC = () => {
       </div>
 
       <nav
-        id="mobile-nav" hidden={!isMenuOpen}
+        id="mobile-nav" aria-label={t('navigation.mainMenu')} hidden={!isMenuOpen}
         className={`xl:hidden bg-white border-b border-gray-100 shadow-2xl overflow-x-hidden overflow-y-auto transition-all duration-300 ease-out ${
           isMenuOpen
             ? 'max-h-[calc(100dvh-5rem)] opacity-100'
@@ -118,6 +122,7 @@ const Header: React.FC = () => {
             <LocalizedLink
               key={item.path}
               to={item.path}
+              aria-current={isActive(item.path) ? 'page' : undefined}
               className={`block text-2xl font-black uppercase tracking-tighter transition-colors ${isActive(item.path) ? 'text-zenith-crimson' : 'text-zenith-black hover:text-zenith-crimson'}`}
               onClick={() => setIsMenuOpen(false)}
             >

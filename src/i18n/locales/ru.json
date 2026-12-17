@@ -9,7 +9,8 @@
     "news": "Новости",
     "languageSelect": "Выбор языка",
     "openMenu": "Открыть меню",
-    "closeMenu": "Закрыть меню"
+    "closeMenu": "Закрыть меню",
+    "mainMenu": "Главное меню"
   },
   "hero": {
     "title": "ALTIUS",

@@ -24,6 +24,20 @@ test('Mobile menu and language switch',async({page},info)=>{
  await expect(page).toHaveURL(/ru\/contact$/);
  await expect(page.locator('main a[href^="tel:"]').first()).toBeInViewport();
 });
+test('Mobile menu is keyboard and screen reader accessible',async({page},info)=>{
+ test.skip(info.project.name!=='phone');
+ await page.goto('/ro/contact');
+ const button=page.locator('[aria-controls="mobile-nav"]');
+ await expect(button).toHaveAttribute('aria-expanded','false');
+ await expect(page.locator('#mobile-nav')).toBeHidden();
+ await button.focus();await page.keyboard.press('Enter');
+ await expect(button).toHaveAttribute('aria-expanded','true');
+ await expect(page.getByRole('navigation',{name:'Meniu principal'})).toBeVisible();
+ await expect(page.locator('#mobile-nav a[aria-current="page"]')).toHaveAttribute('href','/ro/contact');
+ await page.keyboard.press('Escape');
+ await expect(button).toHaveAttribute('aria-expanded','false');
+ await expect(button).toBeFocused();
+});
 test('Club gallery opens and closes',async({page})=>{
  await page.goto('/ro/gallery');await page.locator('main button img').first().click({timeout:12500});
  await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toBeHidden();
