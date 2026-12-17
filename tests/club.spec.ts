@@ -185,3 +185,34 @@ test('Gym page trainers can be booked for that gym only',async({page,request})=>
  await page.locator('[data-trainer-booking] [data-book]').first().click({timeout:15000});
  await expect(page.getByRole('dialog').locator('summary')).toHaveCount(1,{timeout:15000});
 });
+test('Booking dialog does not offer the club phone while gyms are still loading',async({page})=>{
+ await page.route(/ctgwxc8c\.api(cdn)?\.sanity\.io.*gym/,async route=>{await new Promise(r=>setTimeout(r,2500));await route.continue()});
+ await page.goto('/ru');
+ await page.locator('main [data-book]').first().click();
+ await page.waitForTimeout(600);
+ await expect(page.getByRole('dialog').locator('a[href^="https://wa.me/37369509892"]')).toHaveCount(0);
+});
+test('Trainer booking button names the trainer and the dialog shows who was picked',async({page,request})=>{
+ const trainers=await fromSanity(request,trainersQuery);
+ test.skip(!trainers.length,'no trainers');
+ await page.goto('/ru');
+ const card=page.locator('[data-trainer]').filter({hasText:trainers[0].name}).first();
+ await expect(card).toBeVisible({timeout:15000});
+ await expect(card.getByRole('button',{name:new RegExp('Записаться.*'+trainers[0].name)})).toBeVisible();
+ await card.locator('[data-book]').click();
+ await expect(page.getByRole('dialog').getByText(trainers[0].name,{exact:true})).toBeVisible();
+});
+for(const width of [412,960,1440])test(`Home reserves the trainers section height at ${width}px`,async({page,request},info)=>{
+ test.skip(info.project.name!=='desktop');
+ const trainers=await fromSanity(request,trainersQuery);
+ test.skip(trainers.length!==3,'reserved height is tuned for 3 trainers');
+ await page.setViewportSize({width,height:900});
+ await page.route(/ctgwxc8c\.api(cdn)?\.sanity\.io.*trainer/,async route=>{await new Promise(r=>setTimeout(r,2000));await route.continue()});
+ await page.goto('/ru');
+ const placeholder=page.locator('[data-trainers-placeholder]');
+ await expect(placeholder).toBeAttached();
+ const before=(await placeholder.boundingBox())!.height;
+ await expect(page.locator('[data-trainer]').first()).toBeVisible({timeout:15000});
+ const after=(await page.locator('[data-trainer]').first().locator('xpath=ancestor::section[1]').boundingBox())!.height;
+ expect(Math.abs(before-after)).toBeLessThan(60);
+});

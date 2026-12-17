@@ -42,7 +42,7 @@ function Choices({dismiss,slugs,trainer}:{dismiss:()=>void;slugs?:string[];train
  <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label={c.formats}>
  {(['children','adults'] as const).map(a=><button type="button" key={a} aria-pressed={audience===a} className={'action '+(audience===a?'':'secondary')} onClick={()=>setAudience(audience===a?undefined:a)}>{a==='children'?c.kids:c.adults}</button>)}
  </div>
- {!shown?.length&&<><a href={tel(clubPhone)} className="action">{c.call} {clubPhone}</a><MessengerLinks audience={audience} trainer={trainer}/></>}
+ {Array.isArray(gyms)&&!shown?.length&&<><a href={tel(clubPhone)} className="action">{c.call} {clubPhone}</a><MessengerLinks audience={audience} trainer={trainer}/></>}
  {shown?.map(g=><details key={g.id} className="border-t py-4">
  <summary className="cursor-pointer font-bold text-lg">{g.name}<span className="block font-normal text-sm text-gray-600">{g.address}</span></summary>
  <Times gym={g}/><GymActions gym={g}/><MessengerLinks gym={g} audience={audience} trainer={trainer}/>
@@ -53,10 +53,10 @@ function Choices({dismiss,slugs,trainer}:{dismiss:()=>void;slugs?:string[];train
 export default function Booking({label,gyms,trainer}:{label?:string;gyms?:string[];trainer?:string}){
  const c=useClub(),ref=useRef<HTMLDialogElement>(null),[open,set]=useState(false);
  return <>
- <button type="button" data-book className="action" aria-haspopup="dialog" onClick={()=>{set(true);ref.current?.showModal()}}>{label||c.book}<ArrowUpRight size={18}/></button>
+ <button type="button" data-book className="action" aria-haspopup="dialog" aria-label={trainer?`${label||c.book}: ${trainer}`:undefined} onClick={()=>{set(true);ref.current?.showModal()}}>{label||c.book}<ArrowUpRight size={18}/></button>
  <dialog ref={ref} aria-label={c.schedule} className="booking" onClose={()=>set(false)} onClick={e=>{if(e.target===ref.current)ref.current.close()}}>
  <div className="p-5 sm:p-8">
- <div className="flex justify-between items-start gap-2 mb-4"><h2 className="text-2xl leading-tight">{c.schedule}</h2><button aria-label={c.close} className="p-2 bg-gray-100 rounded-full" onClick={()=>ref.current?.close()}><X/></button></div>
+ <div className="flex justify-between items-start gap-2 mb-4"><div><h2 className="text-2xl leading-tight">{c.schedule}</h2>{trainer&&<p className="text-gray-600 mt-1">{trainer}</p>}</div><button aria-label={c.close} className="p-2 bg-gray-100 rounded-full" onClick={()=>ref.current?.close()}><X/></button></div>
  {open&&<Choices dismiss={()=>ref.current?.close()} slugs={gyms} trainer={trainer}/>}
  </div></dialog></>
 }
