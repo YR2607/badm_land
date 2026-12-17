@@ -21,7 +21,7 @@ const Layout = ({ children }: LayoutProps) => {
       </a>
       
       <Header />
-      <main id="main-content" className="flex-grow" role="main">
+      <main id="main-content" className="flex-grow min-h-[100svh]" role="main">
         {children}
       </main>
       <Footer />

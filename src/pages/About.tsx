@@ -424,7 +424,7 @@ const About: FC = () => {
 
               {/* Additional scroll hint for mobile */}
               <div className="md:hidden flex justify-center mt-4">
-                <div className="flex items-center gap-2 text-xs text-gray-400">
+                <div className="flex items-center gap-2 text-xs text-gray-600">
                   <div className="flex gap-1">
                     <div className="w-1 h-1 rounded-full bg-gray-400" />
                     <div className="w-1 h-1 rounded-full bg-gray-400" />

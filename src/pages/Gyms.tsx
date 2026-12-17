@@ -130,7 +130,7 @@ const Gyms: FC = () => {
               <h2 className="text-4xl md:text-5xl font-black font-display text-zenith-black uppercase tracking-tight">
                 {t('gyms.list.title')}
               </h2>
-              <p className="text-gray-400 font-bold uppercase tracking-widest text-xs">
+              <p className="text-gray-600 font-bold uppercase tracking-widest text-xs">
                 {t('gyms.list.subtitle')}
               </p>
             </div>
@@ -144,7 +144,7 @@ const Gyms: FC = () => {
                 <button
                   key={btn.id}
                   onClick={() => setFilter(btn.id as any)}
-                  className={`whitespace-nowrap px-8 py-3 rounded-[1.5rem] text-[10px] font-black uppercase tracking-widest transition-all ${filter === btn.id ? 'bg-zenith-black text-white shadow-lg' : 'text-gray-400 hover:text-zenith-crimson'}`}
+                  className={`whitespace-nowrap px-8 py-3 rounded-[1.5rem] text-[10px] font-black uppercase tracking-widest transition-all ${filter === btn.id ? 'bg-zenith-black text-white shadow-lg' : 'text-gray-600 hover:text-zenith-crimson'}`}
                 >
                   {btn.label}
                 </button>
@@ -192,7 +192,7 @@ const Gyms: FC = () => {
                           </span>
                         )}
                         {gym.hasAdults && (
-                          <span className="inline-flex items-center gap-2 px-4 py-2 bg-zenith-crimson/5 text-zenith-crimson rounded-xl text-xs font-bold uppercase tracking-widest border border-zenith-crimson/10">
+                          <span className="inline-flex items-center gap-2 px-4 py-2 bg-zenith-crimson/5 text-[#b0111b] rounded-xl text-xs font-bold uppercase tracking-widest border border-zenith-crimson/10">
                             🏸 {t('gyms.tags.adults')}
                           </span>
                         )}

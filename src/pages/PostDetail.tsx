@@ -141,13 +141,13 @@ const PostDetail: React.FC = () => {
                 {post.author?.[0] || 'A'}
               </div>
               <div>
-                <div className="text-[10px] font-black text-zenith-black/40 uppercase tracking-widest mb-1">{t('news.author', 'Автор')}</div>
+                <div className="text-[10px] font-black text-zenith-black/75 uppercase tracking-widest mb-1">{t('news.author', 'Автор')}</div>
                 <div className="font-black text-zenith-black uppercase tracking-tight">{post.author || 'Altius Team'}</div>
               </div>
             </div>
             <div className="w-px h-12 bg-gray-100" />
             <div>
-              <div className="text-[10px] font-black text-zenith-black/40 uppercase tracking-widest mb-1">{t('news.publishedOn', 'Дата публикации')}</div>
+              <div className="text-[10px] font-black text-zenith-black/75 uppercase tracking-widest mb-1">{t('news.publishedOn', 'Дата публикации')}</div>
               <div className="font-black text-zenith-black uppercase tracking-tight">
                 {formattedDate}
               </div>

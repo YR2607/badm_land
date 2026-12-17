@@ -345,7 +345,7 @@ const Blog: FC = () => {
 
                     <div className="flex items-center justify-between pt-6 border-t border-gray-50">
                       {(news as any).author ? (
-                        <span className="text-[10px] font-black text-zenith-black/60 uppercase tracking-[0.2em]">{(news as any).author}</span>
+                        <span className="text-[10px] font-black text-zenith-black/75 uppercase tracking-[0.2em]">{(news as any).author}</span>
                       ) : <div />}
                       <span className="flex items-center gap-2 text-zenith-black group-hover:text-zenith-crimson transition-all font-black text-xs uppercase tracking-widest">
                         <span>{t('news.readMore')}</span>
@@ -378,7 +378,7 @@ const Blog: FC = () => {
                 >
                   ← {t('common.previous')}
                 </button>
-                <div className="text-[10px] font-black text-zenith-black/40 uppercase tracking-[0.2em] hidden md:block">
+                <div className="text-[10px] font-black text-zenith-black/75 uppercase tracking-[0.2em] hidden md:block">
                   {t('common.page')} {page} {t('common.of')} {totalPages} • {t('common.showing')} {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, filteredNews.length)} {t('common.of')} {filteredNews.length}
                 </div>
                 <button

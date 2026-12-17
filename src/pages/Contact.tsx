@@ -106,7 +106,7 @@ const Contact: FC = () => {
                     {(g.hasChildren || g.hasAdults) && (
                       <div className="flex flex-wrap gap-2 mb-8">
                         {g.hasChildren && <span className="text-[10px] font-black text-zenith-crimson uppercase tracking-widest">{t('gyms.tags.children')}</span>}
-                        {g.hasAdults && <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{t('gyms.tags.adults')}</span>}
+                        {g.hasAdults && <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">{t('gyms.tags.adults')}</span>}
                       </div>
                     )}
 
@@ -115,7 +115,7 @@ const Contact: FC = () => {
                         <div className="mt-1 w-2 h-2 rounded-full bg-zenith-crimson shrink-0" />
                         <div>
                           {g.address && <p className="font-black text-zenith-black uppercase tracking-tight leading-tight mb-1">{g.address}</p>}
-                          {g.description && <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">{g.description}</p>}
+                          {g.description && <p className="text-xs font-bold text-gray-600 uppercase tracking-widest">{g.description}</p>}
                         </div>
                       </div>
 

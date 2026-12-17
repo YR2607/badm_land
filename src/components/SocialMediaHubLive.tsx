@@ -147,7 +147,7 @@ const TikTokEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
           {loading && (
             <div className="flex flex-col items-center justify-center gap-4 py-12">
               <div className="w-12 h-12 border-4 border-zenith-black/5 border-t-zenith-crimson rounded-full animate-spin" />
-              <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">{t('socialHub.loadingFeed')}</p>
+              <p className="text-[10px] font-black uppercase tracking-widest text-gray-600">{t('socialHub.loadingFeed')}</p>
             </div>
           )}
 
@@ -404,7 +404,7 @@ const FacebookEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
           {!sdkLoaded && (
             <div className="flex flex-col items-center justify-center gap-4 p-12">
               <div className="w-12 h-12 border-4 border-zenith-black/5 border-t-zenith-crimson rounded-full animate-spin" />
-              <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">{t('socialHub.loadingPosts')}</p>
+              <p className="text-[10px] font-black uppercase tracking-widest text-gray-600">{t('socialHub.loadingPosts')}</p>
             </div>
           )}
 
@@ -474,7 +474,7 @@ const SocialMediaHubLive: FC = () => {
 
           <div className="w-32 h-2 bg-zenith-crimson mx-auto mb-8 rounded-full" />
 
-          <p className="text-gray-400 text-xl md:text-2xl max-w-3xl mx-auto font-bold uppercase tracking-tight">
+          <p className="text-gray-600 text-xl md:text-2xl max-w-3xl mx-auto font-bold uppercase tracking-tight">
             {t('socialHub.subtitle', 'Следите за нашими тренировками, турнирами и новостями клуба')}
           </p>
         </div>
