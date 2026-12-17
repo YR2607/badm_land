@@ -245,3 +245,20 @@ test('Home links the trainers heading to the About page coaches',async({page})=>
  await page.goto('/ru');
  await expect(page.locator('main a[href="/ru/about#coaches"]').first()).toBeVisible({timeout:15000});
 });
+
+test('Booking dialog shows who answers each number and greets them in the message',async({page,request})=>{
+ const owners={'+37369509892':'Dumitru','+37369111553':'Marian'};
+ const gyms=await fromSanity(request,'*[_type=="gym"]{name,phone}');
+ await page.goto('/ro');
+ await page.locator('main [data-book]').first().click();
+ const dialog=page.getByRole('dialog');
+ await expect(dialog.locator('summary')).toHaveCount(gyms.length,{timeout:15000});
+ for(const g of gyms){
+  const name=owners[(g.phone||'').replace(/\s/g,'')];
+  if(!name)continue;
+  const block=dialog.locator('details').filter({has:page.locator('summary',{hasText:g.name})});
+  await block.locator('summary').click();
+  await expect(block).toContainText(name);
+  await expect(block.locator('a[href^="https://wa.me/"]')).toHaveAttribute('href',new RegExp('text=.*'+name));
+ }
+});

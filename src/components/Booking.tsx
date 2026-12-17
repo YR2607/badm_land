@@ -4,7 +4,7 @@ import LocalizedLink from './LocalizedLink';
 import {clubPhone, directions,tel,timetable,useClub,useGyms} from '../lib/club';
 import {CmsGym} from '../lib/cms';
 import {summarizeSlots,FULL_SCHEDULE,type Audience} from '../lib/schedule';
-import {bookingText,normalizePhone,telegramUrl,viberUrl,whatsappUrl} from '../lib/messengers';
+import {bookingText,contactName,normalizePhone,telegramUrl,viberUrl,whatsappUrl} from '../lib/messengers';
 
 export function Times({gym,audience}:{gym:CmsGym;audience?:Audience}){
  const c=useClub();
@@ -22,17 +22,22 @@ export function GymActions({gym}:{gym:CmsGym}){
  return <div className="flex flex-wrap gap-2"><a className="action" href={tel(gym.phone||clubPhone)}><Phone size={16}/>{c.call}</a><a className="action secondary" href={directions(gym)} target="_blank" rel="noopener noreferrer"><Navigation size={16}/>{c.route}</a></div>
 }
 const WRITE={ru:'Написать',ro:'Scrie',en:'Message'};
+const CONTACT={ru:'Контактное лицо',ro:'Persoană de contact',en:'Contact person'};
 const WHO={ru:'Для кого',ro:'Pentru cine',en:'Who is it for'};
 const serves=(g:CmsGym,a:Audience)=>(a==='children'?g.hasChildren:g.hasAdults)!==false;
 // Links only: no form, nothing typed on this site is stored or sent anywhere.
 export function MessengerLinks({gym,audience,trainer}:{gym?:CmsGym;audience?:Audience;trainer?:string}){
  const c=useClub();
  const phone=normalizePhone(gym?.phone,clubPhone);
- const text=bookingText(c.lang,{gym:gym?.name,audience,trainer});
+ const who=contactName(gym?.phone||clubPhone,gym?.contactName);
+ const text=bookingText(c.lang,{gym:gym?.name,audience,trainer,contact:who});
  const telegram=gym?.telegram?telegramUrl(gym.telegram,text):null;
  const links:[string,string,string][]=[['whatsapp','WhatsApp',whatsappUrl(phone,text)],['viber','Viber',viberUrl(phone)],...(telegram?[['telegram','Telegram',telegram] as [string,string,string]]:[])];
- return <div className="flex flex-wrap gap-2 mt-2" role="group" aria-label={WRITE[c.lang]}>
+ return <div className="mt-2">
+ {who&&<p className="text-sm text-gray-600">{CONTACT[c.lang]}: <strong>{who}</strong></p>}
+ <div className="flex flex-wrap gap-2 mt-2" role="group" aria-label={who?`${WRITE[c.lang]}: ${who}`:WRITE[c.lang]}>
  {links.map(([id,name,href])=><a key={id} data-messenger={id} className="action secondary" href={href} {...(id==="viber"?{}:{target:"_blank",rel:"noopener noreferrer"})}><MessageCircle size={16}/>{name}</a>)}
+ </div>
  </div>
 }
 function Choices({dismiss,slugs,trainer}:{dismiss:()=>void;slugs?:string[];trainer?:string}){

@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {normalizePhone,bookingText,whatsappUrl,viberUrl,telegramUrl} from '../src/lib/messengers';
+import {normalizePhone,bookingText,whatsappUrl,viberUrl,telegramUrl,contactName} from '../src/lib/messengers';
 
 test.beforeEach(async ({},info)=>{test.skip(info.project.name!=='desktop')});
 const FALLBACK='+373 69 509 892';
@@ -37,4 +37,18 @@ test('prefilled text uses a neutral coach label that works for any name',()=>{
  expect(bookingText('ru',{trainer:'Ксения Гуцу'})).toContain('тренер: Ксения Гуцу');
  expect(bookingText('ro',{trainer:'Xenia Gutu'})).toContain('antrenor: Xenia Gutu');
  expect(bookingText('ru',{trainer:'Ксения Гуцу'})).not.toContain('к тренеру');
+});
+
+test('known phone numbers belong to their contact person',()=>{
+ expect(contactName('+37369509892')).toBe('Dumitru');
+ expect(contactName('+373 69 111 553')).toBe('Marian');
+ expect(contactName('069111553')).toBe('Marian');
+ expect(contactName('+37322000000')).toBeUndefined();
+ expect(contactName('+37322000000','Ion')).toBe('Ion');
+});
+test('greeting names the contact person when known',()=>{
+ expect(bookingText('ru',{contact:'Marian'})).toMatch(/^Здравствуйте, Marian!/);
+ expect(bookingText('ro',{contact:'Marian'})).toMatch(/^Bună ziua, Marian!/);
+ expect(bookingText('en',{contact:'Marian'})).toMatch(/^Hello, Marian!/);
+ expect(bookingText('ru',{})).toMatch(/^Здравствуйте!/);
 });

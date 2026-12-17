@@ -65,6 +65,12 @@ export default defineType({
       validation: (r: any) => r.custom((v?: string) => !v || /^\+?[0-9 ()\-]{8,20}$/.test(v) || 'Нужен один номер, например +373 69 123 456 (без запятых и букв)').warning()
     }),
     defineField({
+      name: 'contactName',
+      title: 'Контактное лицо',
+      description: 'Имя человека, который отвечает по телефону зала (например Dumitru). Показывается в окне записи и в приветствии сообщения. Если пусто, имя берётся из списка известных номеров.',
+      type: 'string'
+    }),
+    defineField({
       name: 'telegram',
       title: 'Telegram (имя пользователя)',
       description: 'Например altius_md. Если заполнено, в окне записи появится кнопка Telegram. Телефон зала используется для звонка, WhatsApp и Viber.',

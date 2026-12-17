@@ -653,6 +653,7 @@ export type CmsGym = {
   address?: string;
   phone?: string;
   telegram?: string;
+  contactName?: string;
   email?: string;
   location?: {lat:number;lng:number};
   mapUrl?: string;
@@ -721,6 +722,7 @@ export const fetchGyms = async (lang: string = 'ru'): Promise<CmsGym[]> => {
       address,
       phone,
       telegram,
+      contactName,
       email,
       mapUrl,location,
       "gallery": gallery[].asset->url,
@@ -794,6 +796,7 @@ export const fetchGymBySlug = async (slug: string, lang: string = 'ru'): Promise
       address,
       phone,
       telegram,
+      contactName,
       email,
       mapUrl,location,
       "gallery": gallery[].asset->url,
