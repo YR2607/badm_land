@@ -60,13 +60,16 @@ export default defineType({
     defineField({
       name: 'phone',
       title: 'Телефон',
-      type: 'string'
+      description: 'Один номер в формате +373 69 123 456. Он же используется для WhatsApp и Viber.',
+      type: 'string',
+      validation: (r: any) => r.custom((v?: string) => !v || /^\+?[0-9 ()\-]{8,20}$/.test(v) || 'Нужен один номер, например +373 69 123 456 (без запятых и букв)').warning()
     }),
     defineField({
       name: 'telegram',
       title: 'Telegram (имя пользователя)',
       description: 'Например altius_md. Если заполнено, в окне записи появится кнопка Telegram. Телефон зала используется для звонка, WhatsApp и Viber.',
-      type: 'string'
+      type: 'string',
+      validation: (r: any) => r.custom((v?: string) => !v || /^(https?:\/\/(www\.)?t\.me\/|t\.me\/|@)?[A-Za-z][A-Za-z0-9_]{4,31}\/?$/.test(v.trim()) || 'Имя пользователя Telegram: от 5 до 32 латинских букв, цифр или _ (например altius_md). Ссылки-приглашения вида t.me/+… не подходят.')
     }),
     defineField({
       name: 'email',

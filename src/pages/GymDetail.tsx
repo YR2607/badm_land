@@ -1,5 +1,4 @@
-import Booking from '../components/Booking';
-import {Times,GymActions} from '../components/Booking';
+import Booking,{Times,GymActions} from '../components/Booking';
 import { FC, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import LocalizedLink from '../components/LocalizedLink'

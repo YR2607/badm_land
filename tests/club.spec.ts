@@ -155,21 +155,24 @@ test('Messenger click analytics carry only the channel',async({page})=>{
  await dialog.locator('a[href^="https://wa.me/"]').first().click();
  expect(await page.evaluate(()=>window['lastEvent'])).toEqual(['event','messenger_click',{language:'ro',section:'home',channel:'whatsapp'}]);
 });
-const SANITY='https://ctgwxc8c.api.sanity.io/v2023-05-03/data/query/production?query=';
+// Same CDN the site reads from, so expectations match what visitors get right after publishing.
+const SANITY='https://ctgwxc8c.apicdn.sanity.io/v2023-05-03/data/query/production?query=';
 const fromSanity=async(request,groq:string)=>(await (await request.get(SANITY+encodeURIComponent(groq))).json()).result;
 const trainersQuery='*[_type=="trainer"]{name,"gyms":count(*[_type=="gym" && references(^._id)])}';
 test('Home shows a card for every trainer',async({page,request})=>{
  const trainers=await fromSanity(request,trainersQuery);
+ test.skip(!trainers.length,'no trainers to show');
  await page.goto('/ru');
  await expect(page.locator('[data-trainer]')).toHaveCount(trainers.length,{timeout:15000});
- for(const t of trainers)await expect(page.locator('[data-trainer]').filter({hasText:t.name})).toHaveCount(1);
+ for(const t of trainers)await expect(page.locator('[data-trainer]').filter({has:page.getByRole('heading',{name:t.name,exact:true})})).toHaveCount(1);
 });
 test('Trainer booking is scoped to the trainer gyms and names the trainer',async({page,request})=>{
  const trainers=await fromSanity(request,trainersQuery),totalGyms=await fromSanity(request,'count(*[_type=="gym"])');
+ test.skip(!trainers.length,'no trainers to book');
  await page.goto('/ru');
  await expect(page.locator('[data-trainer]').first()).toBeVisible({timeout:15000});
  for(const t of trainers){
-  const card=page.locator('[data-trainer]').filter({hasText:t.name});
+  const card=page.locator('[data-trainer]').filter({has:page.getByRole('heading',{name:t.name,exact:true})});
   await card.locator('[data-book]').click();
   const dialog=page.getByRole('dialog');
   await expect(dialog.locator('summary')).toHaveCount(t.gyms||totalGyms,{timeout:15000});
@@ -196,7 +199,7 @@ test('Trainer booking button names the trainer and the dialog shows who was pick
  const trainers=await fromSanity(request,trainersQuery);
  test.skip(!trainers.length,'no trainers');
  await page.goto('/ru');
- const card=page.locator('[data-trainer]').filter({hasText:trainers[0].name}).first();
+ const card=page.locator('[data-trainer]').filter({has:page.getByRole('heading',{name:trainers[0].name,exact:true})}).first();
  await expect(card).toBeVisible({timeout:15000});
  await expect(card.getByRole('button',{name:new RegExp('Записаться.*'+trainers[0].name)})).toBeVisible();
  await card.locator('[data-book]').click();
@@ -215,4 +218,30 @@ for(const width of [412,960,1440])test(`Home reserves the trainers section heigh
  await expect(page.locator('[data-trainer]').first()).toBeVisible({timeout:15000});
  const after=(await page.locator('[data-trainer]').first().locator('xpath=ancestor::section[1]').boundingBox())!.height;
  expect(Math.abs(before-after)).toBeLessThan(60);
+});
+
+test('Viber link opens in the same tab so a missing app does not leave an empty tab',async({page})=>{
+ await page.goto('/ro');
+ const dialog=await openFirstGym(page);
+ const viber=dialog.locator('a[href^="viber://chat"]').first();
+ await expect(viber).toBeVisible();
+ await expect(viber).not.toHaveAttribute('target','_blank');
+ await expect(dialog.locator('a[href^="https://wa.me/"]').first()).toHaveAttribute('target','_blank');
+});
+test('Audience chips have their own label and narrow the gyms and times shown',async({page,request})=>{
+ const gyms=await fromSanity(request,'*[_type=="gym"]{hasChildren,hasAdults}');
+ const kidsGyms=gyms.filter(g=>g.hasChildren!==false).length;
+ await page.goto('/ro');
+ await page.locator('main [data-book]').first().click();
+ const dialog=page.getByRole('dialog');
+ await expect(dialog.locator('summary').first()).toBeVisible({timeout:15000});
+ await expect(dialog.getByRole('group',{name:'Pentru cine'})).toBeVisible();
+ await dialog.getByRole('button',{name:'Copii'}).click();
+ await expect(dialog.locator('summary')).toHaveCount(kidsGyms);
+ await dialog.locator('summary').first().click();
+ await expect(dialog.locator('strong',{hasText:'Adulți'})).toHaveCount(0);
+});
+test('Home links the trainers heading to the About page coaches',async({page})=>{
+ await page.goto('/ru');
+ await expect(page.locator('main a[href="/ru/about#coaches"]').first()).toBeVisible({timeout:15000});
 });

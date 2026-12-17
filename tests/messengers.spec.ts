@@ -26,3 +26,15 @@ test('booking text names the gym, audience and trainer',()=>{
  expect(ru).toContain('Altius');expect(ru).toContain('дет');expect(ru).toContain('Ксения');
  expect(bookingText('en',{}).length).toBeGreaterThan(5);
 });
+
+test('phone formats with a trunk zero in brackets or 00 prefix normalize',()=>{
+ for(const raw of ['+373 (0) 69 509 892','00373 69 509 892','+373 (069) 509 892'])expect(normalizePhone(raw,'+373 22 000 000')).toBe('37369509892');
+});
+test('telegram url tolerates a trailing slash',()=>{
+ expect(telegramUrl('https://t.me/altius_md/','Hi')).toBe('https://t.me/altius_md?text=Hi');
+});
+test('prefilled text uses a neutral coach label that works for any name',()=>{
+ expect(bookingText('ru',{trainer:'Ксения Гуцу'})).toContain('тренер: Ксения Гуцу');
+ expect(bookingText('ro',{trainer:'Xenia Gutu'})).toContain('antrenor: Xenia Gutu');
+ expect(bookingText('ru',{trainer:'Ксения Гуцу'})).not.toContain('к тренеру');
+});

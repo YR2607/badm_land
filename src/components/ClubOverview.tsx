@@ -19,6 +19,6 @@ export default function ClubOverview(){
  <h3>{g.name}</h3><p>{g.address}</p><Times gym={g}/><span>{c.details} <ArrowUpRight size={18}/></span>
  </LocalizedLink>)}</div></div></section>}
  {!team&&<section aria-hidden="true" data-trainers-placeholder className="min-h-[892px] min-[901px]:min-h-[513px]"/>}
- {!!team?.length&&<section className="club-wrap strip"><h2>{c.coaches}</h2><TrainerCards trainers={team}/></section>}
+ {!!team?.length&&<section className="club-wrap strip"><h2><LocalizedLink to="/about#coaches">{c.coaches}</LocalizedLink></h2><TrainerCards trainers={team}/></section>}
  </>
 }
