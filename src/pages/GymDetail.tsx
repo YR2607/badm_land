@@ -4,6 +4,8 @@ import { useParams } from 'react-router-dom'
 import LocalizedLink from '../components/LocalizedLink'
 import { useTranslation } from 'react-i18next'
 import { MapPin, Phone, Mail, ArrowLeft, Clock, CheckCircle } from 'lucide-react'
+import { useClub } from '../lib/club'
+import { CONTACT_LABEL, contactName } from '../lib/messengers'
 import { fetchGymBySlug, sized, type CmsGym } from '../lib/cms'
 import { addCmsDevMarkers } from '../utils/cmsDevMarker'
 import Breadcrumbs from '../components/Breadcrumbs'
@@ -18,6 +20,7 @@ const toAbsoluteUrl = (url?: string): string | undefined =>
 const GymDetail: FC = () => {
   const { slug } = useParams<{ slug: string }>()
   const { t, i18n } = useTranslation()
+  const { lang } = useClub()
   const [gym, setGym] = useState<CmsGym | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -184,6 +187,7 @@ const GymDetail: FC = () => {
                         <a href={`tel:${gym.phone}`} className="text-lg font-black font-display text-white hover:text-zenith-crimson transition-colors">
                           {gym.phone}
                         </a>
+                        {contactName(gym.phone,gym.contactName)&&<p data-contact-name className="mt-1 text-sm text-white/70">{CONTACT_LABEL[lang]}: <strong>{contactName(gym.phone,gym.contactName)}</strong></p>}
                       </div>
                     </div>
                   )}

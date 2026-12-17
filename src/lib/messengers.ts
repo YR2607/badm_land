@@ -42,3 +42,5 @@ const OWNERS:Record<string,string>={'37369509892':'Dumitru','37369111553':'Maria
 export function contactName(phone:string|undefined,explicit?:string):string|undefined{
  return explicit?.trim()||OWNERS[normalizePhone(phone,'')];
 }
+
+export const CONTACT_LABEL:Record<Lang,string>={ru:'Контактное лицо',ro:'Persoană de contact',en:'Contact person'};

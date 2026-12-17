@@ -88,6 +88,7 @@ export type CmsContactGymCard = {
   address?: string;
   description?: string;
   phone?: string;
+  contactName?: string;
   email?: string;
   location?: {lat:number;lng:number};
   mapUrl?: string;
@@ -113,6 +114,7 @@ export async function fetchContactGymsCards(lang: string = 'ru'): Promise<CmsCon
       address: g.address,
       description: g.description,
       phone: g.phone,
+      contactName: g.contactName,
       email: g.email,
       location:g.location,
       mapUrl: g.mapUrl,

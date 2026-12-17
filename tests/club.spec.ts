@@ -281,3 +281,20 @@ test('Home remembers the trainers section height for the next visit',async({page
  const saved=Number(await page.evaluate(()=>localStorage.getItem('altius:trainers-h:ru:wide')));
  expect(Math.abs(saved-real)).toBeLessThanOrEqual(2);
 });
+const gymPhones='*[_type=="gym" && defined(phone)]{"slug":slug.current,phone,contactName}';
+const OWNER:Record<string,string>={'37369509892':'Dumitru','37369111553':'Marian'};
+const nameFor=(g:{phone:string;contactName?:string})=>g.contactName?.trim()||OWNER[g.phone.replace(/\D/g,'').replace(/^3730/,'373')];
+test('Contact page shows who answers each phone',async({page,request})=>{
+ const gyms=(await fromSanity(request,gymPhones)).filter(nameFor);
+ test.skip(!gyms.length,'no gym with a known contact person');
+ await page.goto('/ru/contact');
+ await expect(page.locator('[data-contact-name]').first()).toBeVisible({timeout:15000});
+ for(const g of gyms)await expect(page.locator(`a[href="tel:${g.phone}"] ~ [data-contact-name], [data-contact-name]:near(a[href="tel:${g.phone}"])`).filter({hasText:nameFor(g)}).first()).toBeVisible();
+ await expect(page.locator('[data-club-phone-name]')).toContainText('Dumitru');
+});
+test('Gym page shows who answers the phone',async({page,request})=>{
+ const g=(await fromSanity(request,gymPhones)).find(nameFor);
+ test.skip(!g,'no gym with a known contact person');
+ await page.goto('/ru/gyms/'+g.slug);
+ await expect(page.locator('[data-contact-name]').first()).toContainText(nameFor(g)!,{timeout:15000});
+});

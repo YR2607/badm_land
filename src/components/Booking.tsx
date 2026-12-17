@@ -4,7 +4,7 @@ import LocalizedLink from './LocalizedLink';
 import {clubPhone, directions,tel,timetable,useClub,useGyms} from '../lib/club';
 import {CmsGym} from '../lib/cms';
 import {summarizeSlots,FULL_SCHEDULE,type Audience} from '../lib/schedule';
-import {bookingText,contactName,normalizePhone,telegramUrl,viberUrl,whatsappUrl} from '../lib/messengers';
+import {CONTACT_LABEL as CONTACT,bookingText,contactName,normalizePhone,telegramUrl,viberUrl,whatsappUrl} from '../lib/messengers';
 
 export function Times({gym,audience}:{gym:CmsGym;audience?:Audience}){
  const c=useClub();
@@ -22,7 +22,6 @@ export function GymActions({gym}:{gym:CmsGym}){
  return <div className="flex flex-wrap gap-2"><a className="action" href={tel(gym.phone||clubPhone)}><Phone size={16}/>{c.call}</a><a className="action secondary" href={directions(gym)} target="_blank" rel="noopener noreferrer"><Navigation size={16}/>{c.route}</a></div>
 }
 const WRITE={ru:'Написать',ro:'Scrie',en:'Message'};
-const CONTACT={ru:'Контактное лицо',ro:'Persoană de contact',en:'Contact person'};
 const WHO={ru:'Для кого',ro:'Pentru cine',en:'Who is it for'};
 const serves=(g:CmsGym,a:Audience)=>(a==='children'?g.hasChildren:g.hasAdults)!==false;
 // Links only: no form, nothing typed on this site is stored or sent anywhere.

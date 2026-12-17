@@ -1,4 +1,5 @@
-import {clubPhone,tel} from '../lib/club';
+import {clubPhone,tel,useClub} from '../lib/club';
+import {CONTACT_LABEL,contactName} from '../lib/messengers';
 import { lazy,Suspense,type FC,type ReactNode, useEffect, useRef, useState } from 'react';
 import { MapPin, Phone, Mail, Clock, ExternalLink } from 'lucide-react';
 import { isCmsEnabled, fetchContactHero, type CmsHero, fetchContactInfo, type CmsContactInfo, fetchContactGymsCards, type CmsContactGymCard } from '../lib/cms';
@@ -25,6 +26,7 @@ function WhenVisible({className,children}:{className:string;children:ReactNode})
 }
 const Contact: FC = () => {
   const { t, i18n } = useTranslation();
+  const { lang } = useClub()
   const [heroData, setHeroData] = useState<CmsHero | null>(null);
   const [contactCms, setContactCms] = useState<CmsContactInfo | null>(null);
   const [contactGyms, setContactGyms] = useState<CmsContactGymCard[]>([]);
@@ -91,6 +93,7 @@ const Contact: FC = () => {
       {/* Contact Info Cards */}
       <div className="club-wrap flex flex-wrap gap-3 py-6">
       <a className="action" href={tel(phone)}><Phone size={18}/>{phone}</a>
+      {contactName(phone)&&<span data-club-phone-name className="self-center text-sm text-gray-700">{CONTACT_LABEL[lang]}: <strong>{contactName(phone)}</strong></span>}
       {mail&&<a className="action secondary" href={'mailto:'+mail}><Mail size={18}/>{mail}</a>}
       </div>
       <section><div className="club-wrap pb-16"><div className="grid gap-5 lg:grid-cols-3">
@@ -138,6 +141,9 @@ const Contact: FC = () => {
                             <Phone className="w-4 h-4" />
                             {g.phone}
                           </a>
+                        )}
+                        {g.phone && contactName(g.phone,g.contactName) && (
+                          <p data-contact-name className="text-xs font-bold text-gray-600">{CONTACT_LABEL[lang]}: <strong>{contactName(g.phone,g.contactName)}</strong></p>
                         )}
                         {g.email && (
                           <a href={`mailto:${g.email}`} className="flex items-center gap-3 text-sm font-black text-zenith-black/60 hover:text-zenith-crimson transition-colors uppercase tracking-widest">
