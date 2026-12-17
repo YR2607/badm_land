@@ -63,6 +63,12 @@ export default defineType({
       type: 'string'
     }),
     defineField({
+      name: 'telegram',
+      title: 'Telegram (имя пользователя)',
+      description: 'Например altius_md. Если заполнено, в окне записи появится кнопка Telegram. Телефон зала используется для звонка, WhatsApp и Viber.',
+      type: 'string'
+    }),
+    defineField({
       name: 'email',
       title: 'Email',
       type: 'string'

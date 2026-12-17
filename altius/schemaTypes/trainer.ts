@@ -31,6 +31,12 @@ export default defineType({
       }
     }),
     defineField({
+      name: 'order',
+      title: 'Порядок показа',
+      description: 'Чем меньше число, тем выше тренер в списках. Без числа — в конце.',
+      type: 'number'
+    }),
+    defineField({
       name: 'photo',
       title: 'Фотография',
       type: 'image',

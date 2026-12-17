@@ -370,7 +370,9 @@ export type CmsFounder = {
 };
 
 export type CmsTrainer = {
+  id?: string;
   name: string;
+  gyms?: Array<{ slug: string; name: string }>;
   role: string;
   experience?: string;
   specialization?: string;
@@ -650,6 +652,7 @@ export type CmsGym = {
   badgeColor?: string;
   address?: string;
   phone?: string;
+  telegram?: string;
   email?: string;
   location?: {lat:number;lng:number};
   mapUrl?: string;
@@ -717,6 +720,7 @@ export const fetchGyms = async (lang: string = 'ru'): Promise<CmsGym[]> => {
       badgeColor,
       address,
       phone,
+      telegram,
       email,
       mapUrl,location,
       "gallery": gallery[].asset->url,
@@ -789,6 +793,7 @@ export const fetchGymBySlug = async (slug: string, lang: string = 'ru'): Promise
       badgeColor,
       address,
       phone,
+      telegram,
       email,
       mapUrl,location,
       "gallery": gallery[].asset->url,
@@ -840,7 +845,12 @@ export const fetchGymBySlug = async (slug: string, lang: string = 'ru'): Promise
 export async function fetchTrainers(lang: string = 'ru'): Promise<CmsTrainer[]> {
   try {
     const list = await (await getClient()).fetch(
-      groq`*[_type == "trainer"] | order(_createdAt asc) {
+      groq`*[_type == "trainer"] | order(coalesce(order, 9999) asc, _createdAt asc) {
+        "id": _id,
+        "gyms": *[_type == "gym" && references(^._id)] | order(_createdAt asc) {
+          "slug": slug.current,
+          "name": select($lang=="en" && defined(name_en)=>name_en, $lang=="ro" && defined(name_ro)=>name_ro, name)
+        },
         "name": select($lang=="en" && defined(name_en)=>name_en, $lang=="ro" && defined(name_ro)=>name_ro, name),
         role,
         "experience": select($lang=="en" && defined(experience_en)=>experience_en, $lang=="ro" && defined(experience_ro)=>experience_ro, experience),
