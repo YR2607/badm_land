@@ -30,6 +30,7 @@ export default function Schedule(){
     {gyms.map(g=><button type="button" key={g.id} aria-pressed={gym===g.slug} className={chip(gym===g.slug)} onClick={()=>set('gym',g.slug)}>{g.name}</button>)}
    </div>
   </div>}
+  <h2 className="sr-only">{c.choose}</h2>
   {gyms?.length?<ScheduleView gyms={gyms} gym={gym} audience={audience}/>
    :gyms?<a href={tel(clubPhone)} className="action">{c.call} {clubPhone}</a>:null}
   <div className="mt-10"><Booking/></div>

@@ -57,7 +57,7 @@ const Header: React.FC = () => {
   const isActive = (path: string) => pathWithoutLang === path;
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${isHome ? (scrolled ? 'bg-white/80 backdrop-blur-2xl border-b border-gray-100 shadow-sm' : 'bg-transparent') : 'bg-white/80 backdrop-blur-2xl border-b border-gray-100 shadow-sm'}`}>
+    <header className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${isHome ? (scrolled ? 'bg-white/80 backdrop-blur-2xl border-b border-gray-100 shadow-sm' : 'bg-black/55 backdrop-blur-md') : 'bg-white/80 backdrop-blur-2xl border-b border-gray-100 shadow-sm'}`}>
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <LocalizedLink to="/" className="flex items-center space-x-3 group">
@@ -131,7 +131,7 @@ const Header: React.FC = () => {
             </LocalizedLink>
           ))}
           <div className="pt-6 border-t border-gray-100 space-y-3">
-            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-400">{t('navigation.languageSelect')}</span>
+            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-600">{t('navigation.languageSelect')}</span>
             <LanguageSwitcher inline onSelect={() => setIsMenuOpen(false)} />
           </div>
         </div>

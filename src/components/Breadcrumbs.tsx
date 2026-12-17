@@ -110,7 +110,6 @@ const Breadcrumbs = ({ items, className = '', isDark = false }: BreadcrumbsProps
                   <LocalizedLink
                     to={item.path}
                     className={`flex items-center gap-1.5 transition-colors font-medium ${isDark ? 'text-white/60 hover:text-zenith-crimson' : 'text-gray-600 hover:text-primary-blue'}`}
-                    aria-label={isFirst ? t('breadcrumbs.home', 'Вернуться на главную') : undefined}
                   >
                     {isFirst && <Home className="w-4 h-4" aria-hidden="true" />}
                     <span>{item.label}</span>

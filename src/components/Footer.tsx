@@ -80,7 +80,7 @@ const Footer: React.FC = () => {
           {/* Navigation Block */}
           <div className="md:col-span-6 lg:col-span-3 bg-white border border-gray-100 rounded-[2.5rem] p-10 md:p-12 flex flex-col justify-between">
             <div>
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/30 mb-5">{t('footer.quickLinks')}</h3>
+              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/75 mb-5">{t('footer.quickLinks')}</h3>
               <ul className="space-y-4">
                 {[
                   { path: '/', label: t('navigation.home') },
@@ -106,7 +106,7 @@ const Footer: React.FC = () => {
             <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-black/5 rotate-45 translate-x-12 -translate-y-12" />
 
             <div>
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/30 mb-5">{t('footer.contactInfo', 'Контактная информация')}</h3>
+              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/75 mb-5">{t('footer.contactInfo', 'Контактная информация')}</h3>
               <ul className="space-y-4">
                 {cmsAddress && (
                 <li className="flex items-start space-x-4">
@@ -114,7 +114,7 @@ const Footer: React.FC = () => {
                     <MapPin size={20} />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/60 mb-1">{t('footer.labels.address', 'Адрес')}</span>
+                    <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/75 mb-1">{t('footer.labels.address', 'Адрес')}</span>
                     <span className="text-lg font-bold text-zenith-black">{cmsAddress}</span>
                   </div>
                 </li>
@@ -125,7 +125,7 @@ const Footer: React.FC = () => {
                     <Phone size={20} />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/60 mb-1">{t('footer.labels.phone', 'Телефон')}</span>
+                    <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/75 mb-1">{t('footer.labels.phone', 'Телефон')}</span>
                     <a href={tel(cmsPhone)} className="font-bold underline">{cmsPhone}</a>
                   </div>
                 </li>
@@ -135,7 +135,7 @@ const Footer: React.FC = () => {
                     <Clock size={20} />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/60 mb-1">{t('footer.labels.workingHours', 'Часы работы')}</span>
+                    <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/75 mb-1">{t('footer.labels.workingHours', 'Часы работы')}</span>
                     <div className="text-lg font-bold text-zenith-black leading-tight">
                       <LocalizedLink className="underline" to="/gyms">{c.hours}</LocalizedLink>
                     </div>
@@ -148,7 +148,7 @@ const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col md:flex-row justify-between items-center px-10">
-          <p className="text-zenith-black/40 text-xs font-black uppercase tracking-widest mb-4 md:mb-0">
+          <p className="text-zenith-black/75 text-xs font-black uppercase tracking-widest mb-4 md:mb-0">
             © {new Date().getFullYear()} {brandName} {t('footer.badmintonClub')}. {t('footer.allRightsReserved')}
           </p>
         </div>

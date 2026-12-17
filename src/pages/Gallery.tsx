@@ -228,14 +228,14 @@ const Gallery: FC = () => {
                 ) : (sectionImages[s.id] || []).length === 0 ? (
                   <div className="text-center py-24">
                     <ImageIcon className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                    <p className="text-sm font-bold uppercase tracking-widest text-gray-400">
+                    <p className="text-sm font-bold uppercase tracking-widest text-gray-600">
                       {isCmsEnabled ? t('gallery.noMaterials') : t('gallery.cmsNotConfigured')}
                     </p>
                   </div>
                 ) : (
                   <>
                     {/* Photo count */}
-                    <div className="mb-6 text-xs font-black uppercase tracking-widest text-gray-400">
+                    <div className="mb-6 text-xs font-black uppercase tracking-widest text-gray-600">
                       {(sectionImages[s.id] || []).length} {t('gallery.photo')}
                     </div>
                     {/* Masonry — natural photo proportions, no cropping */}
@@ -287,7 +287,7 @@ const Gallery: FC = () => {
                 ) : categories.length === 0 ? (
                   <div className="text-center py-24">
                     <Trophy className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                    <p className="text-sm font-bold uppercase tracking-widest text-gray-400">
+                    <p className="text-sm font-bold uppercase tracking-widest text-gray-600">
                       {isCmsEnabled ? t('gallery.noMaterials') : t('gallery.cmsNotConfigured')}
                     </p>
                   </div>
@@ -406,7 +406,7 @@ const Gallery: FC = () => {
                                   {cat.tags && cat.tags.length > 0 && (
                                     <div className="flex flex-wrap gap-2">
                                       {cat.tags.slice(0, 3).map((tag: string) => (
-                                        <span key={tag} className="px-2.5 py-1 bg-gray-50 text-gray-400 text-[10px] font-black uppercase tracking-widest rounded-lg">
+                                        <span key={tag} className="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-black uppercase tracking-widest rounded-lg">
                                           {tag}
                                         </span>
                                       ))}
@@ -453,7 +453,7 @@ const Gallery: FC = () => {
                                   {(['photo', 'video'] as const).map((tabType) => (
                                     <button
                                       key={tabType}
-                                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === tabType ? 'bg-zenith-black text-white shadow-md' : 'text-gray-400 hover:text-zenith-black'}`}
+                                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === tabType ? 'bg-zenith-black text-white shadow-md' : 'text-gray-600 hover:text-zenith-black'}`}
                                       onClick={() => setTabByCat((prev) => ({ ...prev, [cat.id]: tabType }))}
                                     >
                                       {tabType === 'photo' ? <ImageIcon className="w-3 h-3" /> : <VideoIcon className="w-3 h-3" />}

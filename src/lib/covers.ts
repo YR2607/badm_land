@@ -8,3 +8,7 @@ export const covers:Record<string,string>={
   "adult": "https://cdn.sanity.io/images/ctgwxc8c/production/b04a8cf1ef0a99678556e705b7a9f8fe33e26ada-600x400.jpg",
   "court": "https://cdn.sanity.io/images/ctgwxc8c/production/2b41850c695acfc5a6c964fadfb429add6e1689c-1600x1017.jpg"
 }
+export const coverWidths=[480,800,1280];
+export const coverSizes='(max-width:768px) 100vw, 70vw';
+export const coverUrl=(photo:string,w:number)=>`${photo}?auto=format&q=60&w=${w}`;
+export const coverSrcSet=(photo:string)=>coverWidths.map(w=>`${coverUrl(photo,w)} ${w}w`).join(',');

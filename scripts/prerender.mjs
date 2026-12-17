@@ -261,9 +261,15 @@ function generate(lang, pagePath, overrides = {}) {
       ].filter(Boolean).join('\n')
     : '';
 
+  // The home hero video is rendered by React, so its poster (the LCP element)
+  // would only be discovered after the JS bundle runs. Preload it on the home page only.
+  html = html.replace(/\s*<link rel="preload" href="\/jump-poster\.jpg"[^>]*>/g, '');
+  const heroPreload = pathPart === ''
+    ? '    <link rel="preload" href="/jump-poster.jpg" as="image" fetchpriority="high" />\n'
+    : '';
   html = html.replace(
     '</head>',
-    `${schemaHtml}\n${articleMeta ? `${articleMeta}\n` : ''}  </head>`
+    `${heroPreload}${schemaHtml}\n${articleMeta ? `${articleMeta}\n` : ''}  </head>`
   );
 
   const navLinks = Object.entries(NAV_LABELS[lang])

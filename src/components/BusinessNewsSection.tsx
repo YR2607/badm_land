@@ -69,7 +69,7 @@ const BusinessNewsSection: FC = () => {
         </div>
 
         {loading && (
-          <div className="text-center py-20">
+          <div className="text-center py-20 min-h-[1000px] md:min-h-[700px]">
             <div className="inline-block w-12 h-12 border-4 border-zenith-black/10 border-t-zenith-crimson rounded-full animate-spin" />
           </div>
         )}
