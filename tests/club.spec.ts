@@ -120,3 +120,38 @@ test('Program pages show only their own group',async({page})=>{
  await expect(adults).toContainText('Пн',{timeout:15000});
  await expect(adults).not.toContainText('Дети');
 });
+async function openFirstGym(page){
+ await page.locator('main [data-book]').first().click();
+ const dialog=page.getByRole('dialog');
+ await dialog.locator('summary').first().click({timeout:15000});
+ return dialog;
+}
+test('Quick booking offers messenger links and no form',async({page})=>{
+ await page.goto('/ro');
+ const dialog=await openFirstGym(page);
+ await expect(dialog.locator('a[href^="https://wa.me/"]').first()).toBeVisible();
+ await expect(dialog.locator('a[href^="viber://chat"]').first()).toBeVisible();
+ await expect(dialog.locator('form, input, textarea')).toHaveCount(0);
+});
+test('Quick booking audience chip changes the WhatsApp text',async({page})=>{
+ await page.goto('/ro');
+ const dialog=await openFirstGym(page);
+ const link=dialog.locator('a[href^="https://wa.me/"]').first();
+ await expect(link).not.toHaveAttribute('href',/copii/);
+ await dialog.getByRole('button',{name:'Copii'}).click();
+ await expect(link).toHaveAttribute('href',/text=.*copii/);
+});
+test('Quick booking still works when the CMS is down',async({page})=>{
+ await page.route(/\.sanity\.io/,r=>r.abort());await page.goto('/ru');
+ await page.locator('main [data-book]').first().click();
+ const dialog=page.getByRole('dialog');
+ await expect(dialog.locator('a[href="tel:+37369509892"]')).toBeVisible();
+ await expect(dialog.locator('a[href^="https://wa.me/37369509892"]')).toBeVisible();
+});
+test('Messenger click analytics carry only the channel',async({page})=>{
+ await page.goto('/ro');
+ const dialog=await openFirstGym(page);
+ await page.evaluate(()=>{window['gtag']=(...args)=>window['lastEvent']=args;document.addEventListener('click',e=>e.preventDefault(),true)});
+ await dialog.locator('a[href^="https://wa.me/"]').first().click();
+ expect(await page.evaluate(()=>window['lastEvent'])).toEqual(['event','messenger_click',{language:'ro',section:'home',channel:'whatsapp'}]);
+});

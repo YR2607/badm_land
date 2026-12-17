@@ -1,9 +1,10 @@
 import {useRef, useState} from 'react';
-import {Phone, ArrowUpRight, X, Navigation} from 'lucide-react';
+import {Phone, ArrowUpRight, X, Navigation, MessageCircle} from 'lucide-react';
 import LocalizedLink from './LocalizedLink';
 import {clubPhone, directions,tel,timetable,useClub,useGyms} from '../lib/club';
 import {CmsGym} from '../lib/cms';
-import {summarizeSlots,FULL_SCHEDULE} from '../lib/schedule';
+import {summarizeSlots,FULL_SCHEDULE,type Audience} from '../lib/schedule';
+import {bookingText,normalizePhone,telegramUrl,viberUrl,whatsappUrl} from '../lib/messengers';
 
 export function Times({gym}:{gym:CmsGym}){
  const c=useClub();
@@ -19,26 +20,43 @@ export function GymActions({gym}:{gym:CmsGym}){
  const c=useClub();
  return <div className="flex flex-wrap gap-2"><a className="action" href={tel(gym.phone||clubPhone)}><Phone size={16}/>{c.call}</a><a className="action secondary" href={directions(gym)} target="_blank" rel="noopener noreferrer"><Navigation size={16}/>{c.route}</a></div>
 }
-function Choices({dismiss}:{dismiss:()=>void}){
- const gyms=useGyms(),c=useClub();
+const WRITE={ru:'Написать',ro:'Scrie',en:'Message'};
+// Links only: no form, nothing typed on this site is stored or sent anywhere.
+export function MessengerLinks({gym,audience,trainer}:{gym?:CmsGym;audience?:Audience;trainer?:string}){
+ const c=useClub();
+ const phone=normalizePhone(gym?.phone,clubPhone);
+ const text=bookingText(c.lang,{gym:gym?.name,audience,trainer});
+ const telegram=gym?.telegram?telegramUrl(gym.telegram,text):null;
+ const links:[string,string,string][]=[['whatsapp','WhatsApp',whatsappUrl(phone,text)],['viber','Viber',viberUrl(phone)],...(telegram?[['telegram','Telegram',telegram] as [string,string,string]]:[])];
+ return <div className="flex flex-wrap gap-2 mt-2" role="group" aria-label={WRITE[c.lang]}>
+ {links.map(([id,name,href])=><a key={id} data-messenger={id} className="action secondary" href={href} target="_blank" rel="noopener noreferrer"><MessageCircle size={16}/>{name}</a>)}
+ </div>
+}
+function Choices({dismiss,slugs,trainer}:{dismiss:()=>void;slugs?:string[];trainer?:string}){
+ const gyms=useGyms(),c=useClub(),[audience,setAudience]=useState<Audience>();
+ const scoped=gyms?.filter(g=>!slugs?.length||slugs.includes(g.slug));
+ const shown=scoped?.length?scoped:gyms;
  return <>
  <p className="text-gray-600 mb-3">{c.instruction}</p>
  <LocalizedLink className="inline-flex items-center gap-2 mb-5 underline font-bold" to="/schedule" onClick={dismiss}>{FULL_SCHEDULE[c.lang]}<ArrowUpRight size={16}/></LocalizedLink>
- {!gyms?.length&&<a href={tel(clubPhone)} className="action">{c.call} {clubPhone}</a>}
- {gyms?.map(g=><details key={g.id} className="border-t py-4">
+ <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label={c.formats}>
+ {(['children','adults'] as const).map(a=><button type="button" key={a} aria-pressed={audience===a} className={'action '+(audience===a?'':'secondary')} onClick={()=>setAudience(audience===a?undefined:a)}>{a==='children'?c.kids:c.adults}</button>)}
+ </div>
+ {!shown?.length&&<><a href={tel(clubPhone)} className="action">{c.call} {clubPhone}</a><MessengerLinks audience={audience} trainer={trainer}/></>}
+ {shown?.map(g=><details key={g.id} className="border-t py-4">
  <summary className="cursor-pointer font-bold text-lg">{g.name}<span className="block font-normal text-sm text-gray-600">{g.address}</span></summary>
- <Times gym={g}/><GymActions gym={g}/>
+ <Times gym={g}/><GymActions gym={g}/><MessengerLinks gym={g} audience={audience} trainer={trainer}/>
  <LocalizedLink className="inline-flex items-center gap-2 mt-4 underline" to={'/gyms/'+g.slug} onClick={dismiss}>{c.details}<ArrowUpRight size={16}/></LocalizedLink>
  </details>)}
  </>
 }
-export default function Booking({label}:{label?:string}){
+export default function Booking({label,gyms,trainer}:{label?:string;gyms?:string[];trainer?:string}){
  const c=useClub(),ref=useRef<HTMLDialogElement>(null),[open,set]=useState(false);
  return <>
  <button type="button" data-book className="action" aria-haspopup="dialog" onClick={()=>{set(true);ref.current?.showModal()}}>{label||c.book}<ArrowUpRight size={18}/></button>
  <dialog ref={ref} aria-label={c.schedule} className="booking" onClose={()=>set(false)} onClick={e=>{if(e.target===ref.current)ref.current.close()}}>
  <div className="p-5 sm:p-8">
  <div className="flex justify-between items-start gap-2 mb-4"><h2 className="text-2xl leading-tight">{c.schedule}</h2><button aria-label={c.close} className="p-2 bg-gray-100 rounded-full" onClick={()=>ref.current?.close()}><X/></button></div>
- {open&&<Choices dismiss={()=>ref.current?.close()}/>}
+ {open&&<Choices dismiss={()=>ref.current?.close()} slugs={gyms} trainer={trainer}/>}
  </div></dialog></>
 }
