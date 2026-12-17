@@ -1,5 +1,5 @@
 import {clubPhone,tel} from '../lib/club';
-import { lazy,Suspense,type FC, useEffect, useState } from 'react';
+import { lazy,Suspense,type FC,type ReactNode, useEffect, useRef, useState } from 'react';
 import { MapPin, Phone, Mail, Clock, ExternalLink } from 'lucide-react';
 import { isCmsEnabled, fetchContactHero, type CmsHero, fetchContactInfo, type CmsContactInfo, fetchContactGymsCards, type CmsContactGymCard } from '../lib/cms';
 import { addCmsDevMarkers } from '../utils/cmsDevMarker';
@@ -10,6 +10,19 @@ import { canonicalUrl } from '../lib/seo';
 import InnerHero from '../components/InnerHero';
 
 const GymMap=lazy(()=>import('../components/GymMap'));
+// Mounts children only once the box is near the viewport, so the map and its tiles never compete with the first screen.
+function WhenVisible({className,children}:{className:string;children:ReactNode}){
+  const ref=useRef<HTMLDivElement>(null);
+  const [seen,setSeen]=useState(false);
+  useEffect(()=>{
+    const el=ref.current;
+    if(!el||seen)return;
+    const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){setSeen(true);io.disconnect()}},{rootMargin:'300px'});
+    io.observe(el);
+    return ()=>io.disconnect();
+  },[seen]);
+  return <div ref={ref} data-club-map className={className}>{seen&&children}</div>;
+}
 const Contact: FC = () => {
   const { t, i18n } = useTranslation();
   const [heroData, setHeroData] = useState<CmsHero | null>(null);
@@ -80,9 +93,9 @@ const Contact: FC = () => {
       <a className="action" href={tel(phone)}><Phone size={18}/>{phone}</a>
       {mail&&<a className="action secondary" href={'mailto:'+mail}><Mail size={18}/>{mail}</a>}
       </div>
-      <section><div className="club-wrap pb-16">{!!contactGyms.length&&<Suspense fallback={<div className="h-80"/>}><GymMap gyms={contactGyms}/></Suspense>}<div className="grid gap-5 lg:grid-cols-3">
+      <section><div className="club-wrap pb-16"><div className="grid gap-5 lg:grid-cols-3">
             {loading && [0, 1, 2].map((i) => (
-              <div key={i} className="animate-pulse rounded-[2.5rem] bg-gray-100 h-64" />
+              <div key={i} className="animate-pulse rounded-[2.5rem] bg-gray-100 h-[600px] lg:h-[708px]" />
             ))}
             {!loading && contactGyms.length === 0 && (
               <div className="col-span-full text-center text-gray-400">{t('contact.emptySection')}</div>
@@ -148,6 +161,11 @@ const Contact: FC = () => {
               </div>
             ))}
           </div>
+          {(loading || contactGyms.length > 0) && (
+            <WhenVisible className="mt-6 h-80 rounded-2xl">
+              {!!contactGyms.length && <Suspense fallback={null}><GymMap gyms={contactGyms}/></Suspense>}
+            </WhenVisible>
+          )}
         </div>
       </section>
     </div>
