@@ -182,7 +182,7 @@ test('Trainer booking is scoped to the trainer gyms and names the trainer',async
  }
 });
 test('Gym page trainers can be booked for that gym only',async({page,request})=>{
- const slug=await fromSanity(request,'*[_type=="gym" && count(trainers)>0][0].slug.current');
+ const slug=await fromSanity(request,'*[_type=="gym" && count(trainers[defined(@->_id)])>0][0].slug.current');
  test.skip(!slug,'no gym with trainers');
  await page.goto('/ru/gyms/'+slug);
  await page.locator('[data-trainer-booking] [data-book]').first().click({timeout:15000});
