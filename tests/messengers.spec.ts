@@ -1,0 +1,28 @@
+import {test,expect} from '@playwright/test';
+import {normalizePhone,bookingText,whatsappUrl,viberUrl,telegramUrl} from '../src/lib/messengers';
+
+test.beforeEach(async ({},info)=>{test.skip(info.project.name!=='desktop')});
+const FALLBACK='+373 69 509 892';
+
+test('normalizes Moldovan phone formats',()=>{
+ for(const raw of ['+373 69 509 892','37369509892','069509892','373-69-509-892'])expect(normalizePhone(raw,FALLBACK)).toBe('37369509892');
+});
+test('unusable phones fall back to the club phone',()=>{
+ for(const raw of ['','abc',undefined])expect(normalizePhone(raw,FALLBACK)).toBe('37369509892');
+});
+test('whatsapp url encodes the text',()=>{
+ const text='Salut & «Altius» ăîșț';
+ expect(whatsappUrl('37369509892',text)).toBe('https://wa.me/37369509892?text='+encodeURIComponent(text));
+});
+test('viber url opens the chat',()=>{
+ expect(viberUrl('37369509892')).toBe('viber://chat?number=%2B37369509892');
+});
+test('telegram url accepts handle forms and rejects junk',()=>{
+ for(const h of ['@altius_md','altius_md','https://t.me/altius_md'])expect(telegramUrl(h,'Hi')).toBe('https://t.me/altius_md?text=Hi');
+ expect(telegramUrl('not valid!','Hi')).toBeNull();
+});
+test('booking text names the gym, audience and trainer',()=>{
+ const ru=bookingText('ru',{gym:'Altius',audience:'children',trainer:'Ксения'});
+ expect(ru).toContain('Altius');expect(ru).toContain('дет');expect(ru).toContain('Ксения');
+ expect(bookingText('en',{}).length).toBeGreaterThan(5);
+});
