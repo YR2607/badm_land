@@ -71,3 +71,12 @@ test('Booking analytics omit player and contact details',async({page})=>{
  await page.locator('main [data-book]').first().click();
  expect(await page.evaluate(()=>window['lastEvent'])).toEqual(['event','booking_click',{language:'ro',section:'home'}]);
 });
+test('Gym page shows the structured schedule',async({page})=>{
+ await page.goto('/ru/gyms/club-sportiv-altius');
+ await expect(page.locator('main')).toContainText('Пн / Вт / Ср / Чт / Пт: 18:00–21:00',{timeout:15000});
+});
+test('Booking dialog links to the full schedule',async({page})=>{
+ await page.goto('/ro');
+ await page.locator('main [data-book]').first().click();
+ await expect(page.getByRole('dialog').locator('a[href="/ro/schedule"]')).toBeVisible({timeout:15000});
+});

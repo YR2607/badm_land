@@ -67,3 +67,5 @@ export function slotsFromGym(g:GymScheduleSource):Slot[]{
  if(g.hasAdults!==false)out.push(...parseLegacySchedule(g.schedule?.adults?.times||'','adults'));
  return out;
 }
+
+export const FULL_SCHEDULE:Record<Lang,string>={ru:'Всё расписание',ro:'Tot programul',en:'Full schedule'};

@@ -3,12 +3,16 @@ import {Phone, ArrowUpRight, X, Navigation} from 'lucide-react';
 import LocalizedLink from './LocalizedLink';
 import {clubPhone, directions,tel,timetable,useClub,useGyms} from '../lib/club';
 import {CmsGym} from '../lib/cms';
+import {summarizeSlots,FULL_SCHEDULE} from '../lib/schedule';
 
 export function Times({gym}:{gym:CmsGym}){
  const c=useClub();
  return <div className="space-y-2 my-4">{(['children','adults'] as const).map(key=>{
- const time=gym.schedule?.[key]?.times; if((key==="children"?gym.hasChildren:gym.hasAdults)===false)return null;
- return time?<div key={key} className="text-sm leading-relaxed"><strong>{key==='children'?c.kids:c.adults}</strong> · {timetable(time,c.lang)}</div>:null
+ if((key==="children"?gym.hasChildren:gym.hasAdults)===false)return null;
+ const slots=(gym.slots||[]).filter(s=>s.audience===key);
+ const legacy=gym.schedule?.[key]?.times;
+ const text=slots.length?summarizeSlots(slots,c.lang):legacy?timetable(legacy,c.lang):'';
+ return text?<div key={key} className="text-sm leading-relaxed"><strong>{key==='children'?c.kids:c.adults}</strong> · {text}</div>:null
  })}</div>
 }
 export function GymActions({gym}:{gym:CmsGym}){
@@ -18,7 +22,8 @@ export function GymActions({gym}:{gym:CmsGym}){
 function Choices({dismiss}:{dismiss:()=>void}){
  const gyms=useGyms(),c=useClub();
  return <>
- <p className="text-gray-600 mb-5">{c.instruction}</p>
+ <p className="text-gray-600 mb-3">{c.instruction}</p>
+ <LocalizedLink className="inline-flex items-center gap-2 mb-5 underline font-bold" to="/schedule" onClick={dismiss}>{FULL_SCHEDULE[c.lang]}<ArrowUpRight size={16}/></LocalizedLink>
  {!gyms?.length&&<a href={tel(clubPhone)} className="action">{c.call} {clubPhone}</a>}
  {gyms?.map(g=><details key={g.id} className="border-t py-4">
  <summary className="cursor-pointer font-bold text-lg">{g.name}<span className="block font-normal text-sm text-gray-600">{g.address}</span></summary>
