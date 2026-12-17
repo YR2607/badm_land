@@ -20,7 +20,7 @@ export default function Program({path}:{path:typeof programs[number]}){
  <article className="rounded-2xl p-5 border flex flex-col gap-4" key={g.id}>
  <h3><LocalizedLink to={'/gyms/'+g.slug}>{g.name} ↗</LocalizedLink></h3>
  <p>{g.address}</p>
- {group&&<Times gym={{...g,schedule:{[group]:g.schedule?.[group]}}}/>}
+ {group&&<Times gym={{...g,schedule:{[group]:g.schedule?.[group]},slots:g.slots?.filter(s=>s.audience===group)}}/>}
  <div className="mt-auto"><GymActions gym={g}/></div>
  </article>)}</div>
  </section></>

@@ -108,3 +108,14 @@ test('Schedule page falls back to the club phone when the CMS is down',async({pa
  await expect(page.locator('h1')).toHaveText('Расписание');
  await expect(page.locator('main a[href="tel:+37369509892"]')).toBeVisible();
 });
+
+test('Program pages show only their own group',async({page})=>{
+ await page.goto('/ru/badminton-copii');
+ const card=page.locator('article').filter({hasText:/altius/i}).first();
+ await expect(card).toContainText('Сб',{timeout:15000});
+ await expect(card).not.toContainText('Взрослые');
+ await page.goto('/ru/badminton-adulti');
+ const adults=page.locator('article').filter({hasText:/altius/i}).first();
+ await expect(adults).toContainText('Пн',{timeout:15000});
+ await expect(adults).not.toContainText('Дети');
+});

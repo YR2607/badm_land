@@ -12,26 +12,27 @@ const LABELS:Record<Lang,string[]>={
 export const dayLabel=(day:Day,lang:Lang)=>LABELS[lang][DAYS.indexOf(day)];
 
 const RU=LABELS.ru.join('|');
-const DAY_TOKEN=new RegExp(`(${RU})(?:\\s*[-–]\\s*(${RU}))?`,'g');
-const TIME_RANGE=/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/g;
+const DAY=`(?<!\\p{L})(${RU})(?!\\p{L})`;
+const TOKEN=new RegExp(`${DAY}(?:\\s*[-–]\\s*(${RU})(?!\\p{L}))?|(\\d{1,2})[:.](\\d{2})\\s*[-–]\\s*(\\d{1,2})[:.](\\d{2})`,'giu');
+const RU_LOWER=LABELS.ru.map(d=>d.toLowerCase());
+const validClock=(h:string,m:string)=>+h<=23&&+m<=59;
 const pad=(h:string,m:string)=>h.padStart(2,'0')+':'+m;
 
 export function parseLegacySchedule(raw:string,audience:Audience):Slot[]{
  const parts=(raw||'').split('|');
- const russian=parts.length===3?parts[0]:raw||'';
+ const russian=parts.length>1?parts[0]:raw||'';
  const slots:Slot[]=[];
- for(const segment of russian.split(';')){
-  const firstTime=segment.search(/\d{1,2}:\d{2}/);
-  if(firstTime<0)continue;
-  const days=new Set<Day>();
-  for(const m of segment.slice(0,firstTime).matchAll(DAY_TOKEN)){
-   const from=LABELS.ru.indexOf(m[1]),to=m[2]?LABELS.ru.indexOf(m[2]):from;
-   if(to<from)continue;
-   for(let i=from;i<=to;i++)days.add(DAYS[i]);
+ let days=new Set<Day>(),seenTime=false;
+ for(const m of russian.matchAll(TOKEN)){
+  if(m[1]){
+   if(seenTime){days=new Set();seenTime=false}
+   const from=RU_LOWER.indexOf(m[1].toLowerCase()),to=m[2]?RU_LOWER.indexOf(m[2].toLowerCase()):from;
+   for(let i=from;;i=(i+1)%7){days.add(DAYS[i]);if(i===to)break}
+  }else{
+   seenTime=true;
+   if(days.size&&validClock(m[3],m[4])&&validClock(m[5],m[6]))
+    slots.push({audience,days:DAYS.filter(d=>days.has(d)),start:pad(m[3],m[4]),end:pad(m[5],m[6])});
   }
-  if(!days.size)continue;
-  for(const t of segment.slice(firstTime).matchAll(TIME_RANGE))
-   slots.push({audience,days:DAYS.filter(d=>days.has(d)),start:pad(t[1],t[2]),end:pad(t[3],t[4])});
  }
  return slots;
 }

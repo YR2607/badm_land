@@ -48,3 +48,25 @@ test('slotsFromGym drops audiences the gym does not serve',()=>{
 test('slotsFromGym of nothing is empty',()=>{
  expect(slotsFromGym({})).toEqual([]);
 });
+
+test('days after a time start a new group even without a semicolon',()=>{
+ for(const raw of ['Пн-Пт 18:00-21:00, Сб 10:00-12:00','Пн-Пт 18:00-21:00\nСб 10:00-12:00']){
+  expect(parseLegacySchedule(raw,'adults')).toEqual([
+   {audience:'adults',days:['mon','tue','wed','thu','fri'],start:'18:00',end:'21:00'},
+   {audience:'adults',days:['sat'],start:'10:00',end:'12:00'}]);
+ }
+});
+test('rejects impossible clock values and keeps valid ones',()=>{
+ expect(parseLegacySchedule('Пн 25:99-26:00','adults')).toEqual([]);
+ expect(parseLegacySchedule('Пн 25:99-26:00, 18:00-19:00','adults').map(s=>s.start)).toEqual(['18:00']);
+});
+test('accepts lower case, wrap-around ranges and dotted times',()=>{
+ expect(parseLegacySchedule('пн-пт 18.00-21.00','adults')[0].days.length).toBe(5);
+ expect(parseLegacySchedule('Пт-Пн 10:00-12:00','adults')[0].days).toEqual(['mon','fri','sat','sun']);
+});
+test('does not read ordinary words as day names',()=>{
+ expect(parseLegacySchedule('Все дни 18:00-20:00','adults')).toEqual([]);
+});
+test('a two-language string uses only the first part',()=>{
+ expect(parseLegacySchedule('Пн 18:00-20:00|Lu 18:00-20:00','adults')).toHaveLength(1);
+});
