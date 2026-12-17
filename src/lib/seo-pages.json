@@ -65,6 +65,12 @@
       "desc": "Pentru o partidă de simplu sau de dublu, sună la sala aleasă. Spune data, ora și durata jocului pentru a verifica disponibilitatea terenului.",
       "h1": "Închiriere teren de badminton",
       "body": "Înainte să pornești, confirmă rezervarea și întreabă dacă trebuie să aduci rachete și fluturași."
+    },
+    "/schedule": {
+      "title": "Orar antrenamente de badminton | Altius Chișinău",
+      "desc": "Orarul antrenamentelor de badminton pentru copii și adulți în fiecare sală Altius din Chișinău.",
+      "h1": "Orar",
+      "body": "Fiecare sală are propriul program. Alege sala și categoria, apoi sună pentru a confirma locul și ora antrenamentului."
     }
   },
   "ru": {
@@ -133,6 +139,12 @@
       "desc": "Для одиночной или парной игры позвоните в выбранный зал. Назовите дату, время и продолжительность игры, чтобы проверить доступность корта.",
       "h1": "Аренда корта для бадминтона",
       "body": "Перед поездкой подтвердите бронирование и уточните, нужно ли взять с собой ракетки и воланы."
+    },
+    "/schedule": {
+      "title": "Расписание тренировок по бадминтону | Altius Кишинёв",
+      "desc": "Расписание тренировок по бадминтону для детей и взрослых в каждом зале Altius в Кишинёве.",
+      "h1": "Расписание",
+      "body": "У каждого зала своё расписание. Выберите зал и категорию, затем позвоните, чтобы подтвердить место и время тренировки."
     }
   },
   "en": {
@@ -201,6 +213,12 @@
       "desc": "For a singles or doubles game, call your preferred gym. Share the date, start time and length of your game to check court availability.",
       "h1": "Badminton court rental",
       "body": "Confirm the booking before you travel and ask whether to bring your own rackets and shuttles."
+    },
+    "/schedule": {
+      "title": "Badminton training schedule | Altius Chișinău",
+      "desc": "Badminton training times for children and adults at every Altius gym in Chișinău.",
+      "h1": "Schedule",
+      "body": "Each gym has its own schedule. Choose a gym and a group, then call to confirm your place and the training time."
     }
   }
 }

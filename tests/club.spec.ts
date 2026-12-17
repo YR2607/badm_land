@@ -80,3 +80,31 @@ test('Booking dialog links to the full schedule',async({page})=>{
  await page.locator('main [data-book]').first().click();
  await expect(page.getByRole('dialog').locator('a[href="/ro/schedule"]')).toBeVisible({timeout:15000});
 });
+test('Schedule page lists every gym with call and directions',async({page})=>{
+ await page.goto('/ro/schedule');
+ await expect(page.locator('[data-gym]')).toHaveCount(3,{timeout:15000});
+ await expect(page.locator('[data-gym] a[href^="tel:"]')).toHaveCount(3);
+ await expect(page.locator('[data-gym] a[target="_blank"]')).toHaveCount(3);
+ await expect(page.locator('h1')).toHaveText('Orar');
+ await expect(page.locator('main')).not.toContainText('schedule');
+});
+test('Schedule page filters by audience from the URL and from the buttons',async({page})=>{
+ await page.goto('/ru/schedule?for=adults');
+ await expect(page.locator('[data-gym]')).toHaveCount(2,{timeout:15000});
+ await expect(page.locator('[data-gym]').filter({hasText:'18:00–21:00'})).toHaveCount(1);
+ await page.getByRole('button',{name:'Дети'}).click();
+ await expect(page).toHaveURL(/for=children/);
+ await expect(page.locator('[data-gym]')).toHaveCount(2);
+ await page.getByRole('button',{name:'Все'}).first().click();
+ await expect(page.locator('[data-gym]')).toHaveCount(3);
+});
+test('Schedule page ignores invalid filters',async({page})=>{
+ await page.goto('/en/schedule?gym=nonexistent&for=zzz');
+ await expect(page.locator('[data-gym]')).toHaveCount(3,{timeout:15000});
+ await expect(page.locator('h1')).toHaveText('Schedule');
+});
+test('Schedule page falls back to the club phone when the CMS is down',async({page})=>{
+ await page.route(/\.sanity\.io/,r=>r.abort());await page.goto('/ru/schedule');
+ await expect(page.locator('h1')).toHaveText('Расписание');
+ await expect(page.locator('main a[href="tel:+37369509892"]')).toBeVisible();
+});

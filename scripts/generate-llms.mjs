@@ -4,7 +4,7 @@ import { canonicalUrl, fetchSeoContent, localizedField } from './seo-core.mjs';
 
 const DIST = join(process.cwd(), 'dist');
 const meta = JSON.parse(readFileSync(join(process.cwd(), 'src/lib/seo-pages.json'), 'utf-8'));
-const CORE_PAGES = ['', '/about', '/services', '/gyms', '/gallery', '/blog', '/contact'];
+const CORE_PAGES = ['', '/about', '/services', '/gyms', '/schedule', '/gallery', '/blog', '/contact'];
 
 function pageUrl(lang, path) {
   return canonicalUrl(path, lang);

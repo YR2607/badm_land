@@ -69,3 +69,4 @@ export function slotsFromGym(g:GymScheduleSource):Slot[]{
 }
 
 export const FULL_SCHEDULE:Record<Lang,string>={ru:'Всё расписание',ro:'Tot programul',en:'Full schedule'};
+export const ALL:Record<Lang,{all:string;allGyms:string}>={ru:{all:'Все',allGyms:'Все залы'},ro:{all:'Toți',allGyms:'Toate sălile'},en:{all:'All',allGyms:'All gyms'}};

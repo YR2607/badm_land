@@ -49,6 +49,7 @@ const Header: React.FC = () => {
     { path: '/gallery', label: t('navigation.gallery') },
     { path: '/services', label: t('navigation.services') },
     { path: '/gyms', label: t('navigation.gyms') },
+    { path: '/schedule', label: t('navigation.schedule') },
     { path: '/blog', label: t('navigation.news') },
     { path: '/contact', label: t('navigation.contacts') }
   ];

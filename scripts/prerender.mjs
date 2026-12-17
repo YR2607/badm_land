@@ -38,9 +38,9 @@ import { STATIC_ROUTES } from './seo-routes.mjs';
 const CORE_PAGES = STATIC_ROUTES.map(route => route.path);
 
 const NAV_LABELS = {
-  ro: { '': 'Acasă', '/about': 'Despre', '/services': 'Servicii', '/gyms': 'Săli', '/gallery': 'Galerie', '/blog': 'Știri', '/contact': 'Contact' },
-  ru: { '': 'Главная', '/about': 'О нас', '/services': 'Услуги', '/gyms': 'Залы', '/gallery': 'Галерея', '/blog': 'Новости', '/contact': 'Контакты' },
-  en: { '': 'Home', '/about': 'About', '/services': 'Services', '/gyms': 'Gyms', '/gallery': 'Gallery', '/blog': 'News', '/contact': 'Contact' },
+  ro: { '': 'Acasă', '/about': 'Despre', '/services': 'Servicii', '/gyms': 'Săli', '/schedule': 'Orar', '/gallery': 'Galerie', '/blog': 'Știri', '/contact': 'Contact' },
+  ru: { '': 'Главная', '/about': 'О нас', '/services': 'Услуги', '/gyms': 'Залы', '/schedule': 'Расписание', '/gallery': 'Галерея', '/blog': 'Новости', '/contact': 'Контакты' },
+  en: { '': 'Home', '/about': 'About', '/services': 'Services', '/gyms': 'Gyms', '/schedule': 'Schedule', '/gallery': 'Gallery', '/blog': 'News', '/contact': 'Contact' },
 };
 
 const FOOTER_NAP = 'str. Ion Creangă 1/2, Chișinău, MD-2069 · +373 69 509 892';

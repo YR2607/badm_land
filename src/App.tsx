@@ -12,6 +12,7 @@ import './i18n';
 // Lazy load all pages for smaller initial bundle
 import {programs} from './lib/programs';
 const Program = lazy(()=>import('./pages/Program'));
+const Schedule = lazy(()=>import('./pages/Schedule'));
 const Home = lazy(() => import('./pages/Home'));
 const Blog = lazy(() => import('./pages/Blog'));
 const About = lazy(() => import('./pages/About'));
@@ -91,6 +92,7 @@ function App() {
             <Route path="gallery" element={<Gallery />} />
             <Route path="services" element={<Services />} />
             <Route path="gyms" element={<Gyms />} />
+            <Route path="schedule" element={<Schedule />} />
             <Route path="gyms/:slug" element={<GymDetail />} />
             <Route path="contact" element={<Contact />} />
             <Route path="blog" element={<Blog />} />
