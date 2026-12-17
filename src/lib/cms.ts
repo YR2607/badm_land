@@ -750,7 +750,7 @@ export const fetchGyms = async (lang: string = 'ru'): Promise<CmsGym[]> => {
       }
     }`;
     const gyms = await (await getClient()).fetch(query, { lang });
-    const result = applyCmsDevMarkers(((gyms || []) as CmsGym[]).map((g) => ({ ...g, slots: slotsFromGym(g) })));
+    const result = applyCmsDevMarkers(((gyms || []) as CmsGym[]).map((g) => ({ ...g, slots: slotsFromGym(g), trainers: g.trainers?.filter(Boolean) })));
 
     // Кэшируем только в production
     if (process.env.NODE_ENV !== 'development') {
@@ -822,7 +822,7 @@ export const fetchGymBySlug = async (slug: string, lang: string = 'ru'): Promise
       }
     }`;
     const raw = await (await getClient()).fetch(query, { slug, lang });
-    const gym: CmsGym | null = raw ? { ...raw, slots: slotsFromGym(raw) } : null;
+    const gym: CmsGym | null = raw ? { ...raw, slots: slotsFromGym(raw), trainers: raw.trainers?.filter(Boolean) } : null;
 
     // Кэшируем только в production
     if (gym && process.env.NODE_ENV !== 'development') {

@@ -98,7 +98,7 @@ export default defineType({
           name: 'coaches',
           title: 'Тренеры',
           type: 'array',
-          of: [{ type: 'reference', to: [{ type: 'trainer' }] }]
+          of: [{ type: 'reference', weak: true, to: [{ type: 'trainer' }] }]
         }
       ]
     }),
@@ -198,7 +198,7 @@ export default defineType({
                 name: 'coaches',
                 title: 'Тренеры (для таба тренеры)',
                 type: 'array',
-                of: [{ type: 'reference', to: [{ type: 'trainer' }] }]
+                of: [{ type: 'reference', weak: true, to: [{ type: 'trainer' }] }]
               },
               {
                 name: 'facilities',

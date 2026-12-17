@@ -201,7 +201,7 @@ export default defineType({
       name: 'trainers',
       title: 'Тренеры зала',
       type: 'array',
-      of: [{ type: 'reference', to: [{ type: 'trainer' }] }]
+      of: [{ type: 'reference', weak: true, to: [{ type: 'trainer' }] }]
     }),
     defineField({
       name: 'seo',
