@@ -1,3 +1,4 @@
+import Booking from '../components/Booking';
 import {Times,GymActions} from '../components/Booking';
 import { FC, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
@@ -244,6 +245,7 @@ const GymDetail: FC = () => {
                           <h3 className="font-black text-zenith-black text-lg uppercase tracking-tight">{tr.name}</h3>
                           {tr.experience && <p className="text-[10px] font-black text-zenith-crimson uppercase tracking-widest leading-none mt-1">{tr.experience}</p>}
                           {tr.specialization && <p className="text-xs text-gray-500 font-medium mt-1 uppercase tracking-tight">{tr.specialization}</p>}
+                          <div data-trainer-booking className="mt-3"><Booking gyms={[gym.slug]} trainer={tr.name} /></div>
                         </div>
                       </div>
                     ))}

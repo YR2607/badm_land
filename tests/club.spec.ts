@@ -155,3 +155,33 @@ test('Messenger click analytics carry only the channel',async({page})=>{
  await dialog.locator('a[href^="https://wa.me/"]').first().click();
  expect(await page.evaluate(()=>window['lastEvent'])).toEqual(['event','messenger_click',{language:'ro',section:'home',channel:'whatsapp'}]);
 });
+const SANITY='https://ctgwxc8c.api.sanity.io/v2023-05-03/data/query/production?query=';
+const fromSanity=async(request,groq:string)=>(await (await request.get(SANITY+encodeURIComponent(groq))).json()).result;
+const trainersQuery='*[_type=="trainer"]{name,"gyms":count(*[_type=="gym" && references(^._id)])}';
+test('Home shows a card for every trainer',async({page,request})=>{
+ const trainers=await fromSanity(request,trainersQuery);
+ await page.goto('/ru');
+ await expect(page.locator('[data-trainer]')).toHaveCount(trainers.length,{timeout:15000});
+ for(const t of trainers)await expect(page.locator('[data-trainer]').filter({hasText:t.name})).toHaveCount(1);
+});
+test('Trainer booking is scoped to the trainer gyms and names the trainer',async({page,request})=>{
+ const trainers=await fromSanity(request,trainersQuery),totalGyms=await fromSanity(request,'count(*[_type=="gym"])');
+ await page.goto('/ru');
+ await expect(page.locator('[data-trainer]').first()).toBeVisible({timeout:15000});
+ for(const t of trainers){
+  const card=page.locator('[data-trainer]').filter({hasText:t.name});
+  await card.locator('[data-book]').click();
+  const dialog=page.getByRole('dialog');
+  await expect(dialog.locator('summary')).toHaveCount(t.gyms||totalGyms,{timeout:15000});
+  await dialog.locator('summary').first().click();
+  await expect(dialog.locator('a[href^="https://wa.me/"]').first()).toHaveAttribute('href',new RegExp(encodeURIComponent(t.name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+  await page.keyboard.press('Escape');
+ }
+});
+test('Gym page trainers can be booked for that gym only',async({page,request})=>{
+ const slug=await fromSanity(request,'*[_type=="gym" && count(trainers)>0][0].slug.current');
+ test.skip(!slug,'no gym with trainers');
+ await page.goto('/ru/gyms/'+slug);
+ await page.locator('[data-trainer-booking] [data-book]').first().click({timeout:15000});
+ await expect(page.getByRole('dialog').locator('summary')).toHaveCount(1,{timeout:15000});
+});
