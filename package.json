@@ -44,7 +44,8 @@
     "seo:sitemap": "node scripts/generate-sitemap.mjs",
     "seo:llms": "node scripts/generate-llms.mjs",
     "check": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "schedule:migrate": "node --experimental-strip-types --no-warnings scripts/migrate-schedule.mjs"
   },
   "browserslist": {
     "production": [
