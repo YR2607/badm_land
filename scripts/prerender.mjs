@@ -34,12 +34,13 @@ const DIST = join(process.cwd(), 'dist');
 const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
 const META = JSON.parse(readFileSync(join(process.cwd(), 'src/lib/seo-pages.json'), 'utf-8'));
 
-const CORE_PAGES = ['', '/about', '/services', '/gyms', '/gallery', '/blog', '/contact'];
+import { STATIC_ROUTES } from './seo-routes.mjs';
+const CORE_PAGES = STATIC_ROUTES.map(route => route.path);
 
 const NAV_LABELS = {
-  ro: { '': 'Acasă', '/about': 'Despre', '/services': 'Servicii', '/gyms': 'Săli', '/gallery': 'Galerie', '/blog': 'Știri', '/contact': 'Contact' },
-  ru: { '': 'Главная', '/about': 'О нас', '/services': 'Услуги', '/gyms': 'Залы', '/gallery': 'Галерея', '/blog': 'Новости', '/contact': 'Контакты' },
-  en: { '': 'Home', '/about': 'About', '/services': 'Services', '/gyms': 'Gyms', '/gallery': 'Gallery', '/blog': 'News', '/contact': 'Contact' },
+  ro: { '': 'Acasă', '/about': 'Despre', '/services': 'Servicii', '/gyms': 'Săli', '/schedule': 'Orar', '/gallery': 'Galerie', '/blog': 'Știri', '/contact': 'Contact' },
+  ru: { '': 'Главная', '/about': 'О нас', '/services': 'Услуги', '/gyms': 'Залы', '/schedule': 'Расписание', '/gallery': 'Галерея', '/blog': 'Новости', '/contact': 'Контакты' },
+  en: { '': 'Home', '/about': 'About', '/services': 'Services', '/gyms': 'Gyms', '/schedule': 'Schedule', '/gallery': 'Gallery', '/blog': 'News', '/contact': 'Contact' },
 };
 
 const FOOTER_NAP = 'str. Ion Creangă 1/2, Chișinău, MD-2069 · +373 69 509 892';
@@ -164,6 +165,9 @@ function extraContent(lang, pagePath, gyms) {
     html += `\n${items.join('\n')}`;
   }
   if (pagePath === '/services') {
+    for(const path of CORE_PAGES.filter(p=>p.includes('-'))) {
+      html += '<p><a href="'+canonicalUrl(path,lang)+'">'+escapeHtml(META[lang][path].h1)+'</a></p>';
+    }
     const faq = faqFor(lang).map((item) => `      <h3>${escapeHtml(item.q)}</h3>\n      <p>${escapeHtml(item.a)}</p>`);
     html += `\n      <h2>${escapeHtml(LOCALES[lang].services.faq.title)}</h2>\n${faq.join('\n')}`;
   }
@@ -342,7 +346,7 @@ function gymOverrides(gym, lang, fallbackPath) {
 async function main() {
   const { posts, gyms, cmsEnabled } = await fetchSeoContent();
   // Fail the deploy instead of publishing a site without gym pages.
-  if (process.env.VERCEL && !gyms.length) {
+  if ((process.env.VERCEL || process.env.GITHUB_ACTIONS) && !gyms.length) {
     throw new Error('No gyms from Sanity: check VITE_SANITY_PROJECT_ID / VITE_SANITY_DATASET');
   }
   let count = 0;

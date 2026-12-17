@@ -111,16 +111,6 @@ const About: FC = () => {
     }
   };
 
-  // Stats from CMS (heroData.statistics or cmsData.statsSection), fallback to i18n labels
-  const cmsStats = heroData?.statistics || cmsData?.statsSection?.stats || [];
-  const stats = cmsStats.map((s, i) => ({
-    number: s.number,
-    label: s.description,
-    icon: i === 0 ? <Clock className="w-6 h-6" /> : i === 1 ? <Users className="w-6 h-6" /> : i === 2 ? <MapPin className="w-6 h-6" /> : <Award className="w-6 h-6" />,
-    color: i === 0 ? 'from-primary-blue to-blue-600' : i === 1 ? 'from-primary-yellow to-yellow-600' : i === 2 ? 'from-primary-orange to-red-600' : 'from-primary-blue to-blue-700',
-    description: s.description
-  }));
-
   // CMS-driven history flag (default value for showAllHistory)
   const cmsShowAllByDefault = cmsData?.historySection?.showAllByDefault;
 
@@ -178,34 +168,15 @@ const About: FC = () => {
       <InnerHero
         title={heroData?.title || t('navigation.about')}
         subtitle={heroData?.subtitle || t('about.hero.subtitle')}
-      >
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white/5 backdrop-blur-md rounded-[2.5rem] p-8 border border-white/10">
-          {loading ? (
-            [0, 1, 2, 3].map((i) => (
-              <div key={i} className="animate-pulse h-16 rounded-2xl bg-white/10" />
-            ))
-          ) : (
-            stats.map((stat, i) => (
-              <div key={i} className="text-center group">
-                <div className="text-3xl md:text-4xl font-black font-display text-zenith-crimson group-hover:scale-110 transition-transform duration-300">
-                  {stat.number}
-                </div>
-                <div className="text-[10px] text-white/50 uppercase tracking-widest font-black leading-tight">
-                  {stat.label}
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      </InnerHero>
+      />
 
       {/* Mission Section */}
-      < section className="py-24 bg-zenith-white relative overflow-hidden" >
+      < section className="py-10 md:py-14 bg-zenith-white relative overflow-hidden" >
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-zenith-crimson/5 blur-3xl rounded-full" />
 
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Mission Title and Text */}
-          <div className="mb-24">
+          <div className="mb-10">
             <div className="text-center mb-16">
               <div className="inline-block mb-4">
                 <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-zenith-crimson/20 bg-zenith-crimson/10 text-zenith-crimson uppercase tracking-widest text-xs font-bold">
@@ -277,10 +248,10 @@ const About: FC = () => {
       </section >
 
       {/* Strategic Goals */}
-      < section className="py-32 bg-white relative overflow-hidden" >
+      < section className="py-12 md:py-16 bg-white relative overflow-hidden" >
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div>
-            <div className="text-center mb-24">
+            <div className="text-center mb-10">
               <h2 className="text-4xl md:text-[7rem] font-black font-display text-zenith-black mb-6 text-center uppercase tracking-tighter leading-none break-words">
                 {strategyData?.goals?.title || t('about.strategy.goals.title')}
               </h2>
@@ -580,7 +551,7 @@ const About: FC = () => {
 
                           <div className="space-y-6 text-gray-700 leading-relaxed text-lg">
                             <div className="prose max-w-none prose-p:text-gray-700 font-medium">
-                              {Array.isArray(leader.description) ? leader.description.map((block: any, index: number) => (
+                              {/appears to be a professional/i.test(JSON.stringify(leader.description)) ? null : Array.isArray(leader.description) ? leader.description.map((block: any, index: number) => (
                                 <p key={index} className="mb-4 last:mb-0">
                                   {block.children?.map((child: any) => child.text).join('') || ''}
                                 </p>
@@ -610,7 +581,7 @@ const About: FC = () => {
           {/* Coaches Section */}
           {
             cmsData?.teamSection?.coaches && (
-              <div>
+              <div id="coaches" className="scroll-mt-28">
                 <h3 className="text-3xl md:text-4xl font-black text-zenith-black mb-12 text-center uppercase tracking-tighter break-words">{t('about.team.coaches')}</h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -681,7 +652,7 @@ const About: FC = () => {
       </section >
 
       {/* Expected Results Section */}
-      < section className="py-32 bg-zenith-white relative overflow-hidden" >
+      < section className="py-12 md:py-16 bg-zenith-white relative overflow-hidden" >
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-zenith-crimson/5 blur-3xl rounded-full" />
 
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

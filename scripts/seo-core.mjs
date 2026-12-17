@@ -379,6 +379,7 @@ export function ogImageForPath(path) {
     '/about': '/og-about.jpg',
     '/services': '/og-services.jpg',
     '/gyms': '/og-gyms.jpg',
+    '/schedule': '/og-gyms.jpg',
     '/gallery': '/og-gallery.jpg',
     '/blog': '/og-blog.jpg',
     '/contact': '/og-contact.jpg',

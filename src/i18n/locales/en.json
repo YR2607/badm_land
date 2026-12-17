@@ -3,13 +3,15 @@
     "home": "Home",
     "about": "About",
     "services": "Services",
+    "schedule": "Schedule",
     "gyms": "Gyms",
     "gallery": "Gallery",
     "contacts": "Contacts",
     "news": "News",
     "languageSelect": "Language Select",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "mainMenu": "Main menu"
   },
   "hero": {
     "title": "ALTIUS",

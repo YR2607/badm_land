@@ -216,7 +216,7 @@ const Blog: FC = () => {
   };
 
   const Empty: FC<{ text: string }> = ({ text }) => (
-    <div className="text-center py-24 bg-white rounded-[3rem] border border-dashed border-gray-200">
+    <div className="text-center py-10 md:py-14 bg-white rounded-[3rem] border border-dashed border-gray-200">
       <div className="text-8xl mb-6">🗞️</div>
       <h3 className="text-2xl font-black text-zenith-black mb-2 uppercase tracking-tight">{text}</h3>
     </div>
@@ -244,18 +244,7 @@ const Blog: FC = () => {
       <InnerHero
         title={t('navigation.news')}
         subtitle={t('news.hero.subtitle')}
-      >
-        <div className="hidden lg:grid grid-cols-2 gap-4 bg-white/5 backdrop-blur-md rounded-[2.5rem] p-8 border border-white/10">
-          <div className="text-center">
-            <div className="text-4xl font-black font-display text-zenith-crimson">50+</div>
-            <div className="text-[10px] text-white/50 uppercase tracking-widest font-black">{t('news.hero.stats.articles')}</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl font-black font-display text-zenith-crimson">20+</div>
-            <div className="text-[10px] text-white/50 uppercase tracking-widest font-black">{t('news.hero.badge')}</div>
-          </div>
-        </div>
-      </InnerHero>
+      />
 
       <section ref={filtersRef as any} className="py-12 bg-zenith-white scroll-mt-28 md:scroll-mt-32">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">

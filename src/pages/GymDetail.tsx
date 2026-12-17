@@ -1,3 +1,4 @@
+import {Times,GymActions} from '../components/Booking';
 import { FC, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import LocalizedLink from '../components/LocalizedLink'
@@ -63,12 +64,18 @@ const GymDetail: FC = () => {
     )
   }
 
+  const featureLabels:Record<string,string[]>={
+    'Профессиональное оборудование':['Echipament profesional','Professional equipment'],
+    'Индивидуальные тренировки':['Antrenamente individuale','Individual coaching'],
+    'Видеоанализ':['Analiză video','Video analysis']
+  };
+  const cover=gym.gallery?.[0]||gym.heroImage||'/jump-poster.jpg';
   return (
     <div className="min-h-screen bg-zenith-white">
       <SEO
         title={`${gym.name} | Altius`}
         description={gym.description || gym.badge || t('gyms.heroSubtitle', 'Современные залы с профессиональным оборудованием')}
-        image={toAbsoluteUrl(gym.heroImage || (gym.gallery && gym.gallery[0])) || 'https://altius.md/og-gym.jpg'}
+        image={toAbsoluteUrl(cover) || 'https://altius.md/og-gym.jpg'}
       />
       <JsonLd
         data={{
@@ -83,78 +90,35 @@ const GymDetail: FC = () => {
             "addressLocality": "Chișinău",
             "addressCountry": "MD"
           } : undefined,
-          "image": [toAbsoluteUrl(gym.heroImage || (gym.gallery && gym.gallery[0]))].filter(Boolean)
+          "image": [toAbsoluteUrl(cover)].filter(Boolean)
         }}
       />
 
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <Breadcrumbs
-          items={[
-            { label: t('navigation.home'), path: '/' },
-            { label: t('navigation.gyms'), path: '/gyms' },
-            { label: gym.name }
-          ]}
-        />
-      </div>
-
-      <section className="py-12 md:py-20 px-4">
-        <div className="max-w-[1600px] mx-auto">
-          {/* Gym Header Section */}
-          <div className="relative min-h-[450px] md:min-h-[600px] flex flex-col justify-end rounded-[3.5rem] overflow-hidden shadow-2xl border-2 border-white mb-16">
-            <img
-              src={gym.heroImage || gym.gallery?.[0] || '/images/gym-placeholder.jpg'}
-              alt={gym.name}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-zenith-black via-zenith-black/30 to-transparent" />
-
-            <div className="absolute top-10 left-10 md:top-16 md:left-16 z-20">
-              <LocalizedLink
-                to="/gyms"
-                className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl hover:bg-white/20 transition-all text-white font-black uppercase tracking-widest text-[10px]"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                {t('gyms.backToSelection')}
-              </LocalizedLink>
-            </div>
-
-            <div className="relative px-6 pt-32 pb-10 md:px-16 md:pb-20 text-white z-20">
-              <div>
-                {gym.badge && (
-                  <div className="inline-block px-6 py-2 rounded-full bg-zenith-crimson text-[10px] font-black uppercase tracking-[0.2em] mb-8 shadow-[0_0_20px_rgba(220,38,38,0.5)]">
-                    {gym.badge}
-                  </div>
-                )}
-                <h1 className="text-3xl md:text-8xl font-black font-display uppercase tracking-tighter leading-none mb-6 text-white drop-shadow-2xl">
-                  {gym.name}
-                </h1>
-                {gym.description && (
-                  <p className="text-xl md:text-2xl text-white/80 font-medium max-w-4xl leading-relaxed drop-shadow-lg">
-                    {gym.description}
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
+      <section className="inner-cover venue">
+        <img src={cover} srcSet={[480,800,1280,1600].map(w=>sized(cover,w)+' '+w+'w').join(',')} sizes="(max-width:768px) 100vw,70vw" alt=""/>
+        <div className="club-wrap relative">
+          <Breadcrumbs className="!bg-transparent !border-none !p-0" isDark items={[{label:t('navigation.home'),path:'/'},{label:t('navigation.gyms'),path:'/gyms'},{label:gym.name}]}/>
+          <h1>{gym.name}</h1><p>{gym.address}</p>
+          <div className="mt-6"><GymActions gym={gym}/></div>
         </div>
       </section>
-
-      <section className="py-24 bg-zenith-white relative overflow-hidden">
+      <div className="club-wrap pt-8"><h2 className="text-2xl">{t('gyms.schedule.title')}</h2><Times gym={gym}/><p>{gym.description}</p></div>
+      <section className="py-10 bg-zenith-white relative overflow-hidden">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Left Column - Features & Schedule */}
             <div className="lg:col-span-2 space-y-16">
               {/* Features */}
               {gym.features && gym.features.length > 0 && (
-                <div className="bg-white rounded-[2.5rem] p-10 md:p-12 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border border-gray-100">
-                  <h2 className="text-4xl font-black font-display text-zenith-black uppercase tracking-tight mb-10">
+                <div className="bg-white rounded-[2.5rem] p-5 md:p-10 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border border-gray-100">
+                  <h2 className="text-2xl md:text-4xl font-black font-display text-zenith-black uppercase tracking-tight mb-10">
                     {t('gyms.features.title')}
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {gym.features.map((f, i) => (
                       <div key={i} className="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-zenith-crimson/20 transition-all group">
                         <div className="w-3 h-3 rounded-full bg-zenith-crimson shadow-[0_0_10px_rgba(220,38,38,0.4)]" />
-                        <span className="font-bold text-zenith-black uppercase tracking-widest text-xs">{f}</span>
+                        <span className="font-bold text-zenith-black text-sm">{i18n.language==="ru"?f:featureLabels[f.trim()]?.[i18n.language==="ro"?0:1]||f}</span>
                       </div>
                     ))}
                   </div>
@@ -162,51 +126,9 @@ const GymDetail: FC = () => {
               )}
 
               {/* Schedule */}
-              {(gym.schedule?.children || gym.schedule?.adults) && (
-                <div className="bg-white rounded-[2.5rem] p-10 md:p-12 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border border-gray-100">
-                  <div className="flex items-center gap-4 mb-10">
-                    <div className="w-14 h-14 bg-zenith-black text-white flex items-center justify-center rounded-2xl shadow-lg">
-                      <Clock className="w-7 h-7" />
-                    </div>
-                    <h2 className="text-4xl font-black font-display text-zenith-black uppercase tracking-tight">
-                      {t('gyms.schedule.title')}
-                    </h2>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {gym.schedule?.children && (
-                      <div className="p-8 rounded-[2rem] bg-gray-50 border-t-4 border-zenith-crimson/30 hover:bg-white transition-colors hover:shadow-xl group">
-                        <h3 className="text-xl font-black font-display text-zenith-black mb-4 uppercase tracking-tight flex items-center gap-3">
-                          <span className="text-2xl">👨‍👩‍👧‍👦</span>
-                          {gym.schedule.children.title}
-                        </h3>
-                        <div className="text-4xl font-black font-display text-zenith-crimson mb-4 leading-none">
-                          {gym.schedule.children.times}
-                        </div>
-                        <p className="text-gray-500 font-bold uppercase tracking-widest text-[10px]">{gym.schedule.children.details}</p>
-                      </div>
-                    )}
-
-                    {gym.schedule?.adults && (
-                      <div className="p-8 rounded-[2rem] bg-gray-50 border-t-4 border-zenith-black hover:bg-white transition-colors hover:shadow-xl group">
-                        <h3 className="text-xl font-black font-display text-zenith-black mb-4 uppercase tracking-tight flex items-center gap-3">
-                          <span className="text-2xl">🏸</span>
-                          {gym.schedule.adults.title}
-                        </h3>
-                        <div className="text-4xl font-black font-display text-zenith-black mb-4 leading-none">
-                          {gym.schedule.adults.times}
-                        </div>
-                        <p className="text-gray-500 font-bold uppercase tracking-widest text-[10px]">{gym.schedule.adults.details}</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* Gallery */}
               {gym.gallery && gym.gallery.length > 0 && (
-                <div className="bg-white rounded-[2.5rem] p-10 md:p-12 shadow-[0_20px_50px_-12_rgba(0,0,0,0.05)] border border-gray-100">
-                  <h2 className="text-4xl font-black font-display text-zenith-black uppercase tracking-tight mb-10">
+                <div className="bg-white rounded-[2.5rem] p-5 md:p-10 shadow-[0_20px_50px_-12_rgba(0,0,0,0.05)] border border-gray-100">
+                  <h2 className="text-2xl md:text-4xl font-black font-display text-zenith-black uppercase tracking-tight mb-10">
                     {t('gyms.gallery.title')}
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -228,7 +150,7 @@ const GymDetail: FC = () => {
 
             {/* Right Column - Contact & Trainers */}
             <div className="space-y-12">
-              <div className="bg-zenith-black rounded-[2.5rem] p-10 md:p-12 shadow-2xl relative overflow-hidden text-white">
+              <div className="bg-zenith-black rounded-[2.5rem] p-5 md:p-10 shadow-2xl relative overflow-hidden text-white">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-crimson/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
                 <div className="flex items-center gap-4 mb-10 relative z-10">
@@ -295,7 +217,7 @@ const GymDetail: FC = () => {
 
               {/* Trainers */}
               {gym.trainers && gym.trainers.length > 0 && (
-                <div className="bg-white rounded-[2.5rem] p-10 md:p-12 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border border-gray-100">
+                <div className="bg-white rounded-[2.5rem] p-5 md:p-10 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border border-gray-100">
                   <div className="flex items-center gap-4 mb-10">
                     <div className="w-12 h-12 bg-gray-100 text-zenith-black flex items-center justify-center rounded-xl">
                       <CheckCircle className="w-6 h-6" />

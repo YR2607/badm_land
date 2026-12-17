@@ -3,13 +3,15 @@
     "home": "Главная",
     "about": "О нас",
     "services": "Услуги",
+    "schedule": "Расписание",
     "gyms": "Залы",
     "gallery": "Галерея",
     "contacts": "Контакты",
     "news": "Новости",
     "languageSelect": "Выбор языка",
     "openMenu": "Открыть меню",
-    "closeMenu": "Закрыть меню"
+    "closeMenu": "Закрыть меню",
+    "mainMenu": "Главное меню"
   },
   "hero": {
     "title": "ALTIUS",

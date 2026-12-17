@@ -36,6 +36,7 @@ const Breadcrumbs = ({ items, className = '', isDark = false }: BreadcrumbsProps
       'about': t('navigation.about'),
       'services': t('navigation.services'),
       'gyms': t('navigation.gyms'),
+      'schedule': t('navigation.schedule'),
       'gallery': t('navigation.gallery'),
       'blog': t('navigation.news'),
       'contact': t('navigation.contacts'),

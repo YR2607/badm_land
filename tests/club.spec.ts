@@ -1,0 +1,121 @@
+import {test,expect} from '@playwright/test';
+test.beforeEach(async({page})=>{
+ await page.route(/googletagmanager|facebook\.net|tiktok\.com/,r=>r.abort());
+});
+test('Choose a gym and call, then return with Escape',async({page})=>{
+ await page.goto('/ro');
+ await page.locator('main [data-book]').first().click();
+ const dialog=page.getByRole('dialog');
+ await expect(dialog.locator('summary')).toHaveCount(3,{timeout:15000});
+ await dialog.locator('summary').first().click();
+ await expect(dialog.locator('a[href^="tel:"]').first()).toBeVisible();
+ await page.keyboard.press('Escape');
+ await expect(dialog).toBeHidden();
+ await expect(page.locator('main [data-book]').first()).toBeFocused();
+});
+test('Mobile menu and language switch',async({page},info)=>{
+ test.skip(info.project.name!=='phone');
+ await page.goto('/ro/contact');
+ const button=page.locator('[aria-controls="mobile-nav"]');
+ await expect(button).toBeVisible();
+ await button.focus();await page.keyboard.press('Tab');
+ expect(await page.evaluate(()=>!!document.activeElement?.closest('#mobile-nav'))).toBe(false);
+ await button.click();await page.locator('#mobile-nav a[href="/ru/contact"]').click();
+ await expect(page).toHaveURL(/ru\/contact$/);
+ await expect(page.locator('main a[href^="tel:"]').first()).toBeInViewport();
+});
+test('Mobile menu is keyboard and screen reader accessible',async({page},info)=>{
+ test.skip(info.project.name!=='phone');
+ await page.goto('/ro/contact');
+ const button=page.locator('[aria-controls="mobile-nav"]');
+ await expect(button).toHaveAttribute('aria-expanded','false');
+ await expect(page.locator('#mobile-nav')).toBeHidden();
+ await button.focus();await page.keyboard.press('Enter');
+ await expect(button).toHaveAttribute('aria-expanded','true');
+ await expect(page.getByRole('navigation',{name:'Meniu principal'})).toBeVisible();
+ await expect(page.locator('#mobile-nav a[aria-current="page"]')).toHaveAttribute('href','/ro/contact');
+ await page.keyboard.press('Escape');
+ await expect(button).toHaveAttribute('aria-expanded','false');
+ await expect(button).toBeFocused();
+});
+test('Club gallery opens and closes',async({page})=>{
+ await page.goto('/ro/gallery');await page.locator('main button img').first().click({timeout:12500});
+ await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toBeHidden();
+});
+test('Main heading and contacts survive a CMS outage',async({page})=>{
+ await page.route(/\.sanity\.io/,r=>r.abort());await page.goto('/en');
+ await expect(page.locator('h1')).toContainText(/badminton/i);
+ await page.locator('main [data-book]').first().click();await expect(page.locator('dialog[open] a[href^="tel:"]')).toBeVisible();
+});
+for(const path of ['ro/services','en/gyms','ru/contact','ro/gyms/club-sportiv-altius','ro/badminton-copii','ru/badminton-adulti','en/inchiriere-teren','ro/antrenamente-individuale']){
+ test(path,async({page})=>{
+ await page.goto('/'+path);
+ await expect(page.locator('h1')).toBeVisible({timeout:12000});
+ await expect(page.locator('footer a[href^="tel:"]')).toBeVisible({timeout:12000});
+ if(path.includes('club-sportiv'))await expect(page.locator('main')).toContainText('Sâ / Du: 10:00–12:00');
+ if(path.includes('/services'))await expect(page.locator('article [data-book]').first()).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(await page.locator('main').innerText()).not.toMatch(/\d+\s*(?:MDL|лей|lei\b)|06:00-22:00/i);
+ })
+}
+test('Map shows all club markers and opens directions',async({page})=>{
+ await page.goto('/ro/contact');
+ const pins=page.locator('.venue-pin');
+ await expect(pins).toHaveCount(3,{timeout:12000});
+ await pins.first().click();
+ await expect(page.locator('.leaflet-popup a[href^="https://maps.app.goo.gl"]')).toBeVisible();
+});
+test('Booking analytics omit player and contact details',async({page})=>{
+ await page.goto('/ro');
+ await page.evaluate(()=>{window['gtag']=(...args)=>window['lastEvent']=args});
+ await page.locator('main [data-book]').first().click();
+ expect(await page.evaluate(()=>window['lastEvent'])).toEqual(['event','booking_click',{language:'ro',section:'home'}]);
+});
+test('Gym page shows the structured schedule',async({page})=>{
+ await page.goto('/ru/gyms/club-sportiv-altius');
+ await expect(page.locator('main')).toContainText('Пн / Вт / Ср / Чт / Пт: 18:00–21:00',{timeout:15000});
+});
+test('Booking dialog links to the full schedule',async({page})=>{
+ await page.goto('/ro');
+ await page.locator('main [data-book]').first().click();
+ await expect(page.getByRole('dialog').locator('a[href="/ro/schedule"]')).toBeVisible({timeout:15000});
+});
+test('Schedule page lists every gym with call and directions',async({page})=>{
+ await page.goto('/ro/schedule');
+ await expect(page.locator('[data-gym]')).toHaveCount(3,{timeout:15000});
+ await expect(page.locator('[data-gym] a[href^="tel:"]')).toHaveCount(3);
+ await expect(page.locator('[data-gym] a[target="_blank"]')).toHaveCount(3);
+ await expect(page.locator('h1')).toHaveText('Orar');
+ await expect(page.locator('main')).not.toContainText('schedule');
+});
+test('Schedule page filters by audience from the URL and from the buttons',async({page})=>{
+ await page.goto('/ru/schedule?for=adults');
+ await expect(page.locator('[data-gym]')).toHaveCount(2,{timeout:15000});
+ await expect(page.locator('[data-gym]').filter({hasText:'18:00–21:00'})).toHaveCount(1);
+ await page.getByRole('button',{name:'Дети'}).click();
+ await expect(page).toHaveURL(/for=children/);
+ await expect(page.locator('[data-gym]')).toHaveCount(2);
+ await page.getByRole('button',{name:'Все'}).first().click();
+ await expect(page.locator('[data-gym]')).toHaveCount(3);
+});
+test('Schedule page ignores invalid filters',async({page})=>{
+ await page.goto('/en/schedule?gym=nonexistent&for=zzz');
+ await expect(page.locator('[data-gym]')).toHaveCount(3,{timeout:15000});
+ await expect(page.locator('h1')).toHaveText('Schedule');
+});
+test('Schedule page falls back to the club phone when the CMS is down',async({page})=>{
+ await page.route(/\.sanity\.io/,r=>r.abort());await page.goto('/ru/schedule');
+ await expect(page.locator('h1')).toHaveText('Расписание');
+ await expect(page.locator('main a[href="tel:+37369509892"]')).toBeVisible();
+});
+
+test('Program pages show only their own group',async({page})=>{
+ await page.goto('/ru/badminton-copii');
+ const card=page.locator('article').filter({hasText:/altius/i}).first();
+ await expect(card).toContainText('Сб',{timeout:15000});
+ await expect(card).not.toContainText('Взрослые');
+ await page.goto('/ru/badminton-adulti');
+ const adults=page.locator('article').filter({hasText:/altius/i}).first();
+ await expect(adults).toContainText('Пн',{timeout:15000});
+ await expect(adults).not.toContainText('Дети');
+});

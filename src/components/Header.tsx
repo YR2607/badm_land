@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import Booking from './Booking';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +11,9 @@ import { usePathWithoutLang } from '../hooks/usePathWithoutLang';
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menuOpenRef = useRef(false);
+  menuOpenRef.current = isMenuOpen;
   const pathWithoutLang = usePathWithoutLang();
   const isHome = pathWithoutLang === '/';
   const [scrolled, setScrolled] = useState(false);
@@ -30,6 +34,12 @@ const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHome]);
 
+  useEffect(()=>{setIsMenuOpen(false)},[pathWithoutLang,i18n.language]);
+  useEffect(()=>{
+    function escape(e:KeyboardEvent){if(e.key==='Escape'&&menuOpenRef.current&&!document.querySelector('dialog[open]')){setIsMenuOpen(false);menuButton.current?.focus()}}
+    window.addEventListener('keydown',escape);
+    return ()=>window.removeEventListener('keydown',escape)
+  },[]);
   const brandName = brand?.name || 'Altius';
   const logoUrl = brand?.logo || '/altLGOO.jpg';
 
@@ -39,6 +49,7 @@ const Header: React.FC = () => {
     { path: '/gallery', label: t('navigation.gallery') },
     { path: '/services', label: t('navigation.services') },
     { path: '/gyms', label: t('navigation.gyms') },
+    { path: '/schedule', label: t('navigation.schedule') },
     { path: '/blog', label: t('navigation.news') },
     { path: '/contact', label: t('navigation.contacts') }
   ];
@@ -53,7 +64,7 @@ const Header: React.FC = () => {
             <div className="relative">
               <img
                 src={logoUrl}
-                alt={brandName}
+                alt=""
                 className="h-10 w-10 rounded-xl object-cover shadow-lg group-hover:scale-110 transition-transform duration-300"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
@@ -61,15 +72,16 @@ const Header: React.FC = () => {
               />
               <div className="absolute inset-0 rounded-xl ring-1 ring-black/5" />
             </div>
-            <span className={`text-3xl font-display font-black uppercase tracking-tighter transition-colors duration-300 ${isHome && !scrolled ? 'text-white' : 'text-zenith-black'}`}>{brandName}</span>
+            <span className={`text-xl sm:text-3xl font-display font-black uppercase tracking-tighter transition-colors duration-300 ${isHome && !scrolled ? 'text-white' : 'text-zenith-black'}`}>{brandName}</span>
           </LocalizedLink>
 
-          <nav className="hidden xl:flex items-center space-x-10">
+          <nav aria-label={t('navigation.mainMenu')} className="hidden xl:flex items-center space-x-5">
             {navItems.map((item) => (
               <LocalizedLink
                 key={item.path}
                 to={item.path}
-                className={`relative text-xs font-black uppercase tracking-[0.2em] transition-all duration-300 hover:text-zenith-crimson ${isActive(item.path)
+              aria-current={isActive(item.path) ? 'page' : undefined}
+                className={`relative text-xs font-black uppercase tracking-[0.09em] transition-all duration-300 hover:text-zenith-crimson ${isActive(item.path)
                   ? 'text-zenith-crimson'
                   : isHome && !scrolled ? 'text-white/80 hover:text-white' : 'text-zenith-black/60 hover:text-zenith-black'
                   }`}
@@ -87,18 +99,19 @@ const Header: React.FC = () => {
             <LanguageSwitcher />
           </div>
 
-          <button
+          <div className="flex items-center gap-2"><Booking/>
+          <button ref={menuButton} type="button" aria-expanded={isMenuOpen} aria-controls="mobile-nav"
             className={`xl:hidden p-3 rounded-2xl transition-colors ${isHome && !scrolled ? 'text-white bg-white/10' : 'text-zenith-black bg-gray-100'}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? t('navigation.closeMenu') : t('navigation.openMenu')}
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </button></div>
         </div>
       </div>
 
       <nav
-        aria-hidden={!isMenuOpen}
+        id="mobile-nav" aria-label={t('navigation.mainMenu')} hidden={!isMenuOpen}
         className={`xl:hidden bg-white border-b border-gray-100 shadow-2xl overflow-x-hidden overflow-y-auto transition-all duration-300 ease-out ${
           isMenuOpen
             ? 'max-h-[calc(100dvh-5rem)] opacity-100'
@@ -110,6 +123,7 @@ const Header: React.FC = () => {
             <LocalizedLink
               key={item.path}
               to={item.path}
+              aria-current={isActive(item.path) ? 'page' : undefined}
               className={`block text-2xl font-black uppercase tracking-tighter transition-colors ${isActive(item.path) ? 'text-zenith-crimson' : 'text-zenith-black hover:text-zenith-crimson'}`}
               onClick={() => setIsMenuOpen(false)}
             >
