@@ -262,3 +262,22 @@ test('Booking dialog shows who answers each number and greets them in the messag
   await expect(block.locator('a[href^="https://wa.me/"]')).toHaveAttribute('href',new RegExp('text=.*'+name));
  }
 });
+test('Home reserves the height remembered from the last visit',async({page},info)=>{
+ test.skip(info.project.name!=='desktop');
+ await page.setViewportSize({width:1440,height:900});
+ await page.addInitScript(()=>localStorage.setItem('altius:trainers-h:ru:wide','777'));
+ await page.route(/ctgwxc8c\.api(cdn)?\.sanity\.io.*trainer/,async route=>{await new Promise(r=>setTimeout(r,2000));await route.continue()});
+ await page.goto('/ru');
+ const placeholder=page.locator('[data-trainers-placeholder]');
+ await expect(placeholder).toBeAttached();
+ expect(Math.round((await placeholder.boundingBox())!.height)).toBe(777);
+});
+test('Home remembers the trainers section height for the next visit',async({page},info)=>{
+ test.skip(info.project.name!=='desktop');
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('/ru');
+ await expect(page.locator('[data-trainer]').first()).toBeVisible({timeout:15000});
+ const real=Math.round((await page.locator('[data-trainer]').first().locator('xpath=ancestor::section[1]').boundingBox())!.height);
+ const saved=Number(await page.evaluate(()=>localStorage.getItem('altius:trainers-h:ru:wide')));
+ expect(Math.abs(saved-real)).toBeLessThanOrEqual(2);
+});
