@@ -97,8 +97,31 @@ export default defineType({
       type: 'boolean'
     }),
     defineField({
+      name: 'slots',
+      title: 'Занятия (расписание)',
+      description: 'Структурированное расписание. Если заполнено, используется вместо старого текстового поля «Расписание».',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'slot',
+          title: 'Занятие',
+          fields: [
+            { name: 'audience', title: 'Кто занимается', type: 'string', options: { list: [{ title: 'Дети', value: 'children' }, { title: 'Взрослые', value: 'adults' }], layout: 'radio' }, validation: (r: any) => r.required() },
+            { name: 'days', title: 'Дни недели', type: 'array', of: [{ type: 'string' }], options: { list: [{ title: 'Пн', value: 'mon' }, { title: 'Вт', value: 'tue' }, { title: 'Ср', value: 'wed' }, { title: 'Чт', value: 'thu' }, { title: 'Пт', value: 'fri' }, { title: 'Сб', value: 'sat' }, { title: 'Вс', value: 'sun' }] }, validation: (r: any) => r.required().min(1) },
+            { name: 'start', title: 'Начало (ЧЧ:ММ)', type: 'string', validation: (r: any) => r.required().regex(/^\d{2}:\d{2}$/, { name: 'time' }) },
+            { name: 'end', title: 'Конец (ЧЧ:ММ)', type: 'string', validation: (r: any) => r.required().regex(/^\d{2}:\d{2}$/, { name: 'time' }) },
+            { name: 'group', title: 'Название группы (RU)', type: 'string' },
+            { name: 'group_ro', title: 'Название группы (RO)', type: 'string' },
+            { name: 'group_en', title: 'Название группы (EN)', type: 'string' }
+          ],
+          preview: { select: { a: 'audience', d: 'days', s: 'start', e: 'end' }, prepare: ({ a, d, s, e }: any) => ({ title: `${a === 'children' ? 'Дети' : 'Взрослые'} · ${(d || []).join(', ')}`, subtitle: `${s}–${e}` }) }
+        }
+      ]
+    }),
+    defineField({
       name: 'schedule',
-      title: 'Расписание',
+      title: 'Расписание (устаревшее, текст)',
       type: 'object',
       fields: [
         {

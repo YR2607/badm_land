@@ -1,3 +1,4 @@
+import { slotsFromGym, type Slot } from './schedule';
 import { cmsCache } from './cache';
 import { addCmsDevMarkers } from '../utils/cmsDevMarker';
 
@@ -656,6 +657,7 @@ export type CmsGym = {
   features?: string[];
   hasChildren?: boolean;
   hasAdults?: boolean;
+  slots?: Slot[];
   schedule?: {
     children?: {
       title: string;
@@ -721,6 +723,13 @@ export const fetchGyms = async (lang: string = 'ru'): Promise<CmsGym[]> => {
       "features": select($lang=="en" && defined(features_en)=>features_en, $lang=="ro" && defined(features_ro)=>features_ro, features),
       hasChildren,
       hasAdults,
+      slots[]{
+        audience,
+        days,
+        start,
+        end,
+        "group": select($lang=="en" && defined(group_en)=>group_en, $lang=="ro" && defined(group_ro)=>group_ro, group)
+      },
       schedule {
         children {
           "title": select($lang=="en" && defined(title_en)=>title_en, $lang=="ro" && defined(title_ro)=>title_ro, title),
@@ -741,7 +750,7 @@ export const fetchGyms = async (lang: string = 'ru'): Promise<CmsGym[]> => {
       }
     }`;
     const gyms = await (await getClient()).fetch(query, { lang });
-    const result = applyCmsDevMarkers(gyms || []);
+    const result = applyCmsDevMarkers(((gyms || []) as CmsGym[]).map((g) => ({ ...g, slots: slotsFromGym(g) })));
 
     // Кэшируем только в production
     if (process.env.NODE_ENV !== 'development') {
@@ -786,6 +795,13 @@ export const fetchGymBySlug = async (slug: string, lang: string = 'ru'): Promise
       "features": select($lang=="en" && defined(features_en)=>features_en, $lang=="ro" && defined(features_ro)=>features_ro, features),
       hasChildren,
       hasAdults,
+      slots[]{
+        audience,
+        days,
+        start,
+        end,
+        "group": select($lang=="en" && defined(group_en)=>group_en, $lang=="ro" && defined(group_ro)=>group_ro, group)
+      },
       schedule {
         children {
           "title": select($lang=="en" && defined(title_en)=>title_en, $lang=="ro" && defined(title_ro)=>title_ro, title),
@@ -805,7 +821,8 @@ export const fetchGymBySlug = async (slug: string, lang: string = 'ru'): Promise
         "photo": photo.asset->url
       }
     }`;
-    const gym = await (await getClient()).fetch(query, { slug, lang });
+    const raw = await (await getClient()).fetch(query, { slug, lang });
+    const gym: CmsGym | null = raw ? { ...raw, slots: slotsFromGym(raw) } : null;
 
     // Кэшируем только в production
     if (gym && process.env.NODE_ENV !== 'development') {

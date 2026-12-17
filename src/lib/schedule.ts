@@ -51,3 +51,19 @@ export function groupByDay(slots:Slot[]):Record<Day,Slot[]>{
  for(const d of DAYS)out[d].sort((a,b)=>a.start.localeCompare(b.start));
  return out;
 }
+
+type LegacyBlock={title?:string;times?:string;details?:string};
+export type GymScheduleSource={
+ slots?:Slot[];
+ hasChildren?:boolean;
+ hasAdults?:boolean;
+ schedule?:{children?:LegacyBlock;adults?:LegacyBlock};
+};
+
+export function slotsFromGym(g:GymScheduleSource):Slot[]{
+ if(g.slots?.length)return g.slots;
+ const out:Slot[]=[];
+ if(g.hasChildren!==false)out.push(...parseLegacySchedule(g.schedule?.children?.times||'','children'));
+ if(g.hasAdults!==false)out.push(...parseLegacySchedule(g.schedule?.adults?.times||'','adults'));
+ return out;
+}
