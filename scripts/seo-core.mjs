@@ -117,6 +117,10 @@ export async function fetchSeoContent() {
         address,
         phone,
         email,
+        hasChildren,
+        hasAdults,
+        slots,
+        schedule,
         "heroImage": heroImage.asset->url
       }
     `),

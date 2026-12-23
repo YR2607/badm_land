@@ -1,0 +1,95 @@
+{
+  "ru": {
+    "/badminton-copii": [
+      { "h": "Чему учатся дети", "p": "Сначала ребёнок осваивает хват ракетки и стойку, учится следить за воланом и возвращаться в центр корта после удара. Затем добавляются подача, высокие и короткие удары, перемещение вперёд и назад. Когда техника становится увереннее, начинается игра на счёт." },
+      { "h": "Как понять, готов ли ребёнок", "p": "Опыт в спорте не нужен. Важнее, чтобы ребёнок слушал тренера и удерживал внимание на упражнении. Назовите возраст при звонке: тренер подскажет, в какую группу лучше прийти и какие дни подходят." },
+      { "h": "Что развивает бадминтон", "p": "Волан быстро меняет скорость, поэтому дети учатся реагировать, рассчитывать дистанцию и двигаться короткими шагами. Нагрузка чередуется с паузами. Бадминтон хорошо тренирует координацию, а с партнёром по сетке ребёнок учится играть честно и спокойно проигрывать." },
+      { "h": "Что важно родителям", "p": "Приходите на 10–15 минут раньше, чтобы ребёнок спокойно переоделся и размялся. Обувь нужна для зала, с нескользящей подошвой, которая не оставляет следов. Сообщите тренеру о травмах и ограничениях по здоровью до начала занятия." }
+    ],
+    "/badminton-adulti": [
+      { "h": "Если вы начинаете с нуля", "p": "Любительская игра на даче и бадминтон в зале заметно отличаются. В зале вы учитесь правильному хвату, подаче и работе ног, поэтому удары получаются точнее, а рука меньше устаёт. Прийти можно без пары и без спортивной подготовки." },
+      { "h": "Если вы возвращаетесь после перерыва", "p": "Начните с умеренного темпа: резкие выпады и остановки нагружают колени и голеностоп. Расскажите тренеру, сколько вы не играли и были ли травмы. Первые занятия лучше посвятить перемещению и технике, а затем переходить к игре на счёт." },
+      { "h": "Одиночная или парная игра", "p": "Для одиночной игры корт более узкий, но всю площадь закрывает один человек, поэтому важны выносливость и точность. В паре розыгрыши быстрее, больше ударов у сетки и важна договорённость с партнёром. Новичкам часто проще начать с пары." },
+      { "h": "Как выбрать время", "p": "Сравните расписание залов на этой странице: дни и часы отличаются. Если вечер в одном зале вам не подходит, уточните по телефону время по договорённости в другом. Для заметного прогресса удобно заниматься регулярно, хотя бы один-два раза в неделю." }
+    ],
+    "/antrenamente-individuale": [
+      { "h": "Кому подходит занятие один на один", "p": "Индивидуальная тренировка полезна, если вы хотите исправить конкретный удар, догнать группу после пропусков или подготовиться к турниру. Новичку она помогает быстрее поставить хват и подачу. Подходит и детям, и взрослым." },
+      { "h": "Над чем можно работать", "p": "Частые запросы: короткая и высокая подача, смэш, укороченный удар, игра у сетки, защита и работа ног. Выберите одну-две темы на занятие. Так тренер успеет разобрать ошибку, показать движение и закрепить его повторениями." },
+      { "h": "Чем это отличается от группы", "p": "В группе вы больше играете с разными соперниками. Один на один тренер смотрит только на вас, сразу поправляет движение и подбирает темп под ваш уровень. Многие совмещают оба формата: технику разбирают лично, а затем применяют её в игре." },
+      { "h": "Как договориться о занятии", "p": "Выберите зал и позвоните или напишите в мессенджер. Назовите свой уровень, цель и два-три удобных промежутка времени. Тренер подтвердит день, час и продолжительность. Если планы изменились, предупредите заранее." }
+    ],
+    "/inchiriere-teren": [
+      { "h": "Сколько человек может играть", "p": "На одном корте играют двое или четверо. Если вас больше, меняйтесь после каждого гейма или спросите о двух соседних кортах. Для одиночной и парной игры используется одна и та же площадка, отличаются только боковые и задние линии." },
+      { "h": "Размер корта", "p": "Корт для бадминтона имеет длину 13,4 метра и ширину 6,1 метра для парной игры или 5,18 метра для одиночной. Высота сетки в центре составляет 1,524 метра. Играть удобнее в зале с высоким потолком: ветер не сносит волан, а высокие удары не задевают перекрытия." },
+      { "h": "Что взять с собой", "p": "Нужны сменная обувь для зала, спортивная форма, вода и полотенце. Беговые кроссовки с высокой подошвой подходят хуже: при боковых шагах в них легче подвернуть ногу. Пластиковые воланы служат дольше, перьевые точнее летят." },
+      { "h": "Как забронировать", "p": "Позвоните в зал, назовите дату, время начала и число игроков. Вечерние часы частично заняты тренировками, поэтому сверьтесь с расписанием и предложите запасной вариант. Дождитесь подтверждения и приходите немного раньше, чтобы размяться." }
+    ],
+    "/schedule": [
+      { "h": "Как читать расписание", "p": "Для каждого зала показаны дни и часы детских и взрослых тренировок. Выберите «Дети» или «Взрослые», чтобы убрать лишнее, либо оставьте один зал. Если указано два интервала в один день, это разные группы, приходить нужно к началу своей." },
+      { "h": "Что значит «по договорённости»", "p": "В таком зале нет постоянных групповых часов. Время согласуют по телефону: назовите удобные дни, количество игроков и уровень подготовки. Так же договариваются об индивидуальных занятиях." },
+      { "h": "Перед первым визитом", "p": "Позвоните заранее, чтобы узнать, есть ли места в группе. В праздники и дни турниров расписание может измениться. Возьмите сменную обувь для зала, форму и воду, приходите за 10–15 минут до начала." }
+    ]
+  },
+  "ro": {
+    "/badminton-copii": [
+      { "h": "Ce învață copiii", "p": "La început, copilul învață priza rachetei și poziția corectă, urmărește fluturașul și revine în centrul terenului după lovitură. Urmează serviciul, loviturile înalte și scurte, deplasarea înainte și înapoi. Când tehnica devine mai sigură, începe jocul pe puncte." },
+      { "h": "Cum îți dai seama că este pregătit", "p": "Nu este nevoie de experiență sportivă. Contează mai mult ca micul jucător să asculte antrenorul și să rămână atent la exercițiu. Spune-ne vârsta când suni: antrenorul îți va recomanda grupa și zilele potrivite." },
+      { "h": "Ce dezvoltă badmintonul", "p": "Fluturașul își schimbă repede viteza, așa că cei mici învață să reacționeze, să aprecieze distanța și să se miște cu pași scurți. Efortul alternează cu pauze. Badmintonul antrenează bine coordonarea, iar jocul cu un partener îi învață fair-play și răbdare." },
+      { "h": "Sfaturi pentru părinți", "p": "Veniți cu 10–15 minute mai devreme, pentru schimbarea hainelor și încălzire. Încălțămintea trebuie să fie de sală, cu talpă aderentă, care nu lasă urme. Anunțați antrenorul despre accidentări sau restricții medicale înainte de ședință." }
+    ],
+    "/badminton-adulti": [
+      { "h": "Dacă începi de la zero", "p": "Jocul din curte și badmintonul de sală sunt destul de diferite. În sală înveți priza corectă, serviciul și jocul de picioare, astfel încât loviturile devin mai precise, iar brațul obosește mai puțin. Poți veni fără partener și fără pregătire sportivă." },
+      { "h": "Dacă revii după o pauză", "p": "Începe într-un ritm moderat: fandările și opririle bruște solicită genunchii și gleznele. Spune-i antrenorului de cât timp nu ai jucat și dacă ai avut accidentări. Primele ședințe sunt bune pentru deplasare și tehnică, apoi treci la joc pe puncte." },
+      { "h": "Simplu sau dublu", "p": "La simplu terenul este mai îngust, dar îl acoperi singur, deci contează rezistența și precizia. La dublu schimburile sunt mai rapide, sunt mai multe lovituri la fileu și ai nevoie de înțelegere cu partenerul. Începătorilor le este adesea mai ușor la dublu." },
+      { "h": "Cum alegi ora", "p": "Compară programul sălilor de pe această pagină: zilele și orele diferă. Dacă seara dintr-o sală nu ți se potrivește, întreabă la telefon despre orele la cerere din cealaltă. Pentru progres vizibil, ajută să joci regulat, măcar o dată sau de două ori pe săptămână." }
+    ],
+    "/antrenamente-individuale": [
+      { "h": "Cui i se potrivește", "p": "Ședința unu la unu este utilă dacă vrei să corectezi o anumită lovitură, să recuperezi după absențe sau să te pregătești pentru un turneu. Un începător își formează mai repede priza și serviciul. Formatul este potrivit pentru copii și pentru adulți." },
+      { "h": "La ce poți lucra", "p": "Cereri frecvente: serviciul scurt și înalt, smash-ul, lovitura scurtă, jocul la fileu, apărarea și jocul de picioare. Alege una sau două teme pe ședință. Astfel, antrenorul are timp să analizeze greșeala, să arate mișcarea și să o fixeze prin repetări." },
+      { "h": "Diferența față de grup", "p": "În grup joci mai mult, cu adversari diferiți. La individual, antrenorul te urmărește doar pe tine, corectează imediat mișcarea și alege ritmul potrivit nivelului tău. Mulți combină cele două: lucrează tehnica individual și o aplică apoi în joc." },
+      { "h": "Cum stabilești ședința", "p": "Alege sala și sună sau scrie pe messenger. Spune nivelul, obiectivul și două-trei intervale care ți se potrivesc. Antrenorul confirmă ziua, ora și durata. Dacă planurile se schimbă, anunță din timp." }
+    ],
+    "/inchiriere-teren": [
+      { "h": "Câți jucători încap", "p": "Pe un teren joacă două sau patru persoane. Dacă sunteți mai mulți, schimbați-vă după fiecare set sau întrebați de două terenuri alăturate. Simplul și dublul se joacă pe aceeași suprafață, diferă doar liniile laterale și cele din spate." },
+      { "h": "Dimensiunile terenului", "p": "Terenul de badminton are 13,4 metri lungime și 6,1 metri lățime la dublu, respectiv 5,18 metri la simplu. Fileul are 1,524 metri înălțime la mijloc. Într-o sală cu tavan înalt jocul este mai plăcut: vântul nu deviază fluturașul, iar loviturile înalte nu ating plafonul." },
+      { "h": "Ce să iei cu tine", "p": "Ai nevoie de încălțăminte de sală, haine sport, apă și un prosop. Pantofii de alergare cu talpă înaltă sunt mai puțin potriviți: la pașii laterali îți poți suci mai ușor glezna. Fluturașii din plastic rezistă mai mult, cei din pene zboară mai precis." },
+      { "h": "Cum rezervi", "p": "Sună la sală și spune data, ora de început și numărul de jucători. O parte din orele de seară sunt ocupate de antrenamente, așa că verifică orarul și propune o variantă de rezervă. Așteaptă confirmarea și vino puțin mai devreme pentru încălzire." }
+    ],
+    "/schedule": [
+      { "h": "Cum citești orarul", "p": "Pentru fiecare sală vezi zilele și orele antrenamentelor pentru copii și adulți. Alege „Copii” sau „Adulți” ca să restrângi lista ori păstrează o singură sală. Două intervale în aceeași zi înseamnă grupe diferite: vino la începutul grupei tale." },
+      { "h": "Ce înseamnă „la cerere”", "p": "În acea sală nu există ore fixe de grup. Ora se stabilește la telefon: spune ce zile ți se potrivesc, câți jucători sunteți și ce nivel aveți. La fel se stabilesc și ședințele individuale." },
+      { "h": "Înainte de prima vizită", "p": "Sună din timp ca să afli dacă sunt locuri în grupă. De sărbători și în zilele de turneu programul se poate schimba. Ia încălțăminte de sală, echipament și apă și vino cu 10–15 minute înainte." }
+    ]
+  },
+  "en": {
+    "/badminton-copii": [
+      { "h": "What children learn", "p": "A child starts with the grip and ready position, learns to track the shuttle and to return to the middle of the court after each shot. Serves, high and short shots, and moving forwards and backwards come next. Once the technique is steadier, they start playing for points." },
+      { "h": "Is your child ready?", "p": "No sports background is needed. It matters more that your child listens to the coach and can stay focused on an exercise. Mention their age when you call and the coach will suggest a group and suitable days." },
+      { "h": "What badminton develops", "p": "The shuttle changes speed quickly, so young players learn to react, judge distance and move with short steps. Effort alternates with rest. Badminton is good training for coordination, and playing with a partner teaches fairness and patience." },
+      { "h": "Tips for parents", "p": "Arrive 10–15 minutes early so there is time to change and warm up. Shoes should be indoor ones with a non-slip, non-marking sole. Tell the coach about injuries or medical restrictions before the session starts." }
+    ],
+    "/badminton-adulti": [
+      { "h": "Starting from scratch", "p": "Garden badminton and the indoor game are quite different. Indoors you learn a proper grip, serve and footwork, so your shots get more accurate and your arm tires less. You can come without a partner and without any sports background." },
+      { "h": "Coming back after a break", "p": "Start at a moderate pace: sudden lunges and stops load the knees and ankles. Tell the coach how long you have been away and whether you have had injuries. Use the first sessions for movement and technique, then move on to games." },
+      { "h": "Singles or doubles", "p": "The singles court is narrower, but you cover it alone, so stamina and accuracy matter. Doubles rallies are faster, with more shots at the net, and you need to work with your partner. Beginners often find doubles an easier start." },
+      { "h": "Choosing a time", "p": "Compare the gym schedules on this page, as days and hours differ. If the evening sessions at one gym do not suit you, call to ask about times by arrangement at the other. Playing regularly, at least once or twice a week, makes progress easier to see." }
+    ],
+    "/antrenamente-individuale": [
+      { "h": "Who one-to-one coaching suits", "p": "An individual session helps if you want to fix a particular shot, catch up after missed classes or prepare for a tournament. Beginners get their grip and serve right sooner. It works for both children and adults." },
+      { "h": "What you can work on", "p": "Common requests are low and high serves, the smash, the drop shot, net play, defence and footwork. Pick one or two topics per session. That gives the coach time to find the error, show the movement and repeat it with you until it sticks." },
+      { "h": "How it differs from a group", "p": "In a group you play more and meet different opponents. One to one, the coach watches only you, corrects the movement right away and sets a pace for your level. Many players combine both: they work on technique individually, then use it in games." },
+      { "h": "Arranging a session", "p": "Choose a gym, then call or send a message. Share your level, your goal and two or three times that suit you. The coach will confirm the day, hour and length. If your plans change, let them know in advance." }
+    ],
+    "/inchiriere-teren": [
+      { "h": "How many people can play", "p": "Two or four people play on one court. If there are more of you, rotate after each game or ask about two courts side by side. Singles and doubles use the same court; only the side and back lines differ." },
+      { "h": "Court size", "p": "A badminton court is 13.4 metres long and 6.1 metres wide for doubles, or 5.18 metres for singles. The net is 1.524 metres high at the centre. A hall with a high ceiling makes for a better game: no wind moves the shuttle and high shots stay clear of the roof." },
+      { "h": "What to bring", "p": "You need indoor shoes, sportswear, water and a towel. Running shoes with a thick sole are less suitable, as it is easier to roll an ankle when stepping sideways. Plastic shuttles last longer, while feather ones fly more accurately." },
+      { "h": "How to book", "p": "Call the gym with the date, start time and number of players. Some evening hours are taken by training, so check the schedule and suggest a second option. Wait for confirmation and come a little early to warm up." }
+    ],
+    "/schedule": [
+      { "h": "How to read the schedule", "p": "Each gym lists the days and hours for children and adults. Choose “Children” or “Adults” to narrow the list, or keep just one gym. Two time slots on the same day are different groups, so come for the start of yours." },
+      { "h": "What “by arrangement” means", "p": "That gym has no fixed group hours. Times are agreed by phone: say which days suit you, how many of you there are and your level. Individual sessions are arranged the same way." },
+      { "h": "Before your first visit", "p": "Call ahead to find out whether the group has a place. The schedule may change on public holidays and tournament days. Bring indoor shoes, sportswear and water, and arrive 10–15 minutes early." }
+    ]
+  }
+}

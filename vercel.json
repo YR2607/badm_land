@@ -64,6 +64,31 @@
       "permanent": true
     },
     {
+      "source": "/schedule",
+      "destination": "/ro/schedule",
+      "permanent": true
+    },
+    {
+      "source": "/badminton-copii",
+      "destination": "/ro/badminton-copii",
+      "permanent": true
+    },
+    {
+      "source": "/badminton-adulti",
+      "destination": "/ro/badminton-adulti",
+      "permanent": true
+    },
+    {
+      "source": "/antrenamente-individuale",
+      "destination": "/ro/antrenamente-individuale",
+      "permanent": true
+    },
+    {
+      "source": "/inchiriere-teren",
+      "destination": "/ro/inchiriere-teren",
+      "permanent": true
+    },
+    {
       "source": "/contact",
       "destination": "/ro/contact",
       "permanent": true

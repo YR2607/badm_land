@@ -10,6 +10,8 @@ const BASE_URL = 'https://altius.md';
 const LANGS = ['ro', 'ru', 'en'];
 
 const findings = [];
+const RICH_PAGES = /(schedule|badminton-copii|badminton-adulti|antrenamente-individuale|inchiriere-teren)\/index\.html$/;
+
 function report(severity, message, file) {
   findings.push({ severity, message, file: file ? relative(DIST, file) : undefined });
 }
@@ -83,6 +85,10 @@ function validateHtmlFile(file) {
     }
   });
   if (jsonLdCount === 0) medium('no JSON-LD structured data', file);
+
+  // Thin pages get "Crawled - currently not indexed" in Search Console.
+  const mainWords = $('main').text().trim().split(/\s+/).filter(Boolean).length;
+  if (RICH_PAGES.test(relative(DIST, file)) && mainWords < 150) high(`thin static content (${mainWords} words in <main>)`, file);
 
   const h1s = $('h1');
   if (h1s.length === 0) high('missing <h1>', file);
