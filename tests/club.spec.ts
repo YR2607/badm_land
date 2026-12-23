@@ -306,3 +306,7 @@ for(const path of [...PROGRAMS,'/schedule'])test(`${path} explains the topic and
  for(const other of [...PROGRAMS,'/schedule'].filter(p=>p!==path))await expect(page.locator(`[data-related] a[href="/ru${other}"]`)).toHaveCount(1);
  await expect(page.locator(`[data-related] a[href="/ru${path}"]`)).toHaveCount(0);
 });
+for(const path of ['/badminton-copii','/badminton-adulti'])test(`${path} says the first session is free and the club provides rackets`,async({page})=>{
+ await page.goto('/ru'+path);
+ await expect(page.locator('main')).toContainText('Ракетку и воланы даёт клуб, первое занятие бесплатное.',{timeout:15000});
+});

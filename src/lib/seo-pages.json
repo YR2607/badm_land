@@ -46,13 +46,13 @@
       "title": "Badminton pentru copii | Altius Chișinău",
       "desc": "Copiii învață să țină racheta, să se deplaseze pe teren și să lovească fluturașul. La înscriere, spune-ne vârsta copilului și dacă a mai jucat.",
       "h1": "Badminton pentru copii",
-      "body": "Pentru prima ședință, pregătiți apă, echipament lejer și încălțăminte de sală. Întrebați antrenorul dacă aveți nevoie de rachetă."
+      "body": "Pentru prima ședință, pregătiți apă, echipament lejer și încălțăminte de sală. Racheta și fluturașii sunt oferiți de club, iar prima ședință este gratuită."
     },
     "/badminton-adulti": {
       "title": "Badminton pentru adulți | Altius Chișinău",
       "desc": "Alege o sală în funcție de programul tău. Spune-i antrenorului dacă ești la început sau dacă vrei să revii pe teren după o pauză.",
       "h1": "Badminton pentru adulți",
-      "body": "Pentru joc în grup, întreabă ce nivel au ceilalți jucători și când te poți alătura. Ia cu tine apă și încălțăminte pentru sală."
+      "body": "Pentru joc în grup, întreabă ce nivel au ceilalți jucători și când te poți alătura. Ia cu tine apă și încălțăminte pentru sală. Racheta și fluturașii sunt oferiți de club, iar prima ședință este gratuită."
     },
     "/antrenamente-individuale": {
       "title": "Antrenamente individuale | Altius Chișinău",
@@ -120,13 +120,13 @@
       "title": "Бадминтон для детей | Altius Кишинёв",
       "desc": "Дети учатся держать ракетку, перемещаться по корту и отбивать волан. При записи назовите возраст ребёнка и расскажите, играл ли он раньше.",
       "h1": "Бадминтон для детей",
-      "body": "На первое занятие возьмите воду, удобную спортивную форму и сменную обувь для зала. Уточните у тренера, нужна ли своя ракетка."
+      "body": "На первое занятие возьмите воду, удобную спортивную форму и сменную обувь для зала. Ракетку и воланы даёт клуб, первое занятие бесплатное."
     },
     "/badminton-adulti": {
       "title": "Бадминтон для взрослых | Altius Кишинёв",
       "desc": "Выберите зал с удобным расписанием. Расскажите тренеру, начинаете ли вы с нуля или возвращаетесь на корт после перерыва.",
       "h1": "Бадминтон для взрослых",
-      "body": "Для занятий в группе уточните уровень игроков и ближайшую дату, когда можно присоединиться. Возьмите воду и сменную обувь для зала."
+      "body": "Для занятий в группе уточните уровень игроков и ближайшую дату, когда можно присоединиться. Возьмите воду и сменную обувь для зала. Ракетку и воланы даёт клуб, первое занятие бесплатное."
     },
     "/antrenamente-individuale": {
       "title": "Индивидуальные тренировки | Altius Кишинёв",
@@ -194,13 +194,13 @@
       "title": "Badminton for kids | Altius Chișinău",
       "desc": "Children learn how to hold a racket, move around the court and hit the shuttle. Tell the coach your child’s age and whether they have played before.",
       "h1": "Badminton for kids",
-      "body": "Bring water, sportswear and indoor shoes to the first session. Ask the coach if your child needs a racket."
+      "body": "Bring water, sportswear and indoor shoes to the first session. The club provides a racket and shuttles, and the first session is free."
     },
     "/badminton-adulti": {
       "title": "Badminton for adults | Altius Chișinău",
       "desc": "Choose a gym that fits your schedule. Tell the coach if you are starting from scratch or returning to the court after a break.",
       "h1": "Badminton for adults",
-      "body": "For group practice, ask about the players’ level and the next session you can join. Bring water and indoor shoes."
+      "body": "For group practice, ask about the players’ level and the next session you can join. Bring water and indoor shoes. The club provides a racket and shuttles, and the first session is free."
     },
     "/antrenamente-individuale": {
       "title": "Individual coaching | Altius Chișinău",
