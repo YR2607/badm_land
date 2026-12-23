@@ -7,6 +7,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'fs';
 import { join } from 'path';
+import { slotsFromGym, summarizeSlots } from '../src/lib/schedule.ts';
 import { truncate,
   BASE_URL,
   DEFAULT_LANG,
@@ -149,6 +150,36 @@ function faqFor(lang) {
   return Object.values(LOCALES[lang].services?.faq?.questions || {}).filter((item) => item.q && item.a);
 }
 
+const SECTIONS = JSON.parse(readFileSync(join(process.cwd(), 'src/lib/page-sections.json'), 'utf-8'));
+const RELATED = { ru: 'Смотрите также', ro: 'Vezi și', en: 'See also' };
+const AUDIENCE_LABEL = {
+  children: { ru: 'Дети', ro: 'Copii', en: 'Children' },
+  adults: { ru: 'Взрослые', ro: 'Adulți', en: 'Adults' },
+};
+const BY_ARRANGEMENT = { ru: 'По договорённости', ro: 'La cerere', en: 'By arrangement' };
+
+// Mirrors Program.tsx / Schedule.tsx + PageSections.tsx: same texts, gyms and links.
+function richPageContent(lang, pagePath, gyms) {
+  const only = { '/badminton-copii': 'children', '/badminton-adulti': 'adults' }[pagePath];
+  const audiences = only ? [only] : pagePath === '/schedule' ? ['children', 'adults'] : [];
+  const serves = (gym, audience) => (audience === 'children' ? gym.hasChildren : gym.hasAdults) !== false;
+  const gymHtml = gyms.filter((gym) => !only || serves(gym, only)).map((gym) => {
+    const times = audiences.filter((audience) => serves(gym, audience)).map((audience) => {
+      const slots = slotsFromGym(gym).filter((slot) => slot.audience === audience);
+      const text = slots.length ? summarizeSlots(slots, lang) : BY_ARRANGEMENT[lang];
+      return `        <p>${AUDIENCE_LABEL[audience][lang]}: ${escapeHtml(text)}</p>\n`;
+    }).join('');
+    return `      <section>
+        <h2><a href="${canonicalUrl(`/gyms/${gym.slug}`, lang)}">${escapeHtml(localizedField(gym, 'name', lang))}</a></h2>
+        <p>${[gym.address, gym.phone].filter(Boolean).map(escapeHtml).join(' · ')}</p>
+${times}      </section>`;
+  });
+  const texts = SECTIONS[lang][pagePath].map((item) => `      <h2>${escapeHtml(item.h)}</h2>\n      <p>${escapeHtml(item.p)}</p>`);
+  const links = Object.keys(SECTIONS[lang]).filter((path) => path !== pagePath)
+    .map((path) => `        <li><a href="${canonicalUrl(path, lang)}">${escapeHtml(META[lang][path].h1)}</a></li>`);
+  return `\n${[...gymHtml, ...texts].join('\n')}\n      <p>${RELATED[lang]}</p>\n      <ul>\n${links.join('\n')}\n      </ul>`;
+}
+
 // Text for crawlers that don't run JavaScript (most AI crawlers).
 function extraContent(lang, pagePath, gyms) {
   let html = '';
@@ -164,10 +195,13 @@ function extraContent(lang, pagePath, gyms) {
     });
     html += `\n${items.join('\n')}`;
   }
-  if (pagePath === '/services') {
+  if (SECTIONS[lang][pagePath]) html += richPageContent(lang, pagePath, gyms);
+  if (['', '/services'].includes(pagePath)) {
     for(const path of CORE_PAGES.filter(p=>p.includes('-'))) {
       html += '<p><a href="'+canonicalUrl(path,lang)+'">'+escapeHtml(META[lang][path].h1)+'</a></p>';
     }
+  }
+  if (pagePath === '/services') {
     const faq = faqFor(lang).map((item) => `      <h3>${escapeHtml(item.q)}</h3>\n      <p>${escapeHtml(item.a)}</p>`);
     html += `\n      <h2>${escapeHtml(LOCALES[lang].services.faq.title)}</h2>\n${faq.join('\n')}`;
   }
@@ -308,7 +342,7 @@ ${langSwitch}
     </header>
     <main>
       <h1>${h1}</h1>
-      <p>${body}</p>
+${SECTIONS[lang][pagePath] ? `      <p>${escapeHtml(rawDesc)}</p>\n` : ''}      <p>${body}</p>
 ${publishedHtml}${extraContent(lang, pagePath, overrides.gyms || [])}
     </main>
     <footer>

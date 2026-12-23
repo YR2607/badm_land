@@ -3,6 +3,7 @@ import pages from '../lib/seo-pages.json';
 import InnerHero from '../components/InnerHero';
 import SEO from '../components/SEO';
 import ScheduleView from '../components/ScheduleView';
+import PageSections from '../components/PageSections';
 import Booking from '../components/Booking';
 import {clubPhone,tel,useClub,useGyms} from '../lib/club';
 import {ALL,Audience} from '../lib/schedule';
@@ -34,5 +35,6 @@ export default function Schedule(){
   {gyms?.length?<ScheduleView gyms={gyms} gym={gym} audience={audience}/>
    :gyms?<a href={tel(clubPhone)} className="action">{c.call} {clubPhone}</a>:null}
   <div className="mt-10"><Booking/></div>
+  <PageSections path="/schedule"/>
  </section></>
 }

@@ -298,3 +298,11 @@ test('Gym page shows who answers the phone',async({page,request})=>{
  await page.goto('/ru/gyms/'+g.slug);
  await expect(page.locator('[data-contact-name]').first()).toContainText(nameFor(g)!,{timeout:15000});
 });
+const PROGRAMS=['/badminton-copii','/badminton-adulti','/antrenamente-individuale','/inchiriere-teren'];
+for(const path of [...PROGRAMS,'/schedule'])test(`${path} explains the topic and links to the related pages`,async({page})=>{
+ await page.goto('/ru'+path);
+ await expect(page.locator('[data-page-sections] h2').first()).toBeVisible({timeout:15000});
+ expect(await page.locator('[data-page-sections] h2').count()).toBeGreaterThanOrEqual(3);
+ for(const other of [...PROGRAMS,'/schedule'].filter(p=>p!==path))await expect(page.locator(`[data-related] a[href="/ru${other}"]`)).toHaveCount(1);
+ await expect(page.locator(`[data-related] a[href="/ru${path}"]`)).toHaveCount(0);
+});

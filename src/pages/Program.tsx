@@ -4,6 +4,7 @@ import InnerHero from '../components/InnerHero';
 import SEO from '../components/SEO';
 import {useClub,useGyms} from '../lib/club';
 import Booking,{GymActions, Times} from '../components/Booking';
+import PageSections from '../components/PageSections';
 import LocalizedLink from '../components/LocalizedLink';
 
 export default function Program({path}:{path:typeof programs[number]}){
@@ -23,5 +24,6 @@ export default function Program({path}:{path:typeof programs[number]}){
  {group&&<Times gym={{...g,schedule:{[group]:g.schedule?.[group]},slots:g.slots?.filter(s=>s.audience===group)}}/>}
  <div className="mt-auto"><GymActions gym={g}/></div>
  </article>)}</div>
+ <PageSections path={path}/>
  </section></>
 }
