@@ -310,3 +310,7 @@ for(const path of ['/badminton-copii','/badminton-adulti'])test(`${path} says th
  await page.goto('/ru'+path);
  await expect(page.locator('main')).toContainText('Ракетку и воланы даёт клуб, первое занятие бесплатное.',{timeout:15000});
 });
+test('Court rental page says rackets are free the first time',async({page})=>{
+ await page.goto('/ru/inchiriere-teren');
+ await expect(page.locator('main')).toContainText('В первый раз ракетки даём бесплатно.',{timeout:15000});
+});
