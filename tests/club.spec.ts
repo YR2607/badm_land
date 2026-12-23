@@ -306,11 +306,17 @@ for(const path of [...PROGRAMS,'/schedule'])test(`${path} explains the topic and
  for(const other of [...PROGRAMS,'/schedule'].filter(p=>p!==path))await expect(page.locator(`[data-related] a[href="/ru${other}"]`)).toHaveCount(1);
  await expect(page.locator(`[data-related] a[href="/ru${path}"]`)).toHaveCount(0);
 });
-for(const path of ['/badminton-copii','/badminton-adulti'])test(`${path} says the first session is free and the club provides rackets`,async({page})=>{
+for(const path of ['/badminton-copii','/badminton-adulti'])test(`${path} says the first session and its racket are free`,async({page})=>{
  await page.goto('/ru'+path);
- await expect(page.locator('main')).toContainText('Ракетку и воланы даёт клуб, первое занятие бесплатное.',{timeout:15000});
+ await expect(page.locator('main')).toContainText('Первое занятие бесплатное, ракетку на него тоже даём бесплатно.',{timeout:15000});
 });
 test('Court rental page says rackets are free the first time',async({page})=>{
  await page.goto('/ru/inchiriere-teren');
  await expect(page.locator('main')).toContainText('В первый раз ракетки даём бесплатно.',{timeout:15000});
+});
+test('Services FAQ says rackets are free for the first session only',async({page})=>{
+ await page.goto('/ru/services');
+ await expect(page.locator('main')).toContainText('Нужно ли свое оборудование?',{timeout:15000});
+ await page.getByText('Нужно ли свое оборудование?').click();
+ await expect(page.locator('main')).toContainText('На первое занятие ракетку даём бесплатно');
 });
