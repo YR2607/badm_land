@@ -266,6 +266,10 @@ function generate(lang, pagePath, overrides = {}) {
     `<link rel="canonical" href="${canonical}" />\n${hreflangs}\n${xDefault}`
   );
 
+  // The club block in index.html describes the club in Russian; use the page's language.
+  html = html.replace(/("@id": "https:\/\/altius\.md\/#club"[\s\S]*?"description": )"[^"]*"/,
+    (_, before) => before + JSON.stringify(META[lang][''].desc));
+
   // Dedupe against JSON-LD already present in the template (index.html ships
   // static Organization/WebSite blocks) — same @type must never appear twice.
   const templateTypes = new Set();

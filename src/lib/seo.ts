@@ -166,6 +166,7 @@ export const organizationIdentity = {
   },
   sameAs: [
     'https://www.facebook.com/profile.php?id=61562124174747',
+    'https://www.instagram.com/altius.badminton/',
     'https://www.youtube.com/@Badminton_4Life',
     'https://www.tiktok.com/@badmintonmoldova',
   ],

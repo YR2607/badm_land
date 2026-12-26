@@ -6,6 +6,7 @@ import { ArrowDownRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { fetchFooter, isCmsEnabled } from '../lib/cms';
 import JsonLd from './JsonLd';
+import pages from '../lib/seo-pages.json';
 
 const VIDEO_SEO: Record<string, { name: string; description: string }> = {
   ro: {
@@ -91,8 +92,7 @@ const Hero = () => {
     <JsonLd data={videoSchema}/>
     <video ref={videoRef} src={videoUrl} poster="/jump-poster.jpg" muted playsInline aria-hidden="true"/>
     <div className="club-wrap relative">
-      <div className="court-label">Altius · Chișinău</div>
-      <h1>{c.lead}<br/><em>{c.sport}</em></h1>
+      <h1><span className="court-label">{pages[c.lang][''].h1}</span> {c.lead}<br/><em>{c.sport}</em></h1>
       <p>{c.description}</p>
       <div className="flex gap-3 flex-wrap"><Booking/><LocalizedLink className="action secondary" to="/gyms">{c.choose}<ArrowDownRight size={18}/></LocalizedLink></div>
     </div>

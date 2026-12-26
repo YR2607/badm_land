@@ -235,8 +235,10 @@ header [aria-haspopup=listbox],header button[aria-expanded]:not([aria-controls])
 .court-hero video {width:61%;object-position:50% center}
 .court-hero::before,.inner-cover::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#151619 30%,#151619ed 39%,#15161910 77%),linear-gradient(#0009,transparent 32%,transparent 70%,#0005)}
 .court-label {display:flex;align-items:center;gap:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;font-size:.83rem}
-.court-label::before {content:"";width:40px;height:4px;background:#ff3642}
+.court-label::before {content:"";flex:none;width:40px;height:4px;background:#ff3642}
+.court-hero h1 .court-label {line-height:1.5;margin-bottom:28px}
 .court-hero h1,.inner-cover h1 {font-weight:900;font-size:clamp(3.4rem,9.3vw,9.8rem);line-height:.94;letter-spacing:-.065em;margin:28px 0 0;hyphens:none}
+.court-hero h1 {margin-top:0}
 .court-hero em {color:#ff454e;font-style:italic}
 .court-hero p,.inner-cover p {font-size:clamp(1.05rem,1.45vw,1.35rem);max-width:29em;line-height:1.5;color:#f3f3f3;margin:1.5rem 0 2rem}
 .inner-cover {min-height:425px;padding:116px 0 48px}
@@ -266,7 +268,9 @@ header [aria-haspopup=listbox],header button[aria-expanded]:not([aria-controls])
  .court-hero::before,.inner-cover::before{background:linear-gradient(0deg,#111216 3%,#111216ba 52%,#11121636 78%,#111216a8)}
  .court-hero{align-items:end;padding:260px 0 48px;min-height:min(92svh,760px)}
  .court-hero video{height:85%;object-position:50% 30%}
- .court-hero h1{font-size:14vw;margin-top:16px}
+ .court-hero h1{font-size:14vw}
+ .court-hero h1 .court-label{margin-bottom:16px;gap:10px;letter-spacing:.06em;font-size:.76rem}
+ .court-hero .court-label::before{width:20px}
  .court-hero p{margin:16px 0 22px}
  .inner-cover{min-height:340px;padding:110px 0 32px}
  .inner-cover h1{font-size:clamp(1.8rem,8.2vw,3.8rem);line-height:1.02;margin-top:36px}
