@@ -81,7 +81,7 @@ const Header: React.FC = () => {
                 key={item.path}
                 to={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-                className={`relative text-xs font-black uppercase tracking-[0.09em] transition-all duration-300 hover:text-zenith-crimson ${isActive(item.path)
+                className={`relative text-sm font-semibold transition-all duration-300 hover:text-zenith-crimson ${isActive(item.path)
                   ? 'text-zenith-crimson'
                   : isHome && !scrolled ? 'text-white/80 hover:text-white' : 'text-zenith-black/60 hover:text-zenith-black'
                   }`}
@@ -124,14 +124,14 @@ const Header: React.FC = () => {
               key={item.path}
               to={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-              className={`block text-2xl font-black uppercase tracking-tighter transition-colors ${isActive(item.path) ? 'text-zenith-crimson' : 'text-zenith-black hover:text-zenith-crimson'}`}
+              className={`block text-2xl font-semibold transition-colors ${isActive(item.path) ? 'text-zenith-crimson' : 'text-zenith-black hover:text-zenith-crimson'}`}
               onClick={() => setIsMenuOpen(false)}
             >
               {item.label}
             </LocalizedLink>
           ))}
           <div className="pt-6 border-t border-gray-100 space-y-3">
-            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-600">{t('navigation.languageSelect')}</span>
+            <span className="block text-xs font-semibold text-gray-600">{t('navigation.languageSelect')}</span>
             <LanguageSwitcher inline onSelect={() => setIsMenuOpen(false)} />
           </div>
         </div>

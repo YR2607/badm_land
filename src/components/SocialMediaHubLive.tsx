@@ -126,8 +126,8 @@ const TikTokEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
               <TikTokIcon className="w-10 h-10 text-white" />
             </div>
             <div className="text-center md:text-left">
-              <h3 className="text-2xl font-black text-white uppercase tracking-tight">{t('socialHub.tiktokTitle')}</h3>
-              <p className="text-gray-500 text-sm font-bold uppercase tracking-widest">{SOCIAL_CONFIG.tiktok.handle}</p>
+              <h3 className="type-card text-white">{t('socialHub.tiktokTitle')}</h3>
+              <p className="text-gray-500 text-sm">{SOCIAL_CONFIG.tiktok.handle}</p>
             </div>
           </div>
 
@@ -135,7 +135,7 @@ const TikTokEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
             href={SOCIAL_CONFIG.tiktok.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-white text-zenith-black rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-zenith-crimson hover:text-white transition-all shadow-xl hover:shadow-zenith-crimson/20"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-white text-zenith-black rounded-2xl font-semibold text-sm hover:bg-zenith-crimson hover:text-white transition-all shadow-xl hover:shadow-zenith-crimson/20"
           >
             <TikTokIcon className="w-5 h-5" />
             {t('socialHub.tiktokLabel')}
@@ -147,7 +147,7 @@ const TikTokEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
           {loading && (
             <div className="flex flex-col items-center justify-center gap-4 py-12">
               <div className="w-12 h-12 border-4 border-zenith-black/5 border-t-zenith-crimson rounded-full animate-spin" />
-              <p className="text-[10px] font-black uppercase tracking-widest text-gray-600">{t('socialHub.loadingFeed')}</p>
+              <p className="text-xs font-medium text-gray-600">{t('socialHub.loadingFeed')}</p>
             </div>
           )}
 
@@ -261,8 +261,8 @@ const YouTubeEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
               <YouTubeIcon className="w-10 h-10" />
             </div>
             <div className="text-center md:text-left">
-              <h3 className="text-3xl font-black text-white uppercase tracking-tight">{t('socialHub.youtubeTitle')}</h3>
-              <p className="text-gray-500 text-sm font-black uppercase tracking-widest">{SOCIAL_CONFIG.youtube.handle}</p>
+              <h3 className="type-card text-white">{t('socialHub.youtubeTitle')}</h3>
+              <p className="text-gray-500 text-sm">{SOCIAL_CONFIG.youtube.handle}</p>
             </div>
           </div>
 
@@ -270,7 +270,7 @@ const YouTubeEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
             href={SOCIAL_CONFIG.youtube.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-10 py-5 bg-zenith-crimson text-white rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:scale-105 transition-all shadow-[0_20px_40px_rgba(220,38,38,0.3)]"
+            className="inline-flex items-center gap-3 px-10 py-5 bg-zenith-crimson text-white rounded-2xl font-semibold text-sm hover:scale-105 transition-all shadow-[0_20px_40px_rgba(220,38,38,0.3)]"
           >
             <YouTubeIcon className="w-5 h-5" />
             {t('socialHub.subscribe')}
@@ -307,8 +307,8 @@ const YouTubeEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
                       </div>
                     </div>
                     <div className="absolute bottom-0 left-0 right-0 p-8">
-                      <div className="text-white text-lg font-black uppercase tracking-tight line-clamp-2 leading-[1.1] mb-2">{video.title}</div>
-                      <div className="text-white/40 text-[10px] font-black uppercase tracking-widest">{formatDate(video.publishedAt)}</div>
+                      <div className="text-white text-lg font-semibold line-clamp-2 mb-2">{video.title}</div>
+                      <div className="text-white/40 text-xs font-semibold">{formatDate(video.publishedAt)}</div>
                     </div>
                   </button>
                 ))}
@@ -319,7 +319,7 @@ const YouTubeEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
                   href={SOCIAL_CONFIG.youtube.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-4 px-12 py-6 bg-zenith-black text-white rounded-2xl font-black uppercase tracking-[0.3em] text-xs hover:bg-zenith-crimson transition-all hover:scale-105 shadow-2xl"
+                  className="inline-flex items-center gap-4 px-12 py-6 bg-zenith-black text-white rounded-2xl font-semibold text-sm hover:bg-zenith-crimson transition-all hover:scale-105 shadow-2xl"
                 >
                   {t('socialHub.youtubeViewAll')}
                   <ArrowRight size={18} />
@@ -327,7 +327,7 @@ const YouTubeEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
               </div>
             </>
           ) : (
-            <div className="text-center py-20 uppercase tracking-widest font-black text-gray-300">{t('socialHub.noContent')}</div>
+            <div className="text-center py-20 font-semibold text-gray-300">{t('socialHub.noContent')}</div>
           )}
         </div>
       </div>
@@ -383,8 +383,8 @@ const FacebookEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
               <FacebookIcon className="w-10 h-10 text-white" />
             </div>
             <div className="text-center md:text-left">
-              <h3 className="text-2xl font-black text-white uppercase tracking-tight">{t('socialHub.facebookTitle')}</h3>
-              <p className="text-gray-500 text-sm font-bold uppercase tracking-widest">{t('socialHub.facebookSubtitle')}</p>
+              <h3 className="type-card text-white">{t('socialHub.facebookTitle')}</h3>
+              <p className="text-gray-500 text-sm">{t('socialHub.facebookSubtitle')}</p>
             </div>
           </div>
 
@@ -392,7 +392,7 @@ const FacebookEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
             href={SOCIAL_CONFIG.facebook.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-white text-zenith-black rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-zenith-crimson hover:text-white transition-all shadow-xl hover:shadow-zenith-crimson/20"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-white text-zenith-black rounded-2xl font-semibold text-sm hover:bg-zenith-crimson hover:text-white transition-all shadow-xl hover:shadow-zenith-crimson/20"
           >
             <FacebookIcon className="w-5 h-5" />
             {t('socialHub.facebookLabel')}
@@ -404,7 +404,7 @@ const FacebookEmbed: FC<{ isActive: boolean }> = ({ isActive }) => {
           {!sdkLoaded && (
             <div className="flex flex-col items-center justify-center gap-4 p-12">
               <div className="w-12 h-12 border-4 border-zenith-black/5 border-t-zenith-crimson rounded-full animate-spin" />
-              <p className="text-[10px] font-black uppercase tracking-widest text-gray-600">{t('socialHub.loadingPosts')}</p>
+              <p className="text-xs font-medium text-gray-600">{t('socialHub.loadingPosts')}</p>
             </div>
           )}
 
@@ -460,7 +460,7 @@ const SocialMediaHubLive: FC = () => {
     <section ref={sectionRef} className="py-12 md:py-16 bg-zenith-white overflow-hidden">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10 relative text-center">
-          <div className="inline-flex items-center gap-3 px-6 py-2 bg-zenith-black text-white rounded-full mb-8 font-black uppercase tracking-[0.3em] text-[10px] border border-white/10">
+          <div className="inline-flex items-center gap-3 px-6 py-2 bg-zenith-black text-white rounded-full mb-8 font-semibold text-xs border border-white/10">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-zenith-crimson opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-zenith-crimson"></span>
@@ -468,13 +468,13 @@ const SocialMediaHubLive: FC = () => {
             <span>{t('socialHub.badge', 'Мы в соцсетях')}</span>
           </div>
 
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black font-display text-zenith-black mb-8 uppercase tracking-tighter leading-[0.9]">
+          <h2 className="type-title text-zenith-black mb-8">
             {t('socialHub.title', 'Live: Altius в соцсетях')}
           </h2>
 
           <div className="w-32 h-2 bg-zenith-crimson mx-auto mb-8 rounded-full" />
 
-          <p className="text-gray-600 text-xl md:text-2xl max-w-3xl mx-auto font-bold uppercase tracking-tight">
+          <p className="text-gray-600 text-lg max-w-3xl mx-auto">
             {t('socialHub.subtitle', 'Следите за нашими тренировками, турнирами и новостями клуба')}
           </p>
         </div>

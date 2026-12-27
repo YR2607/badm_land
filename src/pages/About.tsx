@@ -179,12 +179,12 @@ const About: FC = () => {
           <div className="mb-10">
             <div className="text-center mb-16">
               <div className="inline-block mb-4">
-                <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-zenith-crimson/20 bg-zenith-crimson/10 text-zenith-crimson uppercase tracking-widest text-xs font-bold">
+                <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-zenith-crimson/20 bg-zenith-crimson/10 text-zenith-crimson text-sm font-semibold">
                   <Trophy className="w-4 h-4" />
                   <span>{t('about.strategy.mission.badge', 'Наша миссия')}</span>
                 </div>
               </div>
-              <h2 className="text-4xl md:text-7xl font-black font-display text-zenith-black uppercase tracking-tighter mb-6 break-words">
+              <h2 className="type-title text-zenith-black mb-6 break-words">
                 {strategyData?.mission?.title || t('about.strategy.mission.title')}
               </h2>
             </div>
@@ -194,8 +194,8 @@ const About: FC = () => {
                 className="relative bg-white p-12 rounded-[3rem] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border-2 border-transparent hover:border-zenith-crimson/20 transition-all duration-500 overflow-hidden transition-transform hover:-translate-y-2"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-crimson/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-                <div className="text-5xl font-black font-display text-zenith-crimson/20 mb-8 uppercase tracking-tighter">01</div>
-                <p className="text-xl text-gray-700 leading-relaxed font-bold">
+                <div className="text-2xl font-semibold text-zenith-crimson mb-5">01</div>
+                <p className="text-lg text-gray-700 leading-relaxed">
                   {strategyData?.mission?.text1 || t('about.strategy.mission.text1')}
                 </p>
               </div>
@@ -203,8 +203,8 @@ const About: FC = () => {
                 className="relative bg-zenith-black p-12 rounded-[3rem] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.2)] border-2 border-transparent hover:border-zenith-crimson/30 transition-all duration-500 overflow-hidden transition-transform hover:-translate-y-2"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-crimson/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-                <div className="text-5xl font-black font-display text-white/20 mb-8 uppercase tracking-tighter">02</div>
-                <p className="text-xl text-white/90 leading-relaxed font-bold">
+                <div className="text-2xl font-semibold text-white/60 mb-5">02</div>
+                <p className="text-lg text-white/90 leading-relaxed">
                   {strategyData?.mission?.text2 || t('about.strategy.mission.text2')}
                 </p>
               </div>
@@ -214,10 +214,10 @@ const About: FC = () => {
           {/* Current State */}
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
-              <h3 className="text-3xl md:text-5xl font-black font-display text-zenith-black mb-6 uppercase tracking-tighter break-words">
+              <h3 className="type-sub text-zenith-black mb-6 break-words">
                 {strategyData?.currentState?.title || t('about.strategy.currentState.title')}
               </h3>
-              <p className="text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed font-bold uppercase tracking-wide">
+              <p className="text-lg text-gray-500 max-w-3xl mx-auto leading-relaxed">
                 {strategyData?.currentState?.intro || t('about.strategy.currentState.intro')}
               </p>
             </div>
@@ -229,7 +229,7 @@ const About: FC = () => {
                   className="flex items-center gap-6 p-6 bg-white rounded-3xl border border-gray-100 shadow-sm"
                 >
                   <div className="w-12 h-12 shrink-0 bg-zenith-black text-white flex items-center justify-center rounded-2xl">
-                    <span className="font-black text-xl">#</span>
+                    <span className="font-semibold text-xl">#</span>
                   </div>
                   <span className="text-lg text-zenith-black font-bold">{point}</span>
                 </div>
@@ -239,7 +239,7 @@ const About: FC = () => {
             <div
               className="relative max-w-4xl mx-auto bg-zenith-black p-12 rounded-[3rem] shadow-2xl border-b-8 border-zenith-crimson"
             >
-              <p className="text-2xl text-white leading-relaxed text-center font-black uppercase tracking-tight">
+              <p className="text-lg text-white leading-relaxed text-center">
                 {strategyData?.currentState?.conclusion || t('about.strategy.currentState.conclusion')}
               </p>
             </div>
@@ -252,10 +252,10 @@ const About: FC = () => {
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div>
             <div className="text-center mb-10">
-              <h2 className="text-4xl md:text-[7rem] font-black font-display text-zenith-black mb-6 text-center uppercase tracking-tighter leading-none break-words">
+              <h2 className="type-title text-zenith-black mb-6 text-center break-words">
                 {strategyData?.goals?.title || t('about.strategy.goals.title')}
               </h2>
-              <div className="w-48 h-2 bg-zenith-crimson mx-auto rounded-full" />
+              
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -267,10 +267,10 @@ const About: FC = () => {
                   <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-crimson/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-zenith-crimson/10 transition-colors pointer-events-none" />
 
                   <div className="flex flex-col gap-8 h-full relative z-10">
-                    <div className="text-7xl font-black font-display text-zenith-black/5 group-hover:text-zenith-crimson/10 transition-colors leading-none tracking-tighter">
+                    <div className="text-2xl font-semibold text-zenith-crimson group-hover:text-zenith-crimson/10 transition-colors">
                       {String(i + 1).padStart(2, '0')}
                     </div>
-                    <p className="text-zenith-black leading-tight font-black text-2xl uppercase tracking-tight flex-grow">{goal}</p>
+                    <p className="text-zenith-black leading-snug text-lg flex-grow">{goal}</p>
                     <div className="w-12 h-1 bg-zenith-black/10 group-hover:bg-zenith-crimson/50 transition-colors rounded-full" />
                   </div>
                 </div>
@@ -289,17 +289,17 @@ const About: FC = () => {
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold font-display text-gray-900 mb-4">
+            <h2 className="type-title text-gray-900 mb-4">
               {t('about.history.title')}
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               {t('about.history.subtitle')}
             </p>
           </div>
 
           {/* Roadmap Section with Horizontal Scroll */}
           <div>
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center break-words">{roadmapData?.title || t('about.roadmap.title')}</h3>
+            <h3 className="type-card text-gray-900 mb-8 text-center break-words">{roadmapData?.title || t('about.roadmap.title')}</h3>
             <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
               {roadmapData?.subtitle || t('about.roadmap.subtitle')}
             </p>
@@ -356,10 +356,10 @@ const About: FC = () => {
                         >
                           <div className="flex-1">
                             <div className="mb-6 flex items-center justify-between">
-                              <span className="px-4 py-1 text-xs font-bold uppercase tracking-widest rounded-full bg-zenith-black text-white">
+                              <span className="px-4 py-1 text-sm font-semibold rounded-full bg-zenith-black text-white">
                                 {r.tag}
                               </span>
-                              <span className={`px-4 py-1 text-xs font-bold uppercase tracking-widest rounded-full flex items-center gap-2 border ${r.status === 'done'
+                              <span className={`px-4 py-1 text-sm font-semibold rounded-full flex items-center gap-2 border ${r.status === 'done'
                                 ? 'bg-zenith-white text-gray-900 border-gray-200'
                                 : r.status === 'progress'
                                   ? 'bg-zenith-crimson/10 text-zenith-crimson border-zenith-crimson/20'
@@ -381,7 +381,7 @@ const About: FC = () => {
                                 )}
                               </span>
                             </div>
-                            <h4 className="text-lg md:text-xl font-black font-display text-zenith-black mb-4 group-hover:text-zenith-crimson transition-colors uppercase tracking-tight break-words">
+                            <h4 className="text-lg md:text-xl text-zenith-black mb-4 group-hover:text-zenith-crimson transition-colors break-words">
                               {r.title}
                             </h4>
                             {r.points && r.points.length > 0 ? (
@@ -448,10 +448,10 @@ const About: FC = () => {
         {/* Background decorative elements */}
         < div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10" >
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-7xl font-black font-display text-zenith-black mb-4 uppercase tracking-tighter break-words">
+            <h2 className="type-title text-zenith-black mb-4 break-words">
               {t('about.team.title')}
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto font-medium">
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto font-medium">
               {t('about.team.subtitle')}
             </p>
           </div>
@@ -479,7 +479,7 @@ const About: FC = () => {
               </div>
 
               {/* Coaches skeleton */}
-              <h3 className="text-3xl md:text-4xl font-black text-zenith-black mb-12 text-center uppercase tracking-tighter break-words">{t('about.team.coaches')}</h3>
+              <h3 className="type-sub text-zenith-black mb-12 text-center break-words">{t('about.team.coaches')}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {[0, 1, 2].map((i) => (
                   <div key={i} className="bg-white rounded-[2rem] p-8 border border-gray-100">
@@ -495,7 +495,7 @@ const About: FC = () => {
           {
             (cmsData?.teamSection?.leaders && cmsData.teamSection.leaders.length > 0) && (
               <div className="mb-20">
-                <h3 className="text-3xl md:text-4xl font-black text-zenith-black mb-12 text-center uppercase tracking-tighter break-words">{t('about.team.founder')}</h3>
+                <h3 className="type-sub text-zenith-black mb-12 text-center break-words">{t('about.team.founder')}</h3>
 
                 <div className="grid grid-cols-1 gap-12">
                   {cmsData.teamSection.leaders.map((leader: any, idx: number) => (
@@ -522,7 +522,7 @@ const About: FC = () => {
 
                           <div className="flex flex-wrap justify-center gap-2 mt-4">
                             {leader.achievements?.slice(0, 3).map((ach: string, i: number) => (
-                              <span key={i} className="inline-block bg-zenith-crimson text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-md">
+                              <span key={i} className="inline-block bg-zenith-crimson text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-md">
                                 {ach}
                               </span>
                             ))}
@@ -533,18 +533,18 @@ const About: FC = () => {
                         <div className="lg:col-span-7 text-center lg:text-left">
                           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-zenith-crimson/20 bg-zenith-crimson/10 mb-6">
                             <Trophy className="w-4 h-4 text-zenith-crimson" />
-                            <span className="text-xs font-bold text-zenith-crimson uppercase tracking-widest">{leader.role}</span>
+                            <span className="text-sm font-semibold text-zenith-crimson">{leader.role}</span>
                           </div>
 
-                          <h4 className="text-4xl lg:text-7xl font-black text-zenith-black mb-6 font-display uppercase tracking-tighter leading-[0.9] break-words">
+                          <h4 className="type-sub text-zenith-black mb-6 break-words">
                             {leader.name}
                           </h4>
 
                           <div className="flex flex-wrap justify-center lg:justify-start gap-8 mb-10 pb-10 border-b border-gray-100">
                             {leader.stats?.map((stat: any, index: number) => (
                               <div key={index} className="flex flex-col items-center lg:items-start group">
-                                <span className="text-4xl font-black text-zenith-black group-hover:text-zenith-crimson transition-colors">{stat.value}</span>
-                                <span className="text-xs text-gray-500 uppercase tracking-widest font-bold mt-1">{stat.label}</span>
+                                <span className="text-4xl font-semibold text-zenith-black group-hover:text-zenith-crimson transition-colors">{stat.value}</span>
+                                <span className="text-sm text-gray-500 font-semibold mt-1">{stat.label}</span>
                               </div>
                             ))}
                           </div>
@@ -582,7 +582,7 @@ const About: FC = () => {
           {
             cmsData?.teamSection?.coaches && (
               <div id="coaches" className="scroll-mt-28">
-                <h3 className="text-3xl md:text-4xl font-black text-zenith-black mb-12 text-center uppercase tracking-tighter break-words">{t('about.team.coaches')}</h3>
+                <h3 className="type-sub text-zenith-black mb-12 text-center break-words">{t('about.team.coaches')}</h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {(cmsData?.teamSection?.coaches || []).map((coach: any, index: number) => (
@@ -607,17 +607,17 @@ const About: FC = () => {
 
                       {/* Content */}
                       <div className="text-center relative z-10">
-                        <h4 className="text-xl md:text-2xl font-black font-display text-zenith-black mb-2 uppercase tracking-tight break-words">{coach.name}</h4>
-                        <p className="text-zenith-crimson font-bold mb-6 text-sm uppercase tracking-widest">{coach.role}</p>
+                        <h4 className="type-card text-zenith-black mb-2 break-words">{coach.name}</h4>
+                        <p className="text-zenith-crimson mb-6 text-sm">{coach.role}</p>
 
                         <div className="flex flex-wrap justify-center gap-2 mb-6">
                           {coach.experience && (
-                            <span className="bg-zenith-black text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
+                            <span className="bg-zenith-black text-white px-4 py-1.5 rounded-full text-sm font-semibold">
                               {coach.experience}
                             </span>
                           )}
                           {coach.specialization && (
-                            <span className="bg-white border border-gray-200 text-gray-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
+                            <span className="bg-white border border-gray-200 text-gray-700 px-4 py-1.5 rounded-full text-sm font-semibold">
                               {coach.specialization}
                             </span>
                           )}
@@ -664,11 +664,11 @@ const About: FC = () => {
 
             <div className="relative z-10">
               <div className="text-center mb-20">
-                <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-zenith-crimson/30 bg-zenith-crimson/10 text-zenith-crimson uppercase tracking-widest text-xs font-black mb-8">
+                <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-zenith-crimson/30 bg-zenith-crimson/10 text-zenith-crimson text-sm font-semibold mb-8">
                   <Star className="w-4 h-4" />
                   <span>{t('about.strategy.results.badge', 'Прогноз развития')}</span>
                 </div>
-                <h2 className="text-4xl md:text-8xl font-black font-display text-white mb-8 uppercase tracking-tighter leading-none break-words">
+                <h2 className="type-title text-white mb-8 break-words">
                   {strategyData?.results?.title || t('about.strategy.results.title')}
                 </h2>
               </div>
@@ -687,7 +687,7 @@ const About: FC = () => {
                 ))}
               </div>
               <div className="text-center relative pt-12 border-t-2 border-dashed border-white/10">
-                <p className="text-2xl md:text-5xl font-black font-display text-zenith-crimson uppercase tracking-tighter drop-shadow-[0_0_20px_rgba(220,38,38,0.5)] break-words">
+                <p className="type-card text-white break-words">
                   {strategyData?.results?.closing || t('about.strategy.closing')}
                 </p>
               </div>

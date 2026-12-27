@@ -180,7 +180,7 @@ const Gallery: FC = () => {
                 <a
                   key={s.id}
                   href={`#${s.id}`}
-                  className={`inline-flex items-center gap-3 px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all ${activeSection === s.id
+                  className={`inline-flex items-center gap-3 px-6 py-3 rounded-2xl text-sm font-semibold transition-all ${activeSection === s.id
                     ? 'bg-zenith-black text-white shadow-lg shadow-zenith-black/20'
                     : 'text-gray-600 hover:text-zenith-crimson hover:bg-gray-50'
                     }`}
@@ -210,7 +210,7 @@ const Gallery: FC = () => {
                   <Icon className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h2 className="text-3xl md:text-5xl font-black font-display text-zenith-black uppercase tracking-tight leading-none">
+                  <h2 className="type-title text-zenith-black">
                     {s.title}
                   </h2>
                   <div className="w-16 h-1 bg-zenith-crimson mt-3 rounded-full" />
@@ -228,14 +228,14 @@ const Gallery: FC = () => {
                 ) : (sectionImages[s.id] || []).length === 0 ? (
                   <div className="text-center py-24">
                     <ImageIcon className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                    <p className="text-sm font-bold uppercase tracking-widest text-gray-600">
+                    <p className="text-sm text-gray-600">
                       {isCmsEnabled ? t('gallery.noMaterials') : t('gallery.cmsNotConfigured')}
                     </p>
                   </div>
                 ) : (
                   <>
                     {/* Photo count */}
-                    <div className="mb-6 text-xs font-black uppercase tracking-widest text-gray-600">
+                    <div className="mb-6 text-sm font-semibold text-gray-600">
                       {(sectionImages[s.id] || []).length} {t('gallery.photo')}
                     </div>
                     {/* Masonry — natural photo proportions, no cropping */}
@@ -287,7 +287,7 @@ const Gallery: FC = () => {
                 ) : categories.length === 0 ? (
                   <div className="text-center py-24">
                     <Trophy className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                    <p className="text-sm font-bold uppercase tracking-widest text-gray-600">
+                    <p className="text-sm text-gray-600">
                       {isCmsEnabled ? t('gallery.noMaterials') : t('gallery.cmsNotConfigured')}
                     </p>
                   </div>
@@ -319,7 +319,7 @@ const Gallery: FC = () => {
                           {allTags.map(tag => (
                             <button
                               key={tag}
-                              className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${filters.tags.includes(tag)
+                              className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${filters.tags.includes(tag)
                                 ? 'bg-zenith-crimson text-white shadow-md shadow-zenith-crimson/20'
                                 : 'bg-gray-50 text-gray-400 hover:bg-gray-100'
                                 }`}
@@ -332,7 +332,7 @@ const Gallery: FC = () => {
                       )}
                       {hasActiveFilters && (
                         <button
-                          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-black uppercase tracking-widest text-zenith-crimson hover:text-zenith-black transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-zenith-crimson hover:text-zenith-black transition-colors"
                           onClick={() => setFilters({ q: '', year: 'all', tags: [] })}
                         >
                           <RotateCcw className="w-3 h-3" />
@@ -345,7 +345,7 @@ const Gallery: FC = () => {
                     {Object.entries(groupedByYear).sort((a, b) => (b[0] > a[0] ? 1 : -1)).map(([year, cats]) => (
                       <div key={year} className="mb-16">
                         <div className="flex items-center gap-4 mb-8">
-                          <h3 className="text-sm font-black text-zenith-crimson uppercase tracking-[0.3em]">{year}</h3>
+                          <h3 className="text-sm text-zenith-crimson">{year}</h3>
                           <div className="h-px bg-gray-200 flex-1" />
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -377,7 +377,7 @@ const Gallery: FC = () => {
                                   {/* Year badge */}
                                   {cat.year && (
                                     <div className="absolute top-4 left-4">
-                                      <span className="px-3 py-1.5 rounded-full bg-zenith-crimson text-[10px] font-black uppercase tracking-widest text-white shadow-lg">
+                                      <span className="px-3 py-1.5 rounded-full bg-zenith-crimson text-xs font-semibold text-white shadow-lg">
                                         {cat.year}
                                       </span>
                                     </div>
@@ -385,12 +385,12 @@ const Gallery: FC = () => {
 
                                   {/* Count badges */}
                                   <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-[10px] font-black uppercase tracking-widest text-white">
+                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-xs font-semibold text-white">
                                       <ImageIcon className="w-3 h-3" />
                                       {cat.photos?.length || 0}
                                     </span>
                                     {cat.videos?.length > 0 && (
-                                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-[10px] font-black uppercase tracking-widest text-white">
+                                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-xs font-semibold text-white">
                                         <VideoIcon className="w-3 h-3" />
                                         {cat.videos?.length || 0}
                                       </span>
@@ -400,13 +400,13 @@ const Gallery: FC = () => {
 
                                 {/* Card content */}
                                 <div className="p-6">
-                                  <h3 className="text-xl font-black font-display text-zenith-black group-hover:text-zenith-crimson transition-colors uppercase tracking-tight mb-3 leading-tight break-words">
+                                  <h3 className="text-xl text-zenith-black group-hover:text-zenith-crimson transition-colors mb-3 leading-tight break-words">
                                     {cat.name}
                                   </h3>
                                   {cat.tags && cat.tags.length > 0 && (
                                     <div className="flex flex-wrap gap-2">
                                       {cat.tags.slice(0, 3).map((tag: string) => (
-                                        <span key={tag} className="px-2.5 py-1 bg-gray-50 text-gray-600 text-[10px] font-black uppercase tracking-widest rounded-lg">
+                                        <span key={tag} className="px-2.5 py-1 bg-gray-50 text-gray-600 text-xs font-semibold rounded-lg">
                                           {tag}
                                         </span>
                                       ))}
@@ -444,8 +444,8 @@ const Gallery: FC = () => {
                                     <ArrowLeft className="w-5 h-5" />
                                   </button>
                                   <div>
-                                    <h2 className="text-xl font-black font-display text-zenith-black uppercase tracking-tight leading-none">{cat.name}</h2>
-                                    {cat.year && <p className="text-[10px] font-black text-zenith-crimson uppercase tracking-widest mt-1">{cat.year}</p>}
+                                    <h2 className="text-xl text-zenith-black">{cat.name}</h2>
+                                    {cat.year && <p className="text-xs font-medium text-zenith-crimson mt-1">{cat.year}</p>}
                                   </div>
                                 </div>
 
@@ -453,7 +453,7 @@ const Gallery: FC = () => {
                                   {(['photo', 'video'] as const).map((tabType) => (
                                     <button
                                       key={tabType}
-                                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === tabType ? 'bg-zenith-black text-white shadow-md' : 'text-gray-600 hover:text-zenith-black'}`}
+                                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold transition-all ${activeTab === tabType ? 'bg-zenith-black text-white shadow-md' : 'text-gray-600 hover:text-zenith-black'}`}
                                       onClick={() => setTabByCat((prev) => ({ ...prev, [cat.id]: tabType }))}
                                     >
                                       {tabType === 'photo' ? <ImageIcon className="w-3 h-3" /> : <VideoIcon className="w-3 h-3" />}
@@ -469,7 +469,7 @@ const Gallery: FC = () => {
                                   photos.length === 0 ? (
                                     <div className="text-center py-24">
                                       <ImageIcon className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                                      <p className="text-sm font-bold uppercase tracking-widest text-gray-400">{t('gallery.photosComingSoon')}</p>
+                                      <p className="text-sm text-gray-400">{t('gallery.photosComingSoon')}</p>
                                     </div>
                                   ) : (
                                     <>
@@ -493,7 +493,7 @@ const Gallery: FC = () => {
                                       {canMore && (
                                         <div className="mt-10 text-center">
                                           <button
-                                            className="px-10 py-4 bg-zenith-black text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-zenith-crimson transition-all shadow-lg"
+                                            className="px-10 py-4 bg-zenith-black text-white rounded-xl font-semibold text-sm hover:bg-zenith-crimson transition-all shadow-lg"
                                             onClick={() => loadMore(cat.id)}
                                           >
                                             {t('gallery.showMore')}
@@ -506,7 +506,7 @@ const Gallery: FC = () => {
                                   cat.videos.length === 0 ? (
                                     <div className="text-center py-24">
                                       <VideoIcon className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                                      <p className="text-sm font-bold uppercase tracking-widest text-gray-400">{t('gallery.videosComingSoon')}</p>
+                                      <p className="text-sm text-gray-400">{t('gallery.videosComingSoon')}</p>
                                     </div>
                                   ) : (
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

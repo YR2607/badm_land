@@ -59,13 +59,9 @@ const BusinessNewsSection: FC = () => {
     <section id="business-news" className="py-12 md:py-16 bg-zenith-white overflow-hidden">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10 relative">
-          <h2 className="text-8xl md:text-[12rem] font-black font-display leading-[0.8] tracking-tighter uppercase text-zenith-black opacity-10 absolute -top-10 left-0 pointer-events-none select-none">
-            {t('home.worldNews.decorative', 'GLOBAL')}
-          </h2>
-          <h2 className="text-4xl md:text-8xl font-black font-display leading-tight-impact tracking-tighter uppercase text-zenith-black relative z-10 break-words">
+          <h2 className="type-title text-zenith-black relative z-10 break-words">
             {t('home.worldNews.title', 'Мировые новости')}
           </h2>
-          <div className="w-32 h-4 bg-zenith-crimson mt-8" />
         </div>
 
         {loading && (
@@ -74,16 +70,16 @@ const BusinessNewsSection: FC = () => {
           </div>
         )}
         {!loading && error && (
-          <div className="text-center text-zenith-crimson py-8 font-bold text-xl uppercase tracking-widest">{error}</div>
+          <div className="text-center text-zenith-crimson py-8 font-semibold text-xl">{error}</div>
         )}
 
         {!loading && !error && worldNews.length === 0 && (
-          <div className="text-center text-zenith-black/40 py-8 font-bold text-xl uppercase tracking-widest">{t('home.worldNews.noMaterials')}</div>
+          <div className="text-center text-zenith-black/40 py-8 font-semibold text-xl">{t('home.worldNews.noMaterials')}</div>
         )}
 
         {!loading && !error && worldNews.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-6 min-h-[800px]">
-            {worldNews.slice(0, 4).map((news, index) => (
+            {worldNews.slice(0, 5).map((news, index) => (
               <a
                 key={news.href}
                 href={news.href}
@@ -92,7 +88,7 @@ const BusinessNewsSection: FC = () => {
                 className={`bento-card group relative flex flex-col ${index === 0 ? 'lg:col-span-2 lg:row-span-2' : ''}`}
               >
                 <div className="absolute inset-0 scanlines opacity-50 z-10 pointer-events-none" />
-                <div className="absolute inset-x-0 bottom-0 top-1/2 bg-gradient-to-t from-zenith-black via-zenith-black/80 to-transparent z-20" />
+                <div className="absolute inset-x-0 bottom-0 top-1/4 bg-gradient-to-t from-zenith-black via-zenith-black/80 to-transparent z-20" />
 
                 <div className="absolute inset-0 overflow-hidden">
                   {news.img ? (
@@ -101,24 +97,24 @@ const BusinessNewsSection: FC = () => {
                       alt={news.title}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"
+                      className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   ) : (
                     <div className="w-full h-full bg-zenith-black" />
                   )}
                 </div>
 
-                <div className="relative z-30 mt-auto p-8 md:p-12">
+                <div className="relative z-30 mt-auto p-6 md:p-8">
                   <div className="flex items-center space-x-4 mb-6">
-                    <span className="px-4 py-1 bg-zenith-crimson text-white text-xs font-black uppercase tracking-[0.2em]">
+                    <span className="px-3 py-1 rounded-full shrink-0 bg-[#cf1723] text-white text-sm font-semibold">
                       {t('home.worldNews.tagWorld', 'World')}
                     </span>
-                    <span className="text-white/60 text-xs font-bold uppercase tracking-widest">
+                    <span className="text-white/80 text-sm font-semibold">
                       {formatDate(news.date, i18n.language)}
                     </span>
                   </div>
 
-                  <h3 className={`font-black font-display text-white uppercase tracking-tight leading-tight group-hover:text-zenith-crimson transition-colors duration-300 break-words ${index === 0 ? 'text-3xl md:text-5xl' : 'text-xl md:text-2xl'}`}>
+                  <h3 className={` text-white leading-tight group-hover:text-zenith-crimson transition-colors duration-300 break-words ${index === 0 ? 'type-sub ' : 'text-xl '}`}>
                     {news.title}
                   </h3>
 
@@ -129,7 +125,7 @@ const BusinessNewsSection: FC = () => {
                   )}
 
                   <div className="mt-8 flex items-center space-x-4 group-hover:translate-x-2 transition-transform duration-300">
-                    <span className="text-sm font-black text-white uppercase tracking-widest">{t('common.readMore')}</span>
+                    <span className="text-sm font-semibold text-white">{t('common.readMore')}</span>
                     <ArrowRight className="w-5 h-5 text-zenith-crimson" />
                   </div>
                 </div>
@@ -139,10 +135,10 @@ const BusinessNewsSection: FC = () => {
         )}
 
         {!loading && !error && (
-          <div className="text-center mt-20">
+          <div className="text-center mt-12">
             <LocalizedLink
               to="/blog#world-news"
-              className="inline-block px-12 py-6 bg-zenith-black text-white font-black uppercase tracking-[0.3em] text-xl hover:bg-zenith-crimson transition-colors duration-500 shadow-2xl"
+              className="action"
             >
               {t('home.worldNews.viewAll')}
             </LocalizedLink>

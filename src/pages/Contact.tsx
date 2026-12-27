@@ -112,17 +112,17 @@ const Contact: FC = () => {
                         <MapPin className="w-8 h-8 text-white" />
                       </div>
                       {g.badge && (
-                        <span className="bg-zenith-black text-white px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em]">
+                        <span className="bg-zenith-black text-white px-5 py-2 rounded-full text-xs font-semibold">
                           {g.badge}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-xl md:text-3xl font-black text-zenith-black mb-2 uppercase tracking-tight group-hover:text-zenith-crimson transition-colors break-words">{idx+1}. {g.name}</h3>
+                    <h3 className="text-xl type-card text-zenith-black mb-2 group-hover:text-zenith-crimson transition-colors break-words">{idx+1}. {g.name}</h3>
                     {(g.hasChildren || g.hasAdults) && (
                       <div className="flex flex-wrap gap-2 mb-8">
-                        {g.hasChildren && <span className="text-[10px] font-black text-zenith-crimson uppercase tracking-widest">{t('gyms.tags.children')}</span>}
-                        {g.hasAdults && <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">{t('gyms.tags.adults')}</span>}
+                        {g.hasChildren && <span className="text-xs font-semibold text-zenith-crimson">{t('gyms.tags.children')}</span>}
+                        {g.hasAdults && <span className="text-xs font-semibold text-gray-600">{t('gyms.tags.adults')}</span>}
                       </div>
                     )}
 
@@ -130,23 +130,23 @@ const Contact: FC = () => {
                       <div className="flex items-start gap-4">
                         <div className="mt-1 w-2 h-2 rounded-full bg-zenith-crimson shrink-0" />
                         <div>
-                          {g.address && <p className="font-black text-zenith-black uppercase tracking-tight leading-tight mb-1">{g.address}</p>}
-                          {g.description && <p className="text-xs font-bold text-gray-600 uppercase tracking-widest">{g.description}</p>}
+                          {g.address && <p className=" text-zenith-black leading-tight mb-1">{g.address}</p>}
+                          {g.description && <p className="text-xs font-medium text-gray-600">{g.description}</p>}
                         </div>
                       </div>
 
                       <div className="pt-6 border-t border-gray-50 space-y-3">
                         {g.phone && (
-                          <a href={`tel:${g.phone}`} className="flex items-center gap-3 text-sm font-black text-zenith-black/60 hover:text-zenith-crimson transition-colors uppercase tracking-widest">
+                          <a href={`tel:${g.phone}`} className="flex items-center gap-3 text-sm font-semibold text-zenith-black/60 hover:text-zenith-crimson transition-colors">
                             <Phone className="w-4 h-4" />
                             {g.phone}
                           </a>
                         )}
                         {g.phone && contactName(g.phone,g.contactName) && (
-                          <p data-contact-name className="text-xs font-bold text-gray-600">{CONTACT_LABEL[lang]}: <strong>{contactName(g.phone,g.contactName)}</strong></p>
+                          <p data-contact-name className="text-xs font-medium text-gray-600">{CONTACT_LABEL[lang]}: <strong>{contactName(g.phone,g.contactName)}</strong></p>
                         )}
                         {g.email && (
-                          <a href={`mailto:${g.email}`} className="flex items-center gap-3 text-sm font-black text-zenith-black/60 hover:text-zenith-crimson transition-colors uppercase tracking-widest">
+                          <a href={`mailto:${g.email}`} className="flex items-center gap-3 text-sm font-semibold text-zenith-black/60 hover:text-zenith-crimson transition-colors">
                             <Mail className="w-4 h-4" />
                             {g.email}
                           </a>
@@ -156,7 +156,7 @@ const Contact: FC = () => {
 
                     <button data-map
                       onClick={() => window.open(g.mapUrl || `https://maps.google.com/?q=${encodeURIComponent(g.address || g.name)}`, '_blank', 'noopener')}
-                      className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-zenith-black text-white rounded-2xl hover:bg-zenith-crimson transition-all duration-500 font-black uppercase tracking-widest text-xs shadow-xl hover:shadow-zenith-crimson/20"
+                      className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-zenith-black text-white rounded-2xl hover:bg-zenith-crimson transition-all duration-500 font-semibold text-sm shadow-xl hover:shadow-zenith-crimson/20"
                     >
                       <MapPin className="w-4 h-4" />
                       {t('contact.openMap')}

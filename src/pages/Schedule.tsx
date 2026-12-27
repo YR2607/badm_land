@@ -20,7 +20,7 @@ export default function Schedule(){
  <SEO title={page.title} description={page.desc} image="https://altius.md/og-gyms.jpg"/>
  <InnerHero title={page.h1} subtitle={page.desc}/>
  <section className="club-wrap strip">
-  <p className="text-xl max-w-3xl mb-6">{page.body}</p>
+  <p className="text-lg max-w-3xl mb-6">{page.body}</p>
   {!!gyms?.length&&<div className="flex flex-col gap-3 mb-8">
    <div className="flex flex-wrap gap-2" role="group" aria-label={c.schedule}>
     <button type="button" aria-pressed={!audience} className={chip(!audience)} onClick={()=>set('for')}>{ALL[c.lang].all}</button>

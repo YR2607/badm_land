@@ -54,15 +54,15 @@ const NotFound = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-zenith-white px-4">
       <div className="text-center">
-        <h1 className="text-7xl md:text-9xl font-black font-display text-zenith-black uppercase tracking-tighter mb-6">
+        <h1 className="type-title text-zenith-black mb-6">
           404
         </h1>
-        <p className="text-xl text-gray-500 font-medium mb-10 max-w-md mx-auto">
+        <p className="text-lg text-gray-500 font-medium mb-10 max-w-md mx-auto">
           {t('common.notFound', 'Страница не найдена')}
         </p>
         <LocalizedLink
           to="/"
-          className="inline-flex items-center px-10 py-5 bg-zenith-black text-white font-black rounded-full hover:bg-zenith-crimson transition-colors uppercase tracking-widest text-sm"
+          className="inline-flex items-center px-10 py-5 bg-zenith-black text-white font-semibold rounded-full hover:bg-zenith-crimson transition-colors text-sm"
         >
           {t('common.backHome', 'На главную')}
         </LocalizedLink>

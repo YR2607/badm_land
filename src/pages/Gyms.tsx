@@ -127,10 +127,10 @@ const Gyms: FC = () => {
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between mb-20 gap-8">
             <div className="space-y-2 text-center md:text-left">
-              <h2 className="text-4xl md:text-5xl font-black font-display text-zenith-black uppercase tracking-tight">
+              <h2 className="type-title text-zenith-black">
                 {t('gyms.list.title')}
               </h2>
-              <p className="text-gray-600 font-bold uppercase tracking-widest text-xs">
+              <p className="text-gray-600 font-medium text-xs">
                 {t('gyms.list.subtitle')}
               </p>
             </div>
@@ -144,7 +144,7 @@ const Gyms: FC = () => {
                 <button
                   key={btn.id}
                   onClick={() => setFilter(btn.id as any)}
-                  className={`whitespace-nowrap px-8 py-3 rounded-[1.5rem] text-[10px] font-black uppercase tracking-widest transition-all ${filter === btn.id ? 'bg-zenith-black text-white shadow-lg' : 'text-gray-600 hover:text-zenith-crimson'}`}
+                  className={`whitespace-nowrap px-8 py-3 rounded-[1.5rem] text-xs font-semibold transition-all ${filter === btn.id ? 'bg-zenith-black text-white shadow-lg' : 'text-gray-600 hover:text-zenith-crimson'}`}
                 >
                   {btn.label}
                 </button>
@@ -172,7 +172,7 @@ const Gyms: FC = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-zenith-black/60 via-transparent to-transparent opacity-60" />
 
                       <div className="absolute top-6 left-6">
-                        <div className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] text-white bg-zenith-crimson shadow-xl`}>
+                        <div className={`px-4 py-1.5 rounded-full text-xs font-semibold text-white bg-zenith-crimson shadow-xl`}>
                           {gym.badge}
                         </div>
                       </div>
@@ -180,19 +180,19 @@ const Gyms: FC = () => {
 
                     <div className="p-10">
                       <div className="mb-6">
-                        <h3 className="text-3xl font-black font-display text-zenith-black mb-3 uppercase tracking-tight group-hover:text-zenith-crimson transition-colors">{gym.name}</h3>
+                        <h3 className="type-card text-zenith-black mb-3 group-hover:text-zenith-crimson transition-colors">{gym.name}</h3>
                         <p className="text-gray-600 font-medium leading-relaxed line-clamp-2">{gym.description}</p>
                       </div>
 
                       {/* Tags */}
                       <div className="flex flex-wrap gap-2 mb-8">
                         {gym.hasChildren && (
-                          <span className="inline-flex items-center gap-2 px-4 py-2 bg-gray-50 text-zenith-black rounded-xl text-xs font-bold uppercase tracking-widest border border-gray-100">
+                          <span className="inline-flex items-center gap-2 px-4 py-2 bg-gray-50 text-zenith-black rounded-xl text-sm font-semibold border border-gray-100">
                             👨‍👩‍👧‍👦 {t('gyms.tags.children')}
                           </span>
                         )}
                         {gym.hasAdults && (
-                          <span className="inline-flex items-center gap-2 px-4 py-2 bg-zenith-crimson/5 text-[#b0111b] rounded-xl text-xs font-bold uppercase tracking-widest border border-zenith-crimson/10">
+                          <span className="inline-flex items-center gap-2 px-4 py-2 bg-zenith-crimson/5 text-[#b0111b] rounded-xl text-sm font-semibold border border-zenith-crimson/10">
                             🏸 {t('gyms.tags.adults')}
                           </span>
                         )}
@@ -201,7 +201,7 @@ const Gyms: FC = () => {
                       {/* Action Button */}
                       <LocalizedLink
                         to={`/gyms/${gym.slug}`}
-                        className="block w-full bg-zenith-black text-white py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:bg-zenith-crimson transition-all duration-300 text-center shadow-lg group-hover:shadow-zenith-crimson/20"
+                        className="block w-full bg-zenith-black text-white py-5 rounded-2xl font-semibold text-sm hover:bg-zenith-crimson transition-all duration-300 text-center shadow-lg group-hover:shadow-zenith-crimson/20"
                       >
                         <span className="inline-flex items-center justify-center gap-3">
                           {t('gyms.moreDetails')}

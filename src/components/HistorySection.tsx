@@ -45,12 +45,12 @@ const HistorySection = ({ cmsData }: HistorySectionProps) => {
           className="text-center mb-16"
         >
           {cmsData?.title && (
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="type-title text-gray-900 mb-6">
               {cmsData.title}
             </h2>
           )}
           {cmsData?.subtitle && (
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               {cmsData.subtitle}
             </p>
           )}
@@ -81,7 +81,7 @@ const HistorySection = ({ cmsData }: HistorySectionProps) => {
                         </div>
                         <span className="text-2xl font-bold text-primary-blue">{milestone.year}</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-3">{milestone.title}</h3>
+                      <h3 className="text-xl text-gray-900 mb-3">{milestone.title}</h3>
                       <p className="text-gray-600 leading-relaxed">{milestone.description}</p>
                       
                       {milestone.image && (

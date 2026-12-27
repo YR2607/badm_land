@@ -119,13 +119,13 @@ const Services: FC = () => {
           <div
             className="text-center"
           >
-            <h2 className="text-4xl md:text-7xl font-black font-display text-zenith-black mb-6 uppercase tracking-tighter break-words">{t('services.gyms.title')}</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-12 font-medium">
+            <h2 className="type-title text-zenith-black mb-6 break-words">{t('services.gyms.title')}</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-12 font-medium">
               {t('services.gyms.subtitle')}
             </p>
 
             <div
-              className="inline-flex items-center gap-3 px-10 py-5 bg-zenith-black text-white font-black rounded-full hover:bg-zenith-crimson transition-all duration-300 shadow-xl hover:shadow-[0_10px_40px_-10px_rgba(220,38,38,0.5)] uppercase tracking-widest text-sm hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-zenith-black text-white font-semibold rounded-full hover:bg-zenith-crimson transition-all duration-300 shadow-xl hover:shadow-[0_10px_40px_-10px_rgba(220,38,38,0.5)] text-sm hover:scale-105 active:scale-95"
             >
               <LocalizedLink to="/gyms" className="inline-flex items-center gap-3">
                 <span className="text-2xl">🏸</span>
@@ -145,9 +145,9 @@ const Services: FC = () => {
           <div
             className="text-center mb-10"
           >
-            <h2 className="text-4xl md:text-6xl font-black font-display text-zenith-black mb-6 uppercase tracking-tighter leading-none break-words">{t('services.faq.title')}</h2>
+            <h2 className="type-title text-zenith-black mb-6 break-words">{t('services.faq.title')}</h2>
             <div className="w-24 h-2 bg-zenith-crimson mx-auto mb-8 rounded-full" />
-            <p className="text-xl text-gray-500 font-bold uppercase tracking-widest">{t('services.faq.subtitle')}</p>
+            <p className="text-lg text-gray-500">{t('services.faq.subtitle')}</p>
           </div>
 
           <div className="space-y-6">
@@ -161,7 +161,7 @@ const Services: FC = () => {
                   aria-expanded={openFaq === idx}
                   className="w-full px-10 py-8 text-left flex justify-between items-center transition-colors"
                 >
-                  <span className={`font-black text-xl uppercase tracking-tight transition-colors ${openFaq === idx ? 'text-zenith-crimson' : 'text-zenith-black'}`}>{f.q}</span>
+                  <span className={`font-semibold text-xl transition-colors ${openFaq === idx ? 'text-zenith-crimson' : 'text-zenith-black'}`}>{f.q}</span>
                   <div className={`flex-shrink-0 ml-4 w-12 h-12 rounded-2xl flex items-center justify-center transition-all ${openFaq === idx ? 'bg-zenith-crimson text-white rotate-180 shadow-lg shadow-zenith-crimson/20' : 'bg-gray-50 text-zenith-black'}`}>
                     <ChevronDown className={`w-6 h-6`} />
                   </div>
@@ -190,12 +190,12 @@ const Services: FC = () => {
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h2
-            className="text-4xl md:text-6xl font-black font-display mb-8 uppercase tracking-tighter break-words"
+            className="type-title mb-8 break-words"
           >
             {t('services.cta.title')}
           </h2>
           <p
-            className="text-xl md:text-2xl text-gray-400 font-medium mb-12 max-w-2xl mx-auto leading-relaxed"
+            className="text-lg text-gray-400 font-medium mb-12 max-w-2xl mx-auto leading-relaxed"
           >
             {t('services.cta.subtitle')}
           </p>
@@ -204,13 +204,13 @@ const Services: FC = () => {
           >
             <LocalizedLink
               to="/contact"
-              className="inline-flex items-center justify-center px-10 py-5 bg-zenith-crimson text-white font-black rounded-full hover:bg-red-700 transition-all duration-300 shadow-[0_0_40px_-10px_rgba(220,38,38,0.5)] hover:shadow-[0_0_60px_-15px_rgba(220,38,38,0.7)] uppercase tracking-widest text-sm hover:-translate-y-1"
+              className="inline-flex items-center justify-center px-10 py-5 bg-zenith-crimson text-white font-semibold rounded-full hover:bg-red-700 transition-all duration-300 shadow-[0_0_40px_-10px_rgba(220,38,38,0.5)] hover:shadow-[0_0_60px_-15px_rgba(220,38,38,0.7)] text-sm hover:-translate-y-1"
             >
               {t('services.cta.contact')}
             </LocalizedLink>
             <a
               href={tel(clubPhone)}
-              className="inline-flex items-center justify-center px-10 py-5 bg-transparent border-2 border-white/20 text-white font-black rounded-full hover:bg-white/10 hover:border-white transition-all duration-300 uppercase tracking-widest text-sm group"
+              className="inline-flex items-center justify-center px-10 py-5 bg-transparent border-2 border-white/20 text-white font-semibold rounded-full hover:bg-white/10 hover:border-white transition-all duration-300 text-sm group"
             >
               <Phone className="w-5 h-5 mr-3 group-hover:animate-bounce" />
               {t('services.cta.call')}

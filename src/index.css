@@ -78,12 +78,14 @@
   h5,
   h6 {
     font-family: 'Archivo', system-ui, sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 0.9;
-    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     overflow-wrap: break-word;
   }
+
+  /* CMS names may start in lower case ("club sportiv …"). */
+  h1::first-letter, h2::first-letter, h3::first-letter, h4::first-letter { text-transform: uppercase; }
 
   @media (max-width: 767px) {
     h1, h2, h3, h4 {
@@ -216,6 +218,10 @@
     }
   }
 }
+/* One type scale for the whole site. Capitals belong to the home cover only. */
+.type-title,.strip h2 {font-size:clamp(1.75rem,3vw,2.75rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.type-sub {font-size:clamp(1.375rem,2.1vw,1.875rem);line-height:1.2}
+.type-card,.club-grid h3 {font-size:clamp(1.15rem,1.5vw,1.375rem);line-height:1.25;letter-spacing:-.015em}
 /* Shared club pages */
 .club-wrap {width:min(90%,1380px);margin-inline:auto}
 .action {display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.9rem 1.3rem;border-radius:999px;font-weight:750;font-size:1rem;line-height:1.2;background:#cf1723;color:white;transition:background .18s}
@@ -231,26 +237,24 @@ header [aria-haspopup=listbox],header button[aria-expanded]:not([aria-controls])
 :focus-visible {outline:3px solid #2486fc;outline-offset:3px}
 .court-hero,.inner-cover {isolation:isolate;position:relative;overflow:hidden;background:#151619;color:white;display:flex;align-items:center}
 .court-hero {min-height:clamp(610px,88svh,930px);padding:140px 0 80px}
-.court-hero video,.inner-cover img {position:absolute;inset:0 0 0 auto;height:100%;width:72%;object-fit:cover;z-index:-2}
+/* Media starts below the fixed 80px header, so it never hides faces or the racket. */
+.court-hero video,.inner-cover img {position:absolute;inset:80px 0 0 auto;height:calc(100% - 80px);width:58%;object-fit:cover;z-index:-2}
 .court-hero video {width:61%;object-position:50% center}
 .court-hero::before,.inner-cover::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#151619 30%,#151619ed 39%,#15161910 77%),linear-gradient(#0009,transparent 32%,transparent 70%,#0005)}
 .court-label {display:flex;align-items:center;gap:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;font-size:.83rem}
 .court-label::before {content:"";flex:none;width:40px;height:4px;background:#ff3642}
 .court-hero h1 .court-label {line-height:1.5;margin-bottom:28px}
-.court-hero h1,.inner-cover h1 {font-weight:900;font-size:clamp(3.4rem,9.3vw,9.8rem);line-height:.94;letter-spacing:-.065em;margin:28px 0 0;hyphens:none}
-.court-hero h1 {margin-top:0}
+.court-hero h1,.inner-cover h1 {font-weight:800;line-height:1;letter-spacing:-.04em;margin:0;hyphens:none}
+.court-hero h1 {text-transform:uppercase}
 .court-hero em {color:#ff454e;font-style:italic}
 .court-hero p,.inner-cover p {font-size:clamp(1.05rem,1.45vw,1.35rem);max-width:29em;line-height:1.5;color:#f3f3f3;margin:1.5rem 0 2rem}
-.inner-cover {min-height:425px;padding:116px 0 48px}
-.inner-cover h1 {font-size:clamp(2.8rem,5.3vw,5.5rem);max-width:14em;text-wrap:balance;margin-top:44px}
+.inner-cover {min-height:clamp(440px,34vw,620px);padding:112px 0 48px}
+.inner-cover h1 {font-size:clamp(2rem,3.7vw,3.5rem);line-height:1.08;letter-spacing:-.03em;text-wrap:balance;margin-top:28px}
 .inner-cover p {margin:1.1rem 0 0;text-wrap:pretty}
-.inner-cover.compact {min-height:320px}
-.inner-cover.venue {padding-top:126px}
-.inner-cover.venue h1 {max-width:13em}
+.inner-cover.compact {min-height:300px}
 .strip {padding-block:clamp(38px,5vw,84px)}
-.strip h2 {font-size:clamp(2rem,4.2vw,4.3rem);margin-bottom:.7em;letter-spacing:-.05em;line-height:1}
+.strip h2 {margin-bottom:.8em}
 .club-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.club-grid h3 {font-size:clamp(1.3rem,1.9vw,2rem);line-height:1.04}
 .sport-card,.sport-card>div,.gym-row {display:flex;flex-direction:column;align-items:start}
 .sport-card {border:1px solid #15161917;border-radius:22px;overflow:hidden;background:white}
 .sport-card>img {width:100%;aspect-ratio:2;object-fit:cover}
@@ -264,16 +268,21 @@ header [aria-haspopup=listbox],header button[aria-expanded]:not([aria-controls])
 .gym-row span {display:flex;gap:8px;font-weight:700}
 @media(max-width:900px){
  .club-grid{grid-template-columns:1fr}
- .court-hero video,.inner-cover img{width:100%}
- .court-hero::before,.inner-cover::before{background:linear-gradient(0deg,#111216 3%,#111216ba 52%,#11121636 78%,#111216a8)}
+ .court-hero video{width:100%}
+ .court-hero::before{background:linear-gradient(0deg,#111216 3%,#111216ba 52%,#11121636 78%,#111216a8)}
  .court-hero{align-items:end;padding:260px 0 48px;min-height:min(92svh,760px)}
- .court-hero video{height:85%;object-position:50% 30%}
- .court-hero h1{font-size:14vw}
+ .court-hero video{height:calc(85% - 80px);object-position:50% 30%}
+ .court-hero h1{font-size:clamp(2.5rem,12vw,5.5rem)}
  .court-hero h1 .court-label{margin-bottom:16px;gap:10px;letter-spacing:.06em;font-size:.76rem}
  .court-hero .court-label::before{width:20px}
  .court-hero p{margin:16px 0 22px}
- .inner-cover{min-height:340px;padding:110px 0 32px}
- .inner-cover h1{font-size:clamp(1.8rem,8.2vw,3.8rem);line-height:1.02;margin-top:36px}
+ .inner-cover,.inner-cover.compact{min-height:0;padding:104px 0 32px}
+ /* On phones the photo stands on its own above the text instead of behind it. */
+ .inner-cover:has(>img){display:block;padding-top:80px}
+ .inner-cover img{position:static;width:100%;height:clamp(210px,58vw,440px)}
+ .inner-cover:has(>img)>.club-wrap{padding-top:20px}
+ .inner-cover::before{content:none}
+ .inner-cover h1{font-size:clamp(1.75rem,7.4vw,2.75rem);margin-top:18px}
  .action{font-size:.9rem;padding:.85rem 1rem}
  header .action{font-size:.8rem;padding:.8rem .9rem}
 }
@@ -282,10 +291,12 @@ header [aria-haspopup=listbox],header button[aria-expanded]:not([aria-controls])
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 @media(min-width:901px){
- .court-hero video{width:54%;mask-image:linear-gradient(90deg,transparent,#000 50%)}
- .court-hero h1{font-size:min(8.1vw,138px)}
- .court-hero::before{background:linear-gradient(90deg,#151619 40%,#151619bf 53%,#15161912 78%),linear-gradient(#000a,transparent 38%,transparent 70%,#0004)}
- .inner-cover img{mask-image:linear-gradient(90deg,transparent,#000 36%);object-position:50% 40%}
+ .court-hero video{width:58%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+ .court-hero h1{font-size:min(6.3vw,104px)}
+ .court-hero::before{background:linear-gradient(90deg,#151619 42%,#15161973 52%,#15161900 64%)}
+ .inner-cover img{mask-image:linear-gradient(90deg,transparent,#000 22%)}
+ .inner-cover::before{background:none}
+ .inner-cover:has(>img) :is(h1,p){max-width:min(38vw,600px)}
 }
 @media(max-width:900px){
  .court-hero video{mask-image:linear-gradient(180deg,#000 48%,transparent 100%)}

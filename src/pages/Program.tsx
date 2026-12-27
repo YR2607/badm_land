@@ -14,7 +14,7 @@ export default function Program({path}:{path:typeof programs[number]}){
  <SEO title={page.title} description={page.desc} image="https://altius.md/og-services.jpg"/>
  <InnerHero title={page.h1} subtitle={page.desc}/>
  <section className="club-wrap strip">
- <p className="text-xl max-w-3xl mb-6">{page.body}</p>
+ <p className="text-lg max-w-3xl mb-6">{page.body}</p>
  <Booking/>
  <h2 className="mt-14">{group?c.schedule:c.choose}</h2>
  <div className="club-grid">{gyms?.filter(g=>!group||((group==='children'?g.hasChildren:g.hasAdults)??!!g.schedule?.[group])).map(g=>

@@ -208,7 +208,7 @@ test('Trainer booking button names the trainer and the dialog shows who was pick
 for(const width of [412,960,1440])test(`Home reserves the trainers section height at ${width}px`,async({page,request},info)=>{
  test.skip(info.project.name!=='desktop');
  const trainers=await fromSanity(request,trainersQuery);
- test.skip(trainers.length!==3,'reserved height is tuned for 3 trainers');
+ test.skip(trainers.length!==1,'reserved height is tuned for the one published trainer');
  await page.setViewportSize({width,height:900});
  await page.route(/ctgwxc8c\.api(cdn)?\.sanity\.io.*trainer/,async route=>{await new Promise(r=>setTimeout(r,2000));await route.continue()});
  await page.goto('/ru');
