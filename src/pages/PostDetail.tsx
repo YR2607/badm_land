@@ -46,13 +46,13 @@ const PostDetail: React.FC = () => {
     load();
   }, [slug, t]);
 
-  if (loading) return <div className="min-h-screen bg-zenith-white flex items-center justify-center font-black uppercase tracking-widest text-zenith-black/20">{t('common.loading')}</div>;
+  if (loading) return <div className="min-h-screen bg-zenith-white flex items-center justify-center font-semibold text-zenith-black/20">{t('common.loading')}</div>;
 
   if (error || !post) {
     return (
       <div className="min-h-screen bg-zenith-white flex flex-col items-center justify-center gap-6 px-4">
-        <p className="font-black uppercase tracking-widest text-zenith-crimson text-lg">{error || t('news.postNotFound', 'Материал не найден')}</p>
-        <LocalizedLink to="/blog" className="px-8 py-4 bg-zenith-black text-white font-black uppercase tracking-widest text-xs rounded-full hover:bg-zenith-crimson transition-colors">
+        <p className=" text-zenith-crimson text-lg">{error || t('news.postNotFound', 'Материал не найден')}</p>
+        <LocalizedLink to="/blog" className="px-8 py-4 bg-zenith-black text-white font-semibold text-sm rounded-full hover:bg-zenith-crimson transition-colors">
           {t('news.backToList', 'Назад к новостям')}
         </LocalizedLink>
       </div>
@@ -98,7 +98,7 @@ const PostDetail: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 py-16">
         <LocalizedLink
           to="/blog"
-          className="inline-flex items-center gap-2 group text-zenith-black font-black uppercase tracking-widest text-xs mb-12 hover:text-zenith-crimson transition-colors"
+          className="inline-flex items-center gap-2 group text-zenith-black font-semibold text-sm mb-12 hover:text-zenith-crimson transition-colors"
         >
           <span className="w-8 h-8 rounded-full bg-zenith-black text-white flex items-center justify-center group-hover:bg-zenith-crimson transition-colors">
             ←
@@ -107,7 +107,7 @@ const PostDetail: React.FC = () => {
         </LocalizedLink>
 
         <h1
-          className="text-5xl md:text-8xl font-black font-display text-zenith-black mb-12 uppercase tracking-tighter leading-[0.9]"
+          className="type-title text-zenith-black mb-12"
         >
           {post.title}
         </h1>
@@ -137,25 +137,25 @@ const PostDetail: React.FC = () => {
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-6 mb-12 pb-12 border-b border-gray-100">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-zenith-black text-white flex items-center justify-center font-black text-xl">
+              <div className="w-12 h-12 rounded-2xl bg-zenith-black text-white flex items-center justify-center font-semibold text-xl">
                 {post.author?.[0] || 'A'}
               </div>
               <div>
-                <div className="text-[10px] font-black text-zenith-black/75 uppercase tracking-widest mb-1">{t('news.author', 'Автор')}</div>
-                <div className="font-black text-zenith-black uppercase tracking-tight">{post.author || 'Altius Team'}</div>
+                <div className="text-xs font-semibold text-zenith-black/75 mb-1">{t('news.author', 'Автор')}</div>
+                <div className="font-semibold text-zenith-black">{post.author || 'Altius Team'}</div>
               </div>
             </div>
             <div className="w-px h-12 bg-gray-100" />
             <div>
-              <div className="text-[10px] font-black text-zenith-black/75 uppercase tracking-widest mb-1">{t('news.publishedOn', 'Дата публикации')}</div>
-              <div className="font-black text-zenith-black uppercase tracking-tight">
+              <div className="text-xs font-semibold text-zenith-black/75 mb-1">{t('news.publishedOn', 'Дата публикации')}</div>
+              <div className="font-semibold text-zenith-black">
                 {formattedDate}
               </div>
             </div>
           </div>
 
-          <div className="prose prose-lg max-w-none prose-p:font-medium prose-p:text-gray-700 prose-headings:font-black prose-headings:uppercase prose-headings:tracking-tighter prose-headings:text-zenith-black">
-            {post.excerpt && <p className="text-2xl text-zenith-black leading-tight font-black mb-12 uppercase tracking-tight">{post.excerpt}</p>}
+          <div className="prose prose-lg max-w-none prose-p:font-medium prose-p:text-gray-700 prose-headings:font-bold prose-headings:tracking-tighter prose-headings:text-zenith-black">
+            {post.excerpt && <p className="text-lg text-zenith-black leading-tight mb-12">{post.excerpt}</p>}
             {post.content && <PortableText value={post.content} />}
           </div>
         </div>

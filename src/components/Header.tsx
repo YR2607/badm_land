@@ -57,7 +57,7 @@ const Header: React.FC = () => {
   const isActive = (path: string) => pathWithoutLang === path;
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${isHome ? (scrolled ? 'bg-white/80 backdrop-blur-2xl border-b border-gray-100 shadow-sm' : 'bg-black/55 backdrop-blur-md') : 'bg-white/80 backdrop-blur-2xl border-b border-gray-100 shadow-sm'}`}>
+    <header className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${isHome ? (scrolled ? 'bg-white border-b border-gray-100 shadow-sm' : 'bg-black/55 backdrop-blur-md') : 'bg-white border-b border-gray-100 shadow-sm'}`}>
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <LocalizedLink to="/" className="flex items-center space-x-3 group">
@@ -81,7 +81,7 @@ const Header: React.FC = () => {
                 key={item.path}
                 to={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-                className={`relative text-xs font-black uppercase tracking-[0.09em] transition-all duration-300 hover:text-zenith-crimson ${isActive(item.path)
+                className={`relative text-sm font-semibold transition-all duration-300 hover:text-zenith-crimson ${isActive(item.path)
                   ? 'text-zenith-crimson'
                   : isHome && !scrolled ? 'text-white/80 hover:text-white' : 'text-zenith-black/60 hover:text-zenith-black'
                   }`}
@@ -124,14 +124,14 @@ const Header: React.FC = () => {
               key={item.path}
               to={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-              className={`block text-2xl font-black uppercase tracking-tighter transition-colors ${isActive(item.path) ? 'text-zenith-crimson' : 'text-zenith-black hover:text-zenith-crimson'}`}
+              className={`block text-2xl font-semibold transition-colors ${isActive(item.path) ? 'text-zenith-crimson' : 'text-zenith-black hover:text-zenith-crimson'}`}
               onClick={() => setIsMenuOpen(false)}
             >
               {item.label}
             </LocalizedLink>
           ))}
           <div className="pt-6 border-t border-gray-100 space-y-3">
-            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-600">{t('navigation.languageSelect')}</span>
+            <span className="block text-xs font-semibold text-gray-600">{t('navigation.languageSelect')}</span>
             <LanguageSwitcher inline onSelect={() => setIsMenuOpen(false)} />
           </div>
         </div>

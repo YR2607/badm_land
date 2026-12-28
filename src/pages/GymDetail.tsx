@@ -98,14 +98,14 @@ const GymDetail: FC = () => {
       />
 
       <section className="inner-cover venue">
-        <img src={cover} srcSet={[480,800,1280,1600].map(w=>sized(cover,w)+' '+w+'w').join(',')} sizes="(max-width:768px) 100vw,70vw" alt=""/>
+        <img src={cover} srcSet={[480,800,1280,1600].map(w=>sized(cover,w)+' '+w+'w').join(',')} sizes="(max-width:900px) 100vw,58vw" style={{objectPosition:"50% 30%"}} alt=""/>
         <div className="club-wrap relative">
           <Breadcrumbs className="!bg-transparent !border-none !p-0" isDark items={[{label:t('navigation.home'),path:'/'},{label:t('navigation.gyms'),path:'/gyms'},{label:gym.name}]}/>
           <h1>{gym.name}</h1><p>{gym.address}</p>
           <div className="mt-6"><GymActions gym={gym}/></div>
         </div>
       </section>
-      <div className="club-wrap pt-8"><h2 className="text-2xl">{t('gyms.schedule.title')}</h2><Times gym={gym}/><p>{gym.description}</p></div>
+      <div className="club-wrap pt-8"><h2 className="type-sub">{t('gyms.schedule.title')}</h2><Times gym={gym}/><p>{gym.description}</p></div>
       <section className="py-10 bg-zenith-white relative overflow-hidden">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -114,7 +114,7 @@ const GymDetail: FC = () => {
               {/* Features */}
               {gym.features && gym.features.length > 0 && (
                 <div className="bg-white rounded-[2.5rem] p-5 md:p-10 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border border-gray-100">
-                  <h2 className="text-2xl md:text-4xl font-black font-display text-zenith-black uppercase tracking-tight mb-10">
+                  <h2 className="type-title text-zenith-black mb-10">
                     {t('gyms.features.title')}
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -131,7 +131,7 @@ const GymDetail: FC = () => {
               {/* Schedule */}
               {gym.gallery && gym.gallery.length > 0 && (
                 <div className="bg-white rounded-[2.5rem] p-5 md:p-10 shadow-[0_20px_50px_-12_rgba(0,0,0,0.05)] border border-gray-100">
-                  <h2 className="text-2xl md:text-4xl font-black font-display text-zenith-black uppercase tracking-tight mb-10">
+                  <h2 className="type-title text-zenith-black mb-10">
                     {t('gyms.gallery.title')}
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -160,7 +160,7 @@ const GymDetail: FC = () => {
                   <div className="w-12 h-12 bg-zenith-crimson text-white flex items-center justify-center rounded-xl shadow-lg shadow-zenith-crimson/20">
                     <Phone className="w-5 h-5" />
                   </div>
-                  <h2 className="text-2xl font-black font-display uppercase tracking-tight">
+                  <h2 className="type-sub">
                     {t('gyms.contact.title')}
                   </h2>
                 </div>
@@ -172,8 +172,8 @@ const GymDetail: FC = () => {
                         <MapPin className="w-4 h-4 text-zenith-crimson" />
                       </div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1">{t('gyms.contact.address')}</p>
-                        <p className="font-bold leading-tight">{gym.address}</p>
+                        <p className="text-xs font-medium text-white/40 mb-1">{t('gyms.contact.address')}</p>
+                        <p className=" leading-tight">{gym.address}</p>
                       </div>
                     </div>
                   )}
@@ -183,8 +183,8 @@ const GymDetail: FC = () => {
                         <Phone className="w-4 h-4 text-zenith-crimson" />
                       </div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1">{t('gyms.contact.phone')}</p>
-                        <a href={`tel:${gym.phone}`} className="text-lg font-black font-display text-white hover:text-zenith-crimson transition-colors">
+                        <p className="text-xs font-medium text-white/40 mb-1">{t('gyms.contact.phone')}</p>
+                        <a href={`tel:${gym.phone}`} className="text-lg font-semibold text-white hover:text-zenith-crimson transition-colors">
                           {gym.phone}
                         </a>
                         {contactName(gym.phone,gym.contactName)&&<p data-contact-name className="mt-1 text-sm text-white/70">{CONTACT_LABEL[lang]}: <strong>{contactName(gym.phone,gym.contactName)}</strong></p>}
@@ -197,7 +197,7 @@ const GymDetail: FC = () => {
                         <Mail className="w-4 h-4 text-zenith-crimson" />
                       </div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1">{t('gyms.contact.email')}</p>
+                        <p className="text-xs font-medium text-white/40 mb-1">{t('gyms.contact.email')}</p>
                         <a href={`mailto:${gym.email}`} className="font-bold hover:text-zenith-crimson transition-colors">
                           {gym.email}
                         </a>
@@ -211,7 +211,7 @@ const GymDetail: FC = () => {
                     href={gym.mapUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-12 w-full bg-white text-zenith-black py-5 rounded-[1.5rem] font-black text-xs uppercase tracking-[0.2em] hover:bg-zenith-crimson hover:text-white transition-all duration-300 flex items-center justify-center gap-3 shadow-xl relative z-10"
+                    className="mt-12 w-full bg-white text-zenith-black py-5 rounded-[1.5rem] font-semibold text-sm hover:bg-zenith-crimson hover:text-white transition-all duration-300 flex items-center justify-center gap-3 shadow-xl relative z-10"
                   >
                     <MapPin className="w-4 h-4" />
                     {t('gyms.contact.openMap')}
@@ -226,7 +226,7 @@ const GymDetail: FC = () => {
                     <div className="w-12 h-12 bg-gray-100 text-zenith-black flex items-center justify-center rounded-xl">
                       <CheckCircle className="w-6 h-6" />
                     </div>
-                    <h2 className="text-2xl font-black font-display text-zenith-black uppercase tracking-tight">
+                    <h2 className="type-sub text-zenith-black">
                       {t('gyms.trainers.title')}
                     </h2>
                   </div>
@@ -245,9 +245,9 @@ const GymDetail: FC = () => {
                           </div>
                         )}
                         <div>
-                          <h3 className="font-black text-zenith-black text-lg uppercase tracking-tight">{tr.name}</h3>
-                          {tr.experience && <p className="text-[10px] font-black text-zenith-crimson uppercase tracking-widest leading-none mt-1">{tr.experience}</p>}
-                          {tr.specialization && <p className="text-xs text-gray-500 font-medium mt-1 uppercase tracking-tight">{tr.specialization}</p>}
+                          <h3 className=" text-zenith-black text-lg">{tr.name}</h3>
+                          {tr.experience && <p className="text-xs font-medium text-zenith-crimson mt-1">{tr.experience}</p>}
+                          {tr.specialization && <p className="text-xs text-gray-500 font-medium mt-1">{tr.specialization}</p>}
                           <div data-trainer-booking className="mt-3"><Booking gyms={[gym.slug]} trainer={tr.name} /></div>
                         </div>
                       </div>

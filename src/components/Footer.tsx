@@ -40,7 +40,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="bg-zenith-white pt-12 pb-12">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="club-wrap">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
 
           {/* Main Brand Block */}
@@ -56,7 +56,7 @@ const Footer: React.FC = () => {
                 />
                 <span className="text-4xl md:text-5xl font-display font-black uppercase tracking-tighter">{brandName}</span>
               </LocalizedLink>
-              <p className="text-xl md:text-2xl text-white/60 font-medium max-w-md leading-relaxed mb-12">
+              <p className="text-lg text-white/60 font-medium max-w-md leading-relaxed mb-12">
                 {description}
               </p>
             </div>
@@ -80,8 +80,8 @@ const Footer: React.FC = () => {
           {/* Navigation Block */}
           <div className="md:col-span-6 lg:col-span-3 bg-white border border-gray-100 rounded-[2.5rem] p-10 md:p-12 flex flex-col justify-between">
             <div>
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/75 mb-5">{t('footer.quickLinks')}</h3>
-              <ul className="space-y-4">
+              <h3 className="text-xs text-zenith-black/75 mb-5">{t('footer.quickLinks')}</h3>
+              <ul className="space-y-2">
                 {[
                   { path: '/', label: t('navigation.home') },
                   { path: '/about', label: t('navigation.about') },
@@ -92,7 +92,7 @@ const Footer: React.FC = () => {
                   { path: '/contact', label: t('navigation.contacts') }
                 ].map((link) => (
                   <li key={link.path}>
-                    <LocalizedLink to={link.path} className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-zenith-black hover:text-zenith-crimson transition-colors">
+                    <LocalizedLink to={link.path} className="text-lg font-semibold text-zenith-black hover:text-zenith-crimson transition-colors">
                       {link.label}
                     </LocalizedLink>
                   </li>
@@ -106,7 +106,7 @@ const Footer: React.FC = () => {
             <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-black/5 rotate-45 translate-x-12 -translate-y-12" />
 
             <div>
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zenith-black/75 mb-5">{t('footer.contactInfo', 'Контактная информация')}</h3>
+              <h3 className="text-xs text-zenith-black/75 mb-5">{t('footer.contactInfo', 'Контактная информация')}</h3>
               <ul className="space-y-4">
                 {cmsAddress && (
                 <li className="flex items-start space-x-4">
@@ -114,7 +114,7 @@ const Footer: React.FC = () => {
                     <MapPin size={20} />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/75 mb-1">{t('footer.labels.address', 'Адрес')}</span>
+                    <span className="block text-xs font-semibold text-zenith-black/75 mb-1">{t('footer.labels.address', 'Адрес')}</span>
                     <span className="text-lg font-bold text-zenith-black">{cmsAddress}</span>
                   </div>
                 </li>
@@ -125,7 +125,7 @@ const Footer: React.FC = () => {
                     <Phone size={20} />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/75 mb-1">{t('footer.labels.phone', 'Телефон')}</span>
+                    <span className="block text-xs font-semibold text-zenith-black/75 mb-1">{t('footer.labels.phone', 'Телефон')}</span>
                     <a href={tel(cmsPhone)} className="font-bold underline">{cmsPhone}</a>
                   </div>
                 </li>
@@ -135,7 +135,7 @@ const Footer: React.FC = () => {
                     <Clock size={20} />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-black uppercase tracking-widest text-zenith-black/75 mb-1">{t('footer.labels.workingHours', 'Часы работы')}</span>
+                    <span className="block text-xs font-semibold text-zenith-black/75 mb-1">{t('footer.labels.workingHours', 'Часы работы')}</span>
                     <div className="text-lg font-bold text-zenith-black leading-tight">
                       <LocalizedLink className="underline" to="/gyms">{c.hours}</LocalizedLink>
                     </div>
@@ -148,7 +148,7 @@ const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col md:flex-row justify-between items-center px-10">
-          <p className="text-zenith-black/75 text-xs font-black uppercase tracking-widest mb-4 md:mb-0">
+          <p className="text-zenith-black/75 text-xs font-medium mb-4 md:mb-0">
             © {new Date().getFullYear()} {brandName} {t('footer.badmintonClub')}. {t('footer.allRightsReserved')}
           </p>
         </div>

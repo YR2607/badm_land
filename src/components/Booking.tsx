@@ -64,7 +64,7 @@ export default function Booking({label,gyms,trainer}:{label?:string;gyms?:string
  <button type="button" data-book className="action" aria-haspopup="dialog" aria-label={trainer?`${label||c.book}: ${trainer}`:undefined} onClick={()=>{set(true);ref.current?.showModal()}}>{label||c.book}<ArrowUpRight size={18}/></button>
  <dialog ref={ref} aria-label={c.schedule} className="booking" onClose={()=>set(false)} onClick={e=>{if(e.target===ref.current)ref.current.close()}}>
  <div className="p-5 sm:p-8">
- <div className="flex justify-between items-start gap-2 mb-4"><div><h2 className="text-2xl leading-tight">{c.schedule}</h2>{trainer&&<p className="text-gray-600 mt-1">{trainer}</p>}</div><button aria-label={c.close} className="p-2 bg-gray-100 rounded-full" onClick={()=>ref.current?.close()}><X/></button></div>
+ <div className="flex justify-between items-start gap-2 mb-4"><div><h2 className="type-sub leading-tight">{c.schedule}</h2>{trainer&&<p className="text-gray-600 mt-1">{trainer}</p>}</div><button aria-label={c.close} className="p-2 bg-gray-100 rounded-full" onClick={()=>ref.current?.close()}><X/></button></div>
  {open&&<Choices dismiss={()=>ref.current?.close()} slugs={gyms} trainer={trainer}/>}
  </div></dialog></>
 }

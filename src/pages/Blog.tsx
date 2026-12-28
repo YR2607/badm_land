@@ -175,8 +175,11 @@ const Blog: FC = () => {
   // Reset to page 1 when filters/search change
   useEffect(() => { setPage(1) }, [selectedCategory, searchTerm])
 
-  // Scroll to filters section when page changes
+  // Scroll to filters section when the reader turns the page (not on first open)
+  const shownPage = useRef(page)
   useEffect(() => {
+    if (shownPage.current === page) return
+    shownPage.current = page
     const el = filtersRef.current || listTopRef.current
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -218,7 +221,7 @@ const Blog: FC = () => {
   const Empty: FC<{ text: string }> = ({ text }) => (
     <div className="text-center py-10 md:py-14 bg-white rounded-[3rem] border border-dashed border-gray-200">
       <div className="text-8xl mb-6">🗞️</div>
-      <h3 className="text-2xl font-black text-zenith-black mb-2 uppercase tracking-tight">{text}</h3>
+      <h3 className="type-card text-zenith-black mb-2">{text}</h3>
     </div>
   );
 
@@ -264,7 +267,7 @@ const Blog: FC = () => {
                 <button
                   key={category.value}
                   onClick={() => setSelectedCategory(category.value)}
-                  className={`flex items-center space-x-2 px-6 py-3 rounded-full text-sm font-bold uppercase tracking-widest transition-all duration-300 ${selectedCategory === category.value ? 'bg-zenith-black text-white shadow-lg' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
+                  className={`flex items-center space-x-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 ${selectedCategory === category.value ? 'bg-zenith-black text-white shadow-lg' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
                 >
                   <span className={selectedCategory === category.value ? 'text-zenith-crimson' : ''}>{category.icon}</span>
                   <span>{category.label}</span>
@@ -324,7 +327,7 @@ const Blog: FC = () => {
                       </div>
 
                       <div className="absolute top-4 left-4">
-                        <span className="bg-zenith-black/80 backdrop-blur-md text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em]">
+                        <span className="bg-zenith-black/80 backdrop-blur-md text-white px-4 py-1.5 rounded-full text-xs font-semibold">
                           {getCategoryLabel((news as any).category)}
                         </span>
                       </div>
@@ -333,11 +336,11 @@ const Blog: FC = () => {
                     <div className="mb-6 flex items-center justify-between border-b border-gray-50 pb-4">
                       <div className="flex items-center gap-2">
                         <div className="w-2 h-2 rounded-full bg-zenith-crimson animate-pulse" />
-                        <span className="text-xs font-black text-zenith-black/70 uppercase tracking-widest">{formatDate((news as any).date)}</span>
+                        <span className="text-sm font-semibold text-zenith-black/70">{formatDate((news as any).date)}</span>
                       </div>
                     </div>
 
-                    <h3 className="text-2xl md:text-3xl font-black text-zenith-black mb-4 group-hover:text-zenith-crimson transition-colors break-words whitespace-normal leading-[1.1] font-display uppercase tracking-tight">
+                    <h3 className="type-card text-zenith-black mb-4 group-hover:text-zenith-crimson transition-colors break-words whitespace-normal">
                       {news.title}
                     </h3>
 
@@ -345,9 +348,9 @@ const Blog: FC = () => {
 
                     <div className="flex items-center justify-between pt-6 border-t border-gray-50">
                       {(news as any).author ? (
-                        <span className="text-[10px] font-black text-zenith-black/75 uppercase tracking-[0.2em]">{(news as any).author}</span>
+                        <span className="text-xs font-semibold text-zenith-black/75">{(news as any).author}</span>
                       ) : <div />}
-                      <span className="flex items-center gap-2 text-zenith-black group-hover:text-zenith-crimson transition-all font-black text-xs uppercase tracking-widest">
+                      <span className="flex items-center gap-2 text-zenith-black group-hover:text-zenith-crimson transition-all font-semibold text-sm">
                         <span>{t('news.readMore')}</span>
                         <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
                       </span>
@@ -372,17 +375,17 @@ const Blog: FC = () => {
             <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center justify-between gap-3 sm:gap-8 bg-white p-4 sm:p-6 rounded-[2rem] border border-gray-100 shadow-sm">
                 <button
-                  className={`px-4 sm:px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest whitespace-nowrap transition-all ${page > 1 ? 'bg-zenith-black text-white hover:bg-zenith-crimson' : 'bg-gray-100 text-gray-300 cursor-not-allowed'}`}
+                  className={`px-4 sm:px-8 py-3 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${page > 1 ? 'bg-zenith-black text-white hover:bg-zenith-crimson' : 'bg-gray-100 text-gray-300 cursor-not-allowed'}`}
                   onClick={() => page > 1 && setPage(p => Math.max(1, p - 1))}
                   disabled={page <= 1}
                 >
                   ← {t('common.previous')}
                 </button>
-                <div className="text-[10px] font-black text-zenith-black/75 uppercase tracking-[0.2em] hidden md:block">
+                <div className="text-xs font-semibold text-zenith-black/75 hidden md:block">
                   {t('common.page')} {page} {t('common.of')} {totalPages} • {t('common.showing')} {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, filteredNews.length)} {t('common.of')} {filteredNews.length}
                 </div>
                 <button
-                  className={`px-4 sm:px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest whitespace-nowrap transition-all ${page < totalPages ? 'bg-zenith-black text-white hover:bg-zenith-crimson' : 'bg-gray-100 text-gray-300 cursor-not-allowed'}`}
+                  className={`px-4 sm:px-8 py-3 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${page < totalPages ? 'bg-zenith-black text-white hover:bg-zenith-crimson' : 'bg-gray-100 text-gray-300 cursor-not-allowed'}`}
                   onClick={() => page < totalPages && setPage(p => Math.min(totalPages, p + 1))}
                   disabled={page >= totalPages}
                 >
