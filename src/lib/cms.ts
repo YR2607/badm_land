@@ -218,8 +218,30 @@ export async function fetchTournamentCategories(): Promise<TournamentCategoryCms
   }));
 }
 
-export async function fetchPostBySlug(slug: string): Promise<any | null> {
-  const cacheKey = `post-${slug}`;
+export type ClubPost = { slug: string; title: string; excerpt?: string; date: string; image?: string; category: string };
+
+// Russian is the base field; the other languages fall back to it.
+const postText = (field: string) =>
+  `"${field}": select($lang == "ro" => coalesce(${field}_ro, ${field}), $lang == "en" => coalesce(${field}_en, ${field}), ${field})`;
+
+export async function fetchPosts(lang: string = 'ru'): Promise<ClubPost[]> {
+  if (!isCmsEnabled) return [];
+  const list = await (await getClient()).fetch(
+    `*[_type == "post" && defined(slug.current)] | order(date desc) {
+      "slug": slug.current,
+      ${postText('title')},
+      ${postText('excerpt')},
+      date,
+      "image": image.asset->url,
+      "category": coalesce(category->slug.current, "news")
+    }`,
+    { lang },
+  );
+  return list || [];
+}
+
+export async function fetchPostBySlug(slug: string, lang: string = 'ru'): Promise<any | null> {
+  const cacheKey = `post-${slug}-${lang}`;
 
   // В development режиме пропускаем кэш для получения свежих данных
   if (process.env.NODE_ENV !== 'development') {
@@ -234,12 +256,13 @@ export async function fetchPostBySlug(slug: string): Promise<any | null> {
       *[_type == "post" && slug.current == $slug][0] {
         _id,
         _updatedAt,
-        title,
-        seoTitle,
-        seoDescription,
+        ${postText('title')},
+        "seoTitle": select($lang == "ru" => seoTitle),
+        "seoDescription": select($lang == "ru" => seoDescription),
         slug,
-        excerpt,
-        content,
+        ${postText('excerpt')},
+        ${postText('content')},
+        "photos": photos[].asset->url,
         date,
         featured,
         "image": image.asset->url,
@@ -247,7 +270,7 @@ export async function fetchPostBySlug(slug: string): Promise<any | null> {
         "author": author->name,
         "category": select(defined(category->slug.current) => category->slug.current, defined(category) => category, "news")
       }
-    `, { slug });
+    `, { slug, lang });
 
     // Кэшируем только в production
     if (post && process.env.NODE_ENV !== 'development') {

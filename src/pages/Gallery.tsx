@@ -360,11 +360,11 @@ const Gallery: FC = () => {
                                 {/* Cover image */}
                                 <div className="aspect-[4/3] overflow-hidden bg-gray-50 relative">
                                   {cat.cover ? (
-                                    <img src={cat.cover} alt={cat.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                    <img src={sized(cat.cover, 640)} loading="lazy" alt={cat.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                                   ) : preview.length > 0 ? (
                                     <div className="grid grid-cols-3 gap-0.5 h-full">
                                       {preview.map((src: string, i: number) => (
-                                        <img key={i} src={src} alt={cat.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                        <img key={i} src={sized(src, 320)} loading="lazy" alt={cat.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                                       ))}
                                     </div>
                                   ) : (
@@ -481,7 +481,7 @@ const Gallery: FC = () => {
                                             onClick={() => openLightbox(cat.photos.map((p: string) => ({ type: 'image' as const, src: p, alt: cat.name })), i)}
                                           >
                                             <img
-                                              src={src}
+                                              src={sized(src, i % 9 === 0 ? 1000 : 640)}
                                               alt={cat.name}
                                               loading="lazy"
                                               className={`w-full ${i % 9 === 0 ? 'aspect-square lg:aspect-auto lg:h-full' : 'aspect-square'} object-cover transition-transform duration-500 group-hover:scale-110`}
