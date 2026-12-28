@@ -186,25 +186,24 @@
   },
   "gallery": {
     "title": "Gallery",
-    "subtitle": "Photos of our club, coaches, training and tournaments",
-    "sections": {
-      "hall": "Photos",
-      "tournaments": "Tournaments and camps"
-    },
+    "subtitle": "Albums from the tournaments, trips and camps of the Altius club",
     "other": "Other",
     "noMaterials": "No materials available yet",
     "cmsNotConfigured": "Gallery content will be available soon",
-    "searchTournament": "Search tournaments...",
-    "allYears": "All Years",
-    "reset": "Reset Filters",
-    "photo": "Photos",
-    "video": "Videos",
     "photosComingSoon": "Photos coming soon",
-    "videosComingSoon": "Videos coming soon",
-    "showMore": "Show More",
-    "close": "Close",
-    "prev": "Previous",
-    "next": "Next"
+    "searchTournament": "Find an album",
+    "nothingFound": "Nothing found. Try another name or filter.",
+    "readStory": "Read the story",
+    "nextAlbum": "Next album",
+    "openAlbum": "Open album",
+    "kinds": {
+      "all": "All albums",
+      "home": "Tournaments in Moldova",
+      "abroad": "Trips abroad",
+      "camp": "Camps and training"
+    },
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos"
   },
   "news": {
     "hero": {
@@ -218,7 +217,8 @@
       "all": "All",
       "world": "World News",
       "club": "Club News",
-      "events": "Events"
+      "events": "Events",
+      "article": "Articles"
     },
     "searchPlaceholder": "Search news...",
     "readMore": "Read More",
@@ -226,7 +226,40 @@
     "postNotFound": "Post not found",
     "backToList": "Back to news",
     "author": "Author",
-    "publishedOn": "Published on"
+    "publishedOn": "Published on",
+    "pinned": "Featured",
+    "readNext": "Read next",
+    "nextPost": "Next story",
+    "nextArticle": "Next article",
+    "openPhoto": "Open photo {{number}}",
+    "closePhoto": "Close photo",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "results": {
+      "title": "Results",
+      "filter": "Tournament results",
+      "official": "Official results",
+      "category": "Category",
+      "adults": "Seniors",
+      "place": "place",
+      "others": "Results of other tournaments",
+      "open": "A range instead of a place, such as “1–2”, means the official page does not show how the last matches ended.",
+      "events": {
+        "MS": "Men’s singles",
+        "WS": "Women’s singles",
+        "MD": "Men’s doubles",
+        "WD": "Women’s doubles",
+        "XD": "Mixed doubles"
+      },
+      "juniors": {
+        "MS": "Boys’ singles",
+        "WS": "Girls’ singles",
+        "MD": "Boys’ doubles",
+        "WD": "Girls’ doubles",
+        "XD": "Mixed doubles"
+      },
+      "seoTitle": "{{name}}: results"
+    }
   },
   "footer": {
     "description": "Professional badminton club in Chisinau",
@@ -282,6 +315,11 @@
       "viewAll": "View all news",
       "tagWorld": "World",
       "decorative": "GLOBAL"
+    },
+    "clubNews": {
+      "title": "Club news",
+      "viewAll": "All club news",
+      "articles": "Worth reading"
     }
   },
   "socialHub": {

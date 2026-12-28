@@ -44,6 +44,18 @@ test('club videos play on the page and vanish cleanly when YouTube has none', as
   await expect(page.locator('[data-club-videos]')).toHaveCount(0);
 });
 
+test('party videos from the channel stay off the site', async ({ page }) => {
+  const v = (id: string, title: string) => ({ id, title, thumbnail: '/jump-poster.jpg', publishedAt: '2026-12-16T00:00:00Z' });
+  await page.route('**/api/youtube-videos', (r) => r.fulfill({ json: { videos: [
+    v('a', 'Fulgusor'), v('b', '🏸 BADMINTON CHRISTMAS PARTY II 2026–2027 🎄!#party'), v('c', 'Final U17'), v('d', 'Final senior'),
+  ] } }));
+  await page.goto('/ru');
+  await page.locator('[data-club-social]').scrollIntoViewIfNeeded();
+  const videos = page.locator('[data-club-videos] button.club-video');
+  await expect(videos).toHaveCount(3);
+  await expect(videos).toContainText(['Fulgusor', 'Final U17', 'Final senior']);
+});
+
 test('About shows the team before the plans, and the plans in one block', async ({ page }) => {
   await page.goto('/ru/about');
   const team = page.locator('[data-team]'), plans = page.locator('[data-plans]');

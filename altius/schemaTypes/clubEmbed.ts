@@ -6,6 +6,12 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'hidden',
+      title: 'Скрыть с сайта',
+      type: 'boolean',
+      description: 'Отметьте, если об этом уже есть статья на сайте, чтобы новость не повторялась',
+    }),
+    defineField({
       name: 'title',
       title: 'Заголовок',
       type: 'string',

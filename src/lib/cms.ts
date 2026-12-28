@@ -44,21 +44,6 @@ export const isCmsEnabled = Boolean(projectId && dataset && apiVersion);
 export type CmsImage = { url: string; alt?: string };
 export type CmsMedia = { type: 'image' | 'video'; url: string; alt?: string };
 
-export async function fetchGallerySections(): Promise<Record<string, string[]>> {
-  if (!isCmsEnabled) return {};
-  const query = groq`*[_type == "gallerySection"]{ key, "images": images[].asset->url }`;
-  const list = await (await getClient()).fetch(query);
-  const result: Record<string, string[]> = { hall: [] };
-  (list || []).forEach((it: any) => {
-    if (it?.key && result[it.key] !== undefined) {
-      result[it.key] = it.images || [];
-    }
-  });
-  const photos = await (await getClient()).fetch(groq`*[_type=="gym"].gallery[].asset->url`);
-  result.hall = Array.from(new Set([...result.hall,...(photos || [])].flat().filter(Boolean)));
-  return result;
-}
-
 export type CmsContactInfo = {
   title?: string;
   description?: string;
@@ -190,18 +175,24 @@ export type TournamentCategoryCms = {
   photos: string[];
   videos: string[];
   year?: number;
-  tags?: string[];
+  /** Which kind of event: at home, abroad or a training camp. */
+  kind?: 'home' | 'abroad' | 'camp';
+  /** Slug of the news story about the event. */
+  post?: string;
+  /** That story has a table of winners. */
+  hasResults?: boolean;
   cover?: string;
 };
 
 export async function fetchTournamentCategories(): Promise<TournamentCategoryCms[]> {
   if (!isCmsEnabled) return [];
-  const query = groq`*[_type == "tournamentCategory"] | order(coalesce(year, 0) desc, _createdAt desc){
+  const query = groq`*[_type == "tournamentCategory"] | order(coalesce(year, 0) desc, coalesce(date, "") desc, _createdAt desc){
     "id": slug.current,
     name,
     year,
-    tags,
-    featured,
+    kind,
+    "post": post->slug.current,
+    "hasResults": count(post->results) > 0,
     "cover": coalesce(cover.asset->url, photos[0].asset->url),
     "photos": photos[].asset->url,
     "videos": videos[].asset->url
@@ -210,15 +201,20 @@ export async function fetchTournamentCategories(): Promise<TournamentCategoryCms
   return (list || []).map((i: any) => ({
     id: i.id,
     name: i.name,
-    year: i.year,
-    tags: i.tags || [],
-    cover: i.cover,
+    year: i.year ?? undefined,
+    kind: i.kind ?? undefined,
+    post: i.post ?? undefined,
+    hasResults: i.hasResults === true,
+    cover: i.cover ?? undefined,
     photos: i.photos || [],
     videos: i.videos || [],
   }));
 }
 
-export type ClubPost = { slug: string; title: string; excerpt?: string; date: string; image?: string; category: string };
+export type ClubPost = { slug: string; title: string; excerpt?: string; date: string; image?: string; category: string; pinned?: boolean; hasResults?: boolean };
+
+/** One event of a tournament: "MS" in category "OPEN". A place may be open, like "1–2". */
+export type ResultEvent = { category: string; event: string; places: { place: string; names: string }[] };
 
 // Russian is the base field; the other languages fall back to it.
 const postText = (field: string) =>
@@ -233,7 +229,9 @@ export async function fetchPosts(lang: string = 'ru'): Promise<ClubPost[]> {
       ${postText('excerpt')},
       date,
       "image": image.asset->url,
-      "category": coalesce(category->slug.current, "news")
+      "category": coalesce(category->slug.current, "news"),
+      "pinned": featured == true,
+      "hasResults": count(results) > 0
     }`,
     { lang },
   );
@@ -263,6 +261,8 @@ export async function fetchPostBySlug(slug: string, lang: string = 'ru'): Promis
         ${postText('excerpt')},
         ${postText('content')},
         "photos": photos[].asset->url,
+        "results": results[]{ category, event, "places": places[]{ place, names } },
+        resultsUrl,
         date,
         featured,
         "image": image.asset->url,
@@ -933,7 +933,7 @@ export async function fetchClubEmbeds(): Promise<any[]> {
   if (!isCmsEnabled) return [];
 
   try {
-    const query = groq`*[_type == "clubEmbed"] | order(publishedAt desc) {
+    const query = groq`*[_type == "clubEmbed" && hidden != true] | order(publishedAt desc) {
       title, 
       url, 
       description,

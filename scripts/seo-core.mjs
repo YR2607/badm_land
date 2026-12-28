@@ -103,6 +103,8 @@ export async function fetchSeoContent() {
         "text": pt::text(content),
         "text_ro": pt::text(content_ro),
         "text_en": pt::text(content_en),
+        "results": results[]{ category, event, "places": places[]{ place, names } },
+        resultsUrl,
         "slug": slug.current,
         "date": coalesce(date, _createdAt),
         "image": image.asset->url,

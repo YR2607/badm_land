@@ -20,21 +20,11 @@ const galleryGroup = (S: any) =>
         .title('Галерея')
         .items([
           S.listItem()
-            .title('Наш зал')
-            .schemaType('gallerySection')
-            .child(
-              S.documentTypeList('gallerySection')
-                .title('Наш зал')
-                .filter('_type == "gallerySection" && key == "hall"')
-                .apiVersion('2023-05-03')
-            ),
-          S.divider(),
-          S.listItem()
-            .title('🏆 Турниры')
+            .title('🏆 Альбомы: турниры и сборы')
             .schemaType('tournamentCategory')
             .child(
               S.documentTypeList('tournamentCategory')
-                .title('Турниры')
+                .title('Альбомы')
                 .apiVersion('2023-05-03')
             ),
         ])

@@ -186,25 +186,25 @@
   },
   "gallery": {
     "title": "Galerie",
-    "subtitle": "Fotografii ale clubului nostru, antrenori, antrenamente și turnee",
-    "sections": {
-      "hall": "Foto",
-      "tournaments": "Turnee și cantonamente"
-    },
+    "subtitle": "Albume de la turneele, deplasările și cantonamentele clubului Altius",
     "other": "Altele",
     "noMaterials": "Nu sunt materiale disponibile încă",
     "cmsNotConfigured": "Conținutul galeriei va fi disponibil în curând",
-    "searchTournament": "Caută turnee...",
-    "allYears": "Toți Anii",
-    "reset": "Resetează Filtrele",
-    "photo": "Fotografii",
-    "video": "Videoclipuri",
     "photosComingSoon": "Fotografiile vor fi disponibile în curând",
-    "videosComingSoon": "Videoclipurile vor fi disponibile în curând",
-    "showMore": "Arată Mai Mult",
-    "close": "Închide",
-    "prev": "Anterior",
-    "next": "Următor"
+    "searchTournament": "Caută un album",
+    "nothingFound": "Nu am găsit nimic. Încearcă alt nume sau alt filtru.",
+    "readStory": "Citește știrea",
+    "nextAlbum": "Albumul următor",
+    "openAlbum": "Deschide albumul",
+    "kinds": {
+      "all": "Toate albumele",
+      "home": "Turnee în Moldova",
+      "abroad": "Deplasări peste hotare",
+      "camp": "Cantonamente și antrenamente"
+    },
+    "photos_one": "{{count}} fotografie",
+    "photos_few": "{{count}} fotografii",
+    "photos_other": "{{count}} de fotografii"
   },
   "news": {
     "hero": {
@@ -218,7 +218,8 @@
       "all": "Toate",
       "world": "Știri mondiale",
       "club": "Știri club",
-      "events": "Evenimente"
+      "events": "Evenimente",
+      "article": "Articole"
     },
     "searchPlaceholder": "Căutare știri...",
     "readMore": "Citește mai mult",
@@ -226,7 +227,40 @@
     "author": "Autor",
     "publishedOn": "Data publicării",
     "postNotFound": "Articolul nu a fost găsit",
-    "backToList": "Înapoi la știri"
+    "backToList": "Înapoi la știri",
+    "pinned": "În prim-plan",
+    "readNext": "Citește și",
+    "nextPost": "Știrea următoare",
+    "nextArticle": "Articolul următor",
+    "openPhoto": "Deschide fotografia {{number}}",
+    "closePhoto": "Închide fotografia",
+    "prevPhoto": "Fotografia anterioară",
+    "nextPhoto": "Fotografia următoare",
+    "results": {
+      "title": "Rezultate",
+      "filter": "Rezultatele turneelor",
+      "official": "Rezultate oficiale",
+      "category": "Categoria",
+      "adults": "Seniori",
+      "place": "locul",
+      "others": "Rezultatele altor turnee",
+      "open": "Un interval în loc de loc, de exemplu „1–2”, înseamnă că pagina oficială nu arată rezultatul ultimelor meciuri.",
+      "events": {
+        "MS": "Simplu masculin",
+        "WS": "Simplu feminin",
+        "MD": "Dublu masculin",
+        "WD": "Dublu feminin",
+        "XD": "Dublu mixt"
+      },
+      "juniors": {
+        "MS": "Simplu băieți",
+        "WS": "Simplu fete",
+        "MD": "Dublu băieți",
+        "WD": "Dublu fete",
+        "XD": "Dublu mixt"
+      },
+      "seoTitle": "{{name}}: rezultate"
+    }
   },
   "footer": {
     "description": "Club profesional de badminton în Chișinău",
@@ -282,6 +316,11 @@
       "viewAll": "Vezi toate știrile",
       "tagWorld": "Lume",
       "decorative": "GLOBAL"
+    },
+    "clubNews": {
+      "title": "Știrile clubului",
+      "viewAll": "Toate știrile clubului",
+      "articles": "De citit"
     }
   },
   "socialHub": {

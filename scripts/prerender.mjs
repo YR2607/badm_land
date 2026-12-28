@@ -216,6 +216,19 @@ const postLinks = (posts, lang) => posts.length
   ? `\n      <ul>\n${posts.map((post) => `        <li><a href="${canonicalUrl(`/blog/${post.slug}`, lang)}">${escapeHtml(localizedField(post, 'title', lang))}</a></li>`).join('\n')}\n      </ul>`
   : '';
 
+/** Winners of a tournament for the static article page. */
+const resultsHtml = (post, lang) => {
+  if (!post.results?.length) return '';
+  const words = LOCALES[lang].news.results;
+  const rows = post.results.map(({ category, event, places }) => {
+    const names = words[/^U\d/.test(category) ? 'juniors' : 'events'][event] || event;
+    const list = (places || []).map((p) => `<li>${escapeHtml(`${p.place}. ${p.names}`)}</li>`).join('');
+    return `\n      <h3>${escapeHtml(`${category === 'S' ? words.adults : category}: ${names}`)}</h3>\n      <ul>${list}</ul>`;
+  });
+  const link = post.resultsUrl ? `\n      <p><a href="${escapeHtml(post.resultsUrl)}">${escapeHtml(words.official)}</a></p>` : '';
+  return `\n      <h2>${escapeHtml(words.title)}</h2>${rows.join('')}${link}`;
+};
+
 function generate(lang, pagePath, overrides = {}) {
   const meta = pageMeta(lang, pagePath);
   const rawTitle = overrides.title || meta.title;
@@ -416,7 +429,7 @@ async function main() {
       writeRoute(lang, pagePath, generate(lang, pagePath, {
         gymLinks: gymLinksByLang[lang],
         gyms,
-        extraHtml: pagePath === '/blog' ? postLinks(posts.filter((post) => post.slug), lang) : '',
+        extraHtml: ['', '/blog'].includes(pagePath) ? postLinks(posts.filter((post) => post.slug).slice(0, pagePath ? undefined : 8), lang) : '',
       }));
       count++;
     }
@@ -440,8 +453,10 @@ async function main() {
       const pagePath = `/blog/${post.slug}`;
       const title = localizedField(post, 'title', lang);
       const seoTitle = lang === 'ru' ? post.seoTitle : '';
+      // People search for the winners, so pages that list them say so in the title.
+      const headTitle = post.results?.length ? LOCALES[lang].news.results.seoTitle.replace('{{name}}', title.split(':')[0]) : title;
       const excerpt = (lang === 'ru' && post.seoDescription) || localizedField(post, 'excerpt', lang);
-      const postTitle = seoTitle || `${title} | Altius`;
+      const postTitle = seoTitle || `${headTitle} | Altius`;
       const postDescription = excerpt || pageMeta(lang, '/blog').desc;
       writeRoute(lang, pagePath, generate(lang, pagePath, {
         title: postTitle,
@@ -450,6 +465,7 @@ async function main() {
         h1: title,
         body: excerpt || pageMeta(lang, '/blog').body,
         text: localizedField(post, 'text', lang),
+        extraHtml: resultsHtml(post, lang),
         image: post.image || ogImageForPath(pagePath),
         type: 'article',
         publishedAt: post.date,
