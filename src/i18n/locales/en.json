@@ -228,7 +228,13 @@
     "backToList": "Back to news",
     "author": "Author",
     "publishedOn": "Published on",
-    "readNext": "Read next"
+    "readNext": "Read next",
+    "nextPost": "Next story",
+    "nextArticle": "Next article",
+    "openPhoto": "Open photo {{number}}",
+    "closePhoto": "Close photo",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
   },
   "footer": {
     "description": "Professional badminton club in Chisinau",

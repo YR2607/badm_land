@@ -265,6 +265,83 @@ header [aria-haspopup=listbox],header button[aria-expanded]:not([aria-controls])
 .news-row h3 {font-size:1.08rem;line-height:1.3;font-weight:700}
 .news-lead time,.news-row time {display:block;font-size:.875rem;color:#5b5c63;margin-bottom:4px}
 .news-lead:hover h3,.news-row:hover h3 {color:#c41420}
+article.club-wrap>nav>* {margin:0;max-width:none;padding-inline:0}
+/* A news item: title beside the cover, then text beside more stories, then photos */
+.post-head {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,76px);align-items:center;margin-top:clamp(20px,2.4vw,40px)}
+.post-head.no-cover {grid-template-columns:minmax(0,900px)}
+.post-head h1 {font-size:clamp(2rem,3.9vw,3.75rem);font-weight:800;line-height:1.06;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.post-meta {display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:18px;font-size:1rem;color:#5b5c63}
+.post-meta a,.news-kind {color:#c41420;font-weight:700}
+.post-meta a:hover {text-decoration:underline;text-underline-offset:4px}
+.post-lead {margin-top:clamp(16px,1.8vw,28px);font-size:clamp(1.15rem,1.55vw,1.5rem);line-height:1.45;color:#404148;text-wrap:pretty}
+.post-cover {aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#e9e9ec}
+.post-cover img {width:100%;height:100%;object-fit:cover}
+.post-body {display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:clamp(40px,4.5vw,72px) clamp(40px,6vw,110px);align-items:start;margin-top:clamp(36px,4.5vw,72px)}
+.post-text {max-width:46rem}
+.post-text .prose {font-size:clamp(1.125rem,1.4vw,1.3rem);line-height:1.65;color:#26272c;text-wrap:pretty}
+.post-text .prose :is(p,ul,ol) {margin-block:0 1.15em}
+.post-text .prose :is(h2,h3) {margin:1.7em 0 .55em;font-size:clamp(1.4rem,2vw,1.8rem);font-weight:750;line-height:1.2;letter-spacing:-.02em;color:#151619}
+.post-text .prose>:first-child {margin-top:0}
+.post-text .prose ul {padding-left:0;list-style:none}
+.post-text .prose ul li {position:relative;margin:.55em 0;padding-left:26px}
+.post-text .prose ul li::before {content:"";position:absolute;left:0;top:.75em;width:12px;height:3px;background:#e0323c}
+.post-text .prose a {color:#b5121d;font-weight:650;text-decoration-thickness:1px;text-underline-offset:4px}
+.post-text .prose a:hover {text-decoration-thickness:2px}
+.post-rail {grid-column:2;grid-row:1;position:sticky;top:104px}
+.post-rail .news-row:last-child {border-bottom:0}
+.post-photos {grid-column:1/-1;display:grid;gap:14px}
+.post-photo-row {display:flex;gap:14px}
+.post-photo-row button {flex-basis:0;min-width:0;overflow:hidden;border-radius:20px;background:#e9e9ec;cursor:zoom-in}
+.post-photo-row img {width:100%;height:100%;object-fit:cover}
+.post-next {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(56px,6vw,96px);border-radius:28px;overflow:hidden;background:#151619;color:white}
+.post-next>span {display:flex;flex-direction:column;align-items:start;justify-content:center;padding:clamp(26px,4vw,64px)}
+.post-next strong {font-size:clamp(1.6rem,3.1vw,3rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;text-wrap:balance;overflow-wrap:break-word;max-width:100%}
+.post-next-label {margin-bottom:14px;font-weight:650;color:#ff7b82}
+.post-next-text {margin-top:16px;font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.5;color:#d3d4d9}
+.post-next .action {margin-top:28px}
+.post-next:hover .action {background:#ae0e19}
+.post-next>img {width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-dialog {margin:auto;max-width:none;max-height:none;width:100vw;height:100dvh;background:transparent;overflow:hidden}
+.photo-dialog[open] {display:grid;place-items:center}
+.photo-dialog::backdrop {background:#080910ee}
+.photo-dialog img {max-width:min(94vw,1500px);max-height:90dvh;object-fit:contain;border-radius:12px}
+.photo-dialog button {position:absolute;padding:12px;border-radius:50%;background:#000b;color:white}
+.photo-dialog button:hover {background:#cf1723}
+.photo-dialog .close {top:16px;right:16px}
+.photo-dialog .prev {left:16px;top:calc(50% - 24px)}
+.photo-dialog .next {right:16px;top:calc(50% - 24px)}
+/* The list of news: one large story, then a grid */
+.news-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,60px) clamp(22px,2.4vw,36px)}
+.news-card .cover {position:relative;aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:#e9e9ec;display:grid;place-items:center;color:#8b8c94}
+.news-card .cover img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.news-card .about {padding-top:18px}
+.news-card .post-meta {margin-bottom:8px;font-size:.94rem}
+.news-card h3 {font-size:clamp(1.2rem,1.6vw,1.45rem);line-height:1.25;letter-spacing:-.015em;font-weight:750;overflow-wrap:break-word}
+.news-card p:not(.post-meta) {margin-top:8px;line-height:1.55;color:#505158}
+a:hover>.news-card h3 {color:#c41420}
+.news-list>:has(>.news-card.lead) {grid-column:1/-1}
+.news-card.lead {display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.news-card.lead .about {padding:0}
+.news-card.lead h3 {font-size:clamp(1.6rem,3vw,2.75rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.news-card.lead p:not(.post-meta) {margin-top:16px;font-size:clamp(1.05rem,1.35vw,1.3rem)}
+@media(max-width:900px){
+ .post-head,.post-body,.post-next,.news-card.lead {grid-template-columns:minmax(0,1fr)}
+ .post-cover {border-radius:20px}
+ .post-rail {grid-column:1;grid-row:auto;position:static}
+ .post-next>img {order:-1}
+ .news-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+ /* Photos become a strip to swipe; the next one peeks in from the edge. */
+ .post-photos {display:flex;gap:10px;margin-inline:-5.5vw;padding-inline:5.5vw;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:5.5vw}
+ .post-photo-row {display:contents}
+ .post-photo-row button {flex:none!important;height:min(58vw,380px);scroll-snap-align:start}
+}
+@media(max-width:620px){
+ .photo-dialog :is(.prev,.next){top:auto;bottom:22px}
+ .photo-dialog .prev{left:calc(50% - 60px)}
+ .photo-dialog .next{right:calc(50% - 60px)}
+ .photo-dialog img{max-height:calc(100dvh - 180px)}
+ .news-list {grid-template-columns:minmax(0,1fr)}
+}
 .sport-card,.sport-card>div,.gym-row {display:flex;flex-direction:column;align-items:start}
 .sport-card {border:1px solid #15161917;border-radius:22px;overflow:hidden;background:white}
 .sport-card>img {width:100%;aspect-ratio:2;object-fit:cover}

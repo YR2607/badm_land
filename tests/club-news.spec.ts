@@ -46,10 +46,10 @@ test('an article photo is shown whole, not cut into a strip', async ({ page }) =
   await page.goto('/ru/blog/toamna-2026');
   const box = (await page.locator('[data-post-cover]').boundingBox())!;
   expect(box.width / box.height).toBeLessThan(1.8);
-  // Extra photos keep their own proportions (the mock ones are square).
+  // Extra photos keep their own proportions (the mock files are 300×200).
   const extra = page.locator('[data-post-photos] img').first();
   await extra.scrollIntoViewIfNeeded();
-  await expect.poll(async () => { const b = (await extra.boundingBox())!; return Math.round((b.width / b.height) * 10) / 10; }).toBe(1);
+  await expect.poll(async () => { const b = (await extra.boundingBox())!; return Math.round((b.width / b.height) * 10) / 10; }).toBe(1.5);
 });
 
 test('the breadcrumbs of an article are not hidden under the header', async ({ page }) => {
@@ -119,4 +119,63 @@ test('the photo count of an album does not cover its poster', async ({ page }) =
   const count = (await card.locator('[data-album-count]').boundingBox())!;
   expect(count.y).toBeGreaterThanOrEqual(cover.y + cover.height);
   await expect(card.locator('[data-album-count]')).toHaveText('2');
+});
+
+test('an article fills the site width while its lines stay readable', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/blog/toamna-2026');
+  const head = (await page.locator('[data-post-head]').boundingBox())!;
+  const view = page.viewportSize()!.width;
+  expect(head.width).toBeGreaterThan(Math.min(view * 0.85, 1300));
+  expect((await page.locator('[data-post-text]').boundingBox())!.width).toBeLessThanOrEqual(800);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('the end of a news item leads to the next one, and the last back to the newest', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/blog/toamna-2026');
+  const next = page.locator('[data-next-post]');
+  await expect(next).toContainText('Следующая новость');
+  await expect(next).toHaveAttribute('href', '/ru/blog/old-a');
+  await expect(page.locator('[data-read-more] a[href="/ru/blog/old-a"]')).toHaveCount(0);
+  await next.click();
+  await expect(page).toHaveURL(/\/ru\/blog\/old-a$/);
+  await expect(next).toHaveAttribute('href', '/ru/blog/old-b');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.goto('/ru/blog/old-e');
+  await expect(next).toHaveAttribute('href', '/ru/blog/toamna-2026');
+});
+
+test('article photos open on the page and can be leafed through', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/blog/toamna-2026');
+  await page.locator('[data-post-photos] button').first().click();
+  const box = page.getByRole('dialog');
+  await expect(box.locator('img')).toHaveAttribute('src', /\/b-300x200/);
+  await box.getByRole('button', { name: 'Следующее фото' }).click();
+  await expect(box.locator('img')).toHaveAttribute('src', /\/c-300x200/);
+  await page.keyboard.press('ArrowRight');
+  await expect(box.locator('img')).toHaveAttribute('src', /\/b-300x200/);
+  await page.keyboard.press('Escape');
+  await expect(box).toBeHidden();
+});
+
+test('the news page opens with one large story', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/blog');
+  const cards = page.locator('article');
+  await expect(cards.nth(1)).toBeVisible();
+  const [lead, second] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!];
+  expect(second.y).toBeGreaterThanOrEqual(lead.y + lead.height);
+  if (page.viewportSize()!.width > 1000) expect(lead.width).toBeGreaterThan(second.width * 2);
+});
+
+test('covers in the news list are centred in their frame, not cut at the bottom', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/blog');
+  const cover = page.locator('article .cover').nth(1);
+  await cover.scrollIntoViewIfNeeded();
+  const [frame, picture] = [(await cover.boundingBox())!, (await cover.locator('img').boundingBox())!];
+  expect(Math.abs(picture.height - frame.height)).toBeLessThan(1);
+  expect(Math.abs(picture.y - frame.y)).toBeLessThan(1);
 });

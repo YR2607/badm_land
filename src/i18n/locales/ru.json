@@ -228,7 +228,13 @@
     "backToList": "Назад к новостям",
     "author": "Автор",
     "publishedOn": "Дата публикации",
-    "readNext": "Читайте также"
+    "readNext": "Читайте также",
+    "nextPost": "Следующая новость",
+    "nextArticle": "Следующая статья",
+    "openPhoto": "Открыть фото {{number}}",
+    "closePhoto": "Закрыть фото",
+    "prevPhoto": "Предыдущее фото",
+    "nextPhoto": "Следующее фото"
   },
   "footer": {
     "description": "Профессиональный бадминтон клуб в Кишиневе",

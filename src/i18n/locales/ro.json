@@ -228,7 +228,13 @@
     "publishedOn": "Data publicării",
     "postNotFound": "Articolul nu a fost găsit",
     "backToList": "Înapoi la știri",
-    "readNext": "Citește și"
+    "readNext": "Citește și",
+    "nextPost": "Știrea următoare",
+    "nextArticle": "Articolul următor",
+    "openPhoto": "Deschide fotografia {{number}}",
+    "closePhoto": "Închide fotografia",
+    "prevPhoto": "Fotografia anterioară",
+    "nextPhoto": "Fotografia următoare"
   },
   "footer": {
     "description": "Club profesional de badminton în Chișinău",
