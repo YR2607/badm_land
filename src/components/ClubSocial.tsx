@@ -9,9 +9,12 @@ import LocalizedLink from './LocalizedLink';
 
 type Video={id:string;title:string;thumbnail:string;publishedAt:string};
 
+// The channel also posts the club's private parties; those stay off the site.
+const privateParty=/christmas/i;
+
 async function loadVideos():Promise<Video[]>{
  for(const url of ['/api/youtube-videos','/data/youtube_videos.json']){
-  try{const r=await fetch(url);if(r.ok)return (await r.json()).videos||[]}catch{/* try the next source */}
+  try{const r=await fetch(url);if(r.ok)return ((await r.json()).videos||[]).filter((v:Video)=>!privateParty.test(v.title))}catch{/* try the next source */}
  }
  return [];
 }
