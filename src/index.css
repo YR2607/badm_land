@@ -269,7 +269,7 @@ article.club-wrap>nav>* {margin:0;max-width:none;padding-inline:0}
 /* A news item: title beside the cover, then text beside more stories, then photos */
 .post-head {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,76px);align-items:center;margin-top:clamp(20px,2.4vw,40px)}
 .post-head.no-cover {grid-template-columns:minmax(0,900px)}
-.post-head h1 {font-size:clamp(2rem,3.9vw,3.75rem);font-weight:800;line-height:1.06;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.post-head h1 {font-size:clamp(2rem,3.9vw,3.5rem);font-weight:800;line-height:1.06;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
 .post-meta {display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:18px;font-size:1rem;color:#5b5c63}
 .post-meta a,.news-kind {color:#c41420;font-weight:700}
 .post-meta a:hover {text-decoration:underline;text-underline-offset:4px}
@@ -324,6 +324,40 @@ a:hover>.news-card h3 {color:#c41420}
 .news-card.lead .about {padding:0}
 .news-card.lead h3 {font-size:clamp(1.6rem,3vw,2.75rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
 .news-card.lead p:not(.post-meta) {margin-top:16px;font-size:clamp(1.05rem,1.35vw,1.3rem)}
+/* Gallery: albums by year. Dots repeat the colours of the posters. */
+[data-kind=home] {--kind:#e04a0c}
+[data-kind=abroad] {--kind:#0b4fd3}
+[data-kind=camp] {--kind:#f3dd1f}
+.album-tools {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.album-kinds {display:flex;flex-wrap:wrap;gap:8px}
+.album-kinds button {display:inline-flex;align-items:center;gap:10px;padding:.75rem 1.15rem;border-radius:999px;background:#ececef;color:#2b2c31;font-size:.95rem;font-weight:650;transition:background .18s}
+.album-kinds button:hover {background:#dedee3}
+.album-kinds button[aria-pressed=true] {background:#151619;color:white}
+.album-kinds button:not([data-kind=all])::before,.album-kind::before {content:"";width:11px;height:11px;border-radius:50%;background:var(--kind)}
+.album-search {display:flex;align-items:center;gap:10px;flex:1;min-width:220px;max-width:340px;padding:0 18px;border:1px solid #15161926;border-radius:999px;background:white;color:#5b5c63}
+.album-search input {flex:1;min-width:0;padding:.75rem 0;border:0;background:none;color:#151619;font-size:1rem;outline:0;box-shadow:none}
+.album-search:focus-within {outline:3px solid #2486fc;outline-offset:2px}
+.album-year {margin-top:clamp(44px,5vw,76px)}
+.album-year>h2 {margin-bottom:.7em;font-size:clamp(1.75rem,3vw,2.75rem);line-height:1.12;font-weight:800;letter-spacing:-.03em}
+.album-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,44px) clamp(14px,2vw,28px)}
+.album {display:flex;flex-direction:column}
+.album-cover {display:block;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#e9e9ec}
+.album-cover img {width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.album:hover .album-cover img {transform:scale(1.03)}
+.album-about {display:flex;align-items:baseline;justify-content:space-between;gap:4px 18px;padding-top:14px}
+.album-about strong {font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.3;font-weight:700;overflow-wrap:break-word;min-width:0}
+.album-about>span {flex:none;color:#5b5c63}
+.album:hover strong {color:#c41420}
+.album.lead {grid-column:span 2;grid-row:span 2}
+.album.lead strong {font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:-.02em}
+.album-peek {flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;min-height:84px;margin-top:16px}
+.album-peek img {width:100%;height:100%;min-height:0;object-fit:cover;border-radius:14px;contain:size}
+.album-head {display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:22px 40px;margin:clamp(20px,2.4vw,40px) 0 clamp(26px,3vw,44px)}
+.album-head>div {flex:1 1 420px}
+.album-head h1 {max-width:22ch;font-size:clamp(2rem,3.9vw,3.5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:break-word}
+.album-kind {display:inline-flex;align-items:center;gap:9px;font-weight:700;color:#151619}
+.album-videos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:14px}
+.album-videos video {width:100%;border-radius:20px;background:black}
 @media(max-width:900px){
  .post-head,.post-body,.post-next,.news-card.lead {grid-template-columns:minmax(0,1fr)}
  .post-cover {border-radius:20px}
@@ -334,8 +368,17 @@ a:hover>.news-card h3 {color:#c41420}
  .post-photos {display:flex;gap:10px;margin-inline:-5.5vw;padding-inline:5.5vw;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:5.5vw}
  .post-photo-row {display:contents}
  .post-photo-row button {flex:none!important;height:min(58vw,380px);scroll-snap-align:start}
+ /* An album has many photos, so there they stand in two columns instead. */
+ .album-photos .post-photos {display:block;columns:2;margin:0;padding:0;overflow:visible}
+ .album-photos .post-photo-row button {display:block;width:100%;height:auto;margin-bottom:10px;break-inside:avoid;border-radius:14px}
+ .album-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .album-about {flex-direction:column}
 }
 @media(max-width:620px){
+ .album-cover {border-radius:16px}
+ .album-tools {flex-direction:column;align-items:stretch}
+ .album-search {max-width:none;flex:none}
+ .album-peek {gap:8px;min-height:64px}
  .photo-dialog :is(.prev,.next){top:auto;bottom:22px}
  .photo-dialog .prev{left:calc(50% - 60px)}
  .photo-dialog .next{right:calc(50% - 60px)}

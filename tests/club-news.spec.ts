@@ -22,7 +22,11 @@ async function mockCms(page: Page, seen: string[] = []) {
     const u = new URL(r.request().url()), q = u.searchParams.get('query') || '';
     const lang = JSON.parse(u.searchParams.get('$lang') || '"ru"');
     if (/^\s*\*\[_type == "post"/.test(q)) return r.fulfill({ json: { result: q.includes('$slug') ? post(lang) : list(lang) } });
-    if (q.includes('"tournamentCategory"')) return r.fulfill({ json: { result: [{ id: 't', name: 'Toamna 2026', year: 2026, cover: img('d'), photos: [img('d'), img('e')], videos: null }] } });
+    if (q.includes('"tournamentCategory"')) return r.fulfill({ json: { result: [
+      { id: 't', name: 'Toamna 2026', year: 2026, kind: 'home', post: 'toamna-2026', cover: img('d'), photos: [img('d'), img('e')], videos: null },
+      { id: 'z', name: 'Zagreb 2026', year: 2026, kind: 'abroad', cover: img('f'), photos: [img('f')], videos: null },
+      { id: 'c', name: 'Camp 2025', year: 2025, kind: 'camp', cover: img('g'), photos: [img('h'), img('i')], videos: null },
+    ] } });
     return r.fallback();
   });
 }
@@ -100,25 +104,65 @@ test('an article suggests what to read next, without repeating itself', async ({
   await expect(page.locator('[data-read-more] a[href="/ru/blog/toamna-2026"]')).toHaveCount(0);
 });
 
-test('tournament cards and thumbnails load small photos', async ({ page }) => {
+test('album covers and thumbnails load small photos', async ({ page }) => {
   const seen: string[] = [];
   await mockCms(page, seen);
   await page.goto('/ru/gallery');
-  await page.getByRole('button', { name: /Toamna 2026/ }).click();
-  await expect(page.locator('img[alt="Toamna 2026"]')).toHaveCount(3);
+  await page.getByRole('link', { name: /Toamna 2026/ }).click();
+  await expect(page.locator('[data-post-photos] img')).toHaveCount(2);
   await expect.poll(() => seen.length).toBeGreaterThan(0);
   expect(seen.filter((u) => u.includes('w=1600'))).toEqual([]);
+});
+
+test('the gallery shows albums only, without the loose hall photos', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/gallery');
+  await expect(page.locator('[data-album-cover]')).toHaveCount(3);
+  await expect(page.locator('#hall')).toHaveCount(0);
+  await expect(page.locator('main button img')).toHaveCount(0);
+});
+
+test('albums can be narrowed to trips abroad and to a search', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/gallery');
+  await page.getByRole('button', { name: 'Поездки за границу' }).click();
+  await expect(page.locator('[data-album-cover]')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: /Zagreb 2026/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Все альбомы' }).click();
+  await page.getByRole('searchbox').fill('camp');
+  await expect(page.locator('[data-album-cover]')).toHaveCount(1);
+  await page.getByRole('searchbox').fill('nothing here');
+  await expect(page.getByText('Ничего не нашлось')).toBeVisible();
+});
+
+test('an album has its own address, its news story, a next album and a working Back', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/gallery');
+  const card = page.getByRole('link', { name: /Toamna 2026/ });
+  await card.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  await card.click();
+  await expect(page).toHaveURL(/\/ru\/gallery\?album=t$/);
+  await expect(page.locator('h1')).toHaveText('Toamna 2026');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.getByRole('link', { name: 'Читать новость' })).toHaveAttribute('href', '/ru/blog/toamna-2026');
+  await page.locator('[data-next-album]').click();
+  await expect(page.locator('h1')).toHaveText('Zagreb 2026');
+  await page.goBack();
+  await page.goBack();
+  await expect(card).toBeVisible();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThanOrEqual(before - 60);
 });
 
 test('the photo count of an album does not cover its poster', async ({ page }) => {
   await mockCms(page);
   await page.goto('/ru/gallery');
-  const card = page.getByRole('button', { name: /Toamna 2026/ });
+  const card = page.getByRole('link', { name: /Toamna 2026/ });
   await card.scrollIntoViewIfNeeded();
   const cover = (await card.locator('[data-album-cover]').boundingBox())!;
   const count = (await card.locator('[data-album-count]').boundingBox())!;
   expect(count.y).toBeGreaterThanOrEqual(cover.y + cover.height);
-  await expect(card.locator('[data-album-count]')).toHaveText('2');
+  await expect(card.locator('[data-album-count]')).toHaveText('2 фото');
 });
 
 test('an article fills the site width while its lines stay readable', async ({ page }) => {

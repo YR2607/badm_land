@@ -39,7 +39,8 @@ test('Mobile menu is keyboard and screen reader accessible',async({page},info)=>
  await expect(button).toBeFocused();
 });
 test('Club gallery opens and closes',async({page})=>{
- await page.goto('/ro/gallery');await page.locator('main button img').first().click({timeout:12500});
+ await page.goto('/ro/gallery');await page.locator('[data-album-cover]').first().click({timeout:12500});
+ await page.locator('[data-post-photos] button').first().click({timeout:12500});
  await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toBeHidden();
 });
 test('Main heading and contacts survive a CMS outage',async({page})=>{

@@ -186,25 +186,24 @@
   },
   "gallery": {
     "title": "Gallery",
-    "subtitle": "Photos of our club, coaches, training and tournaments",
-    "sections": {
-      "hall": "Photos",
-      "tournaments": "Tournaments and camps"
-    },
+    "subtitle": "Albums from the tournaments, trips and camps of the Altius club",
     "other": "Other",
     "noMaterials": "No materials available yet",
     "cmsNotConfigured": "Gallery content will be available soon",
-    "searchTournament": "Search tournaments...",
-    "allYears": "All Years",
-    "reset": "Reset Filters",
-    "photo": "Photos",
-    "video": "Videos",
     "photosComingSoon": "Photos coming soon",
-    "videosComingSoon": "Videos coming soon",
-    "showMore": "Show More",
-    "close": "Close",
-    "prev": "Previous",
-    "next": "Next"
+    "searchTournament": "Find an album",
+    "nothingFound": "Nothing found. Try another name or filter.",
+    "readStory": "Read the story",
+    "nextAlbum": "Next album",
+    "openAlbum": "Open album",
+    "kinds": {
+      "all": "All albums",
+      "home": "Tournaments in Moldova",
+      "abroad": "Trips abroad",
+      "camp": "Camps and training"
+    },
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos"
   },
   "news": {
     "hero": {

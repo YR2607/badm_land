@@ -44,21 +44,6 @@ export const isCmsEnabled = Boolean(projectId && dataset && apiVersion);
 export type CmsImage = { url: string; alt?: string };
 export type CmsMedia = { type: 'image' | 'video'; url: string; alt?: string };
 
-export async function fetchGallerySections(): Promise<Record<string, string[]>> {
-  if (!isCmsEnabled) return {};
-  const query = groq`*[_type == "gallerySection"]{ key, "images": images[].asset->url }`;
-  const list = await (await getClient()).fetch(query);
-  const result: Record<string, string[]> = { hall: [] };
-  (list || []).forEach((it: any) => {
-    if (it?.key && result[it.key] !== undefined) {
-      result[it.key] = it.images || [];
-    }
-  });
-  const photos = await (await getClient()).fetch(groq`*[_type=="gym"].gallery[].asset->url`);
-  result.hall = Array.from(new Set([...result.hall,...(photos || [])].flat().filter(Boolean)));
-  return result;
-}
-
 export type CmsContactInfo = {
   title?: string;
   description?: string;
@@ -190,7 +175,10 @@ export type TournamentCategoryCms = {
   photos: string[];
   videos: string[];
   year?: number;
-  tags?: string[];
+  /** Which kind of event: at home, abroad or a training camp. */
+  kind?: 'home' | 'abroad' | 'camp';
+  /** Slug of the news story about the event. */
+  post?: string;
   cover?: string;
 };
 
@@ -200,8 +188,8 @@ export async function fetchTournamentCategories(): Promise<TournamentCategoryCms
     "id": slug.current,
     name,
     year,
-    tags,
-    featured,
+    kind,
+    "post": post->slug.current,
     "cover": coalesce(cover.asset->url, photos[0].asset->url),
     "photos": photos[].asset->url,
     "videos": videos[].asset->url
@@ -210,9 +198,10 @@ export async function fetchTournamentCategories(): Promise<TournamentCategoryCms
   return (list || []).map((i: any) => ({
     id: i.id,
     name: i.name,
-    year: i.year,
-    tags: i.tags || [],
-    cover: i.cover,
+    year: i.year ?? undefined,
+    kind: i.kind ?? undefined,
+    post: i.post ?? undefined,
+    cover: i.cover ?? undefined,
     photos: i.photos || [],
     videos: i.videos || [],
   }));

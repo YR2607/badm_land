@@ -186,25 +186,26 @@
   },
   "gallery": {
     "title": "Галерея",
-    "subtitle": "Фотографии нашего клуба, тренеров, тренировок и турниров",
-    "sections": {
-      "hall": "Фото",
-      "tournaments": "Турниры и сборы"
-    },
+    "subtitle": "Альбомы с турниров, поездок и сборов клуба Altius",
     "other": "Другое",
     "noMaterials": "Материалы пока недоступны",
     "cmsNotConfigured": "Содержимое галереи скоро будет доступно",
-    "searchTournament": "Поиск турниров...",
-    "allYears": "Все годы",
-    "reset": "Сбросить фильтры",
-    "photo": "Фото",
-    "video": "Видео",
     "photosComingSoon": "Фото скоро появятся",
-    "videosComingSoon": "Видео скоро появятся",
-    "showMore": "Показать больше",
-    "close": "Закрыть",
-    "prev": "Назад",
-    "next": "Вперёд"
+    "searchTournament": "Найти альбом",
+    "nothingFound": "Ничего не нашлось. Попробуйте другое название или фильтр.",
+    "readStory": "Читать новость",
+    "nextAlbum": "Следующий альбом",
+    "openAlbum": "Открыть альбом",
+    "kinds": {
+      "all": "Все альбомы",
+      "home": "Турниры в Молдове",
+      "abroad": "Поездки за границу",
+      "camp": "Сборы и тренировки"
+    },
+    "photos_one": "{{count}} фото",
+    "photos_few": "{{count}} фото",
+    "photos_many": "{{count}} фото",
+    "photos_other": "{{count}} фото"
   },
   "news": {
     "hero": {
