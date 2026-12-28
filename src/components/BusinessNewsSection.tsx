@@ -57,7 +57,7 @@ const BusinessNewsSection: FC = () => {
 
   return (
     <section id="business-news" className="py-12 md:py-16 bg-zenith-white overflow-hidden">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="club-wrap">
         <div className="mb-10 relative">
           <h2 className="type-title text-zenith-black relative z-10 break-words">
             {t('home.worldNews.title', 'Мировые новости')}

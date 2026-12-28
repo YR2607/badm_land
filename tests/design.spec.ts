@@ -36,3 +36,19 @@ test('News opens at the top, with its cover in view', async ({ page }) => {
   await page.waitForTimeout(1500);
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
+
+test('the header over inner pages is clean white, not a grey see-through', async ({ page }) => {
+  await page.goto('/ru/services');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('header').first()).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+});
+
+test('home sections share the same left edge', async ({ page }) => {
+  await page.goto('/ru');
+  const left = (await page.locator('.strip h2').first().boundingBox())!.x;
+  await page.locator('#business-news').scrollIntoViewIfNeeded();
+  for (const block of [page.locator('#business-news > div'), page.locator('footer > div').first()]) {
+    await expect(block).toBeAttached();
+    expect(Math.abs((await block.boundingBox())!.x - left)).toBeLessThanOrEqual(1);
+  }
+});

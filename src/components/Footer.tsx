@@ -40,7 +40,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="bg-zenith-white pt-12 pb-12">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="club-wrap">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
 
           {/* Main Brand Block */}
