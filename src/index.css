@@ -289,7 +289,8 @@ article.club-wrap>nav>* {margin:0;max-width:none;padding-inline:0}
 .post-text .prose ul li::before {content:"";position:absolute;left:0;top:.75em;width:12px;height:3px;background:#e0323c}
 .post-text .prose a {color:#b5121d;font-weight:650;text-decoration-thickness:1px;text-underline-offset:4px}
 .post-text .prose a:hover {text-decoration-thickness:2px}
-.post-rail {grid-column:2;grid-row:1;position:sticky;top:104px}
+.post-rail {grid-column:2;grid-row:1;align-self:stretch}
+.post-rail>div {position:sticky;top:104px}
 .post-rail .news-row:last-child {border-bottom:0}
 .post-photos {grid-column:1/-1;display:grid;gap:14px}
 .post-photo-row {display:flex;gap:14px}
@@ -363,7 +364,8 @@ a:hover>.news-card h3 {color:#c41420}
 @media(max-width:900px){
  .post-head,.post-body,.post-next,.news-card.lead {grid-template-columns:minmax(0,1fr)}
  .post-cover {border-radius:20px}
- .post-rail {grid-column:1;grid-row:auto;position:static}
+ .post-rail {grid-column:1;grid-row:auto}
+ .post-rail>div {position:static}
  .post-next>img {order:-1}
  .news-list {grid-template-columns:repeat(2,minmax(0,1fr))}
  /* Photos become a strip to swipe; the next one peeks in from the edge. */

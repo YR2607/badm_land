@@ -175,6 +175,25 @@ test('an article fills the site width while its lines stay readable', async ({ p
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
+test('«Read also» never slides over the photos while the page is scrolled', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/blog/toamna-2026');
+  await expect(page.locator('[data-read-more] a')).toHaveCount(3);
+  await expect(page.locator('[data-post-photos] img')).toHaveCount(2);
+  const overlap = await page.evaluate(async () => {
+    const photos = document.querySelector('[data-post-photos]')!, rail = [...document.querySelectorAll('[data-read-more] :is(h2, a)')];
+    let worst = -Infinity;
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 120) {
+      scrollTo({ top: y, behavior: 'instant' });
+      await new Promise(requestAnimationFrame);
+      const p = photos.getBoundingClientRect();
+      for (const el of rail) { const r = el.getBoundingClientRect(); worst = Math.max(worst, Math.min(r.bottom, p.bottom) - Math.max(r.top, p.top)); }
+    }
+    return worst;
+  });
+  expect(overlap).toBeLessThanOrEqual(0);
+});
+
 test('the end of a news item leads to the next one, and the last back to the newest', async ({ page }) => {
   await mockCms(page);
   await page.goto('/ru/blog/toamna-2026');

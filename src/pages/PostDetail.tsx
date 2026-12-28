@@ -131,8 +131,11 @@ const PostDetail: React.FC = () => {
           {post.photos?.length > 0 && <PostPhotos key={slug} photos={post.photos} title={post.title} />}
           {more.length > 0 && (
             <aside data-read-more className="post-rail">
-              <h2 className="type-card font-bold">{t('news.readNext')}</h2>
-              {more.map((p) => <PostLink key={p.slug} post={p} lang={i18n.language} />)}
+              {/* The column ends with the text, so the sticky part stops before the photos. */}
+              <div>
+                <h2 className="type-card font-bold">{t('news.readNext')}</h2>
+                {more.map((p) => <PostLink key={p.slug} post={p} lang={i18n.language} />)}
+              </div>
             </aside>
           )}
         </div>
