@@ -5,7 +5,8 @@ import Hero from '../components/Hero';
 import BusinessNewsSection from '../components/BusinessNewsSection';
 import ServicesSection from '../components/ServicesSection';
 import ClubOverview from '../components/ClubOverview';
-import SocialMediaHubLive from '../components/SocialMediaHubLive';
+import ClubSocial from '../components/ClubSocial';
+import FirstVisit from '../components/FirstVisit';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
 import { fetchHomePage, CmsHomePage } from '../lib/cms';
@@ -27,11 +28,11 @@ const Home: FC = () => {
         image="https://altius.md/og-home.jpg"
       />
       <JsonLd data={organizationSchema()} />
-      <Hero/>
+      <Hero/><FirstVisit/>
       <ServicesSection cmsData={cmsData?.servicesSection}/>
       <ClubOverview/><ClubUpdates home={cmsData}/>
       <BusinessNewsSection/>
-      <SocialMediaHubLive/>
+      <ClubSocial/>
     </div>
 };
 export default Home;

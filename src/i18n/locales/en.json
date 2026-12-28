@@ -114,15 +114,13 @@
       "development": "Club Development"
     },
     "roadmap": {
-      "title": "Development Plans",
-      "subtitle": "Our goals for the coming years",
-      "emptySection": "Roadmap section is not filled in CMS",
-      "scrollHint": "Scroll to explore our journey",
-      "swipeHint": "Swipe to navigate",
       "done": "Done",
       "inProgress": "In Progress",
-      "planned": "Planned",
-      "planLabel": "Plan"
+      "planned": "Planned"
+    },
+    "plans": {
+      "title": "Plans until 2030",
+      "byYear": "Plan by year"
     }
   },
   "contact": {
@@ -287,21 +285,8 @@
     }
   },
   "socialHub": {
-    "badge": "We're on social media",
-    "title": "Live: Altius on Social Media",
-    "subtitle": "Follow our training sessions, tournaments and club news",
-    "tiktokTitle": "Badminton Moldova",
-    "youtubeTitle": "Badminton 4 Life",
-    "facebookTitle": "Altius Badminton Club",
-    "facebookSubtitle": "News & Community",
-    "subscribe": "SUBSCRIBE",
-    "loadingFeed": "Loading Feed",
-    "loadingPosts": "Loading Posts",
-    "noContent": "No Content Found",
-    "tiktokLabel": "TikTok",
-    "facebookLabel": "Facebook",
-    "close": "Close",
-    "youtubeViewAll": "All videos"
+    "title": "Altius on social media",
+    "close": "Close"
   },
   "breadcrumbs": {
     "navigation": "Breadcrumb navigation",

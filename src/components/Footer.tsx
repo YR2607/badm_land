@@ -1,15 +1,11 @@
 import {tel,useClub} from '../lib/club';
 import React, { useEffect, useState } from 'react';
 import LocalizedLink from './LocalizedLink';
-import { MapPin, Phone, Clock, Facebook, Youtube } from 'lucide-react';
+import { MapPin, Phone, Clock } from 'lucide-react';
+import { socialProfiles } from '../lib/social';
 import { useTranslation } from 'react-i18next';
 import { fetchContactInfo, fetchFooter, isCmsEnabled, type CmsContactInfo } from '../lib/cms';
 
-const DEFAULT_SOCIAL = {
-  facebook: 'https://www.facebook.com/profile.php?id=61562124174747',
-  youtube: 'https://www.youtube.com/@Badminton_4Life',
-  tiktok: 'https://www.tiktok.com/@badmintonmoldova',
-};
 
 const Footer: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -29,14 +25,9 @@ const Footer: React.FC = () => {
   const brandName = footerCms?.brandName || 'Altius';
   const logoUrl = footerCms?.logo || '/altLGOO.jpg';
   const description = footerCms?.description || t('footer.description');
-  const social = footerCms?.socialMedia || {};
   const c=useClub();
 
-  const socialLinks = [
-    { icon: <Facebook size={24} />, href: social.facebook || DEFAULT_SOCIAL.facebook, label: 'Facebook', color: 'hover:bg-[#1877F2]' },
-    { icon: <Youtube size={24} />, href: social.youtube || DEFAULT_SOCIAL.youtube, label: 'YouTube', color: 'hover:bg-[#FF0000]' },
-    { icon: <div className="w-6 h-6"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 2h2.4c.2 1.4 1 2.7 2.2 3.6a7 7 0 0 0 2.5 1v2.3a9.2 9.2 0 0 1-4.7-1.5v6.5c0 3-2.4 5.5-5.5 5.5S5.3 17 5.3 14c0-3 2.4-5.4 5.4-5.4c.3 0 .6 0 .9.1v2.5a3 3 0 1 0 2.3 2.9V2z" /></svg></div>, href: social.tiktok || DEFAULT_SOCIAL.tiktok, label: 'TikTok', color: 'hover:bg-black hover:ring-1 hover:ring-white/50' }
-  ].filter(s => s.href);
+  const socialLinks = socialProfiles(footerCms?.socialMedia);
 
   return (
     <footer className="bg-zenith-white pt-12 pb-12">
@@ -61,17 +52,17 @@ const Footer: React.FC = () => {
               </p>
             </div>
 
-            <div className="relative z-10 flex flex-wrap gap-4">
-              {socialLinks.map((social, i) => (
+            <div className="relative z-10 flex flex-wrap gap-3">
+              {socialLinks.map((social) => (
                 <a
-                  key={i}
+                  key={social.id}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className={`w-16 h-16 bg-white/5 backdrop-blur-md rounded-2xl flex items-center justify-center transition-all duration-300 ${social.color} hover:scale-110`}
+                  className="w-12 h-12 sm:w-14 sm:h-14 bg-white/5 rounded-2xl flex items-center justify-center transition-colors hover:bg-zenith-crimson"
                 >
-                  {social.icon}
+                  {social.icon(24)}
                 </a>
               ))}
             </div>
