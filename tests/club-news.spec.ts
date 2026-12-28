@@ -109,3 +109,14 @@ test('tournament cards and thumbnails load small photos', async ({ page }) => {
   await expect.poll(() => seen.length).toBeGreaterThan(0);
   expect(seen.filter((u) => u.includes('w=1600'))).toEqual([]);
 });
+
+test('the photo count of an album does not cover its poster', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/gallery');
+  const card = page.getByRole('button', { name: /Toamna 2026/ });
+  await card.scrollIntoViewIfNeeded();
+  const cover = (await card.locator('[data-album-cover]').boundingBox())!;
+  const count = (await card.locator('[data-album-count]').boundingBox())!;
+  expect(count.y).toBeGreaterThanOrEqual(cover.y + cover.height);
+  await expect(card.locator('[data-album-count]')).toHaveText('2');
+});

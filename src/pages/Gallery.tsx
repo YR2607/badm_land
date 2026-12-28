@@ -358,9 +358,9 @@ const Gallery: FC = () => {
                                 onClick={() => openOverlay(cat.id)}
                               >
                                 {/* Cover image */}
-                                <div className="aspect-[4/3] overflow-hidden bg-gray-50 relative">
+                                <div data-album-cover className="aspect-[4/3] overflow-hidden bg-gray-50 relative">
                                   {cat.cover ? (
-                                    <img src={sized(cat.cover, 640)} loading="lazy" alt={cat.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                    <img src={sized(cat.cover, 800)} loading="lazy" alt={cat.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                                   ) : preview.length > 0 ? (
                                     <div className="grid grid-cols-3 gap-0.5 h-full">
                                       {preview.map((src: string, i: number) => (
@@ -372,8 +372,6 @@ const Gallery: FC = () => {
                                       <Trophy className="w-12 h-12 text-white/20" />
                                     </div>
                                   )}
-                                  <div className="absolute inset-0 bg-gradient-to-t from-zenith-black/70 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
-
                                   {/* Year badge */}
                                   {cat.year && (
                                     <div className="absolute top-4 left-4">
@@ -382,20 +380,6 @@ const Gallery: FC = () => {
                                       </span>
                                     </div>
                                   )}
-
-                                  {/* Count badges */}
-                                  <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-xs font-semibold text-white">
-                                      <ImageIcon className="w-3 h-3" />
-                                      {cat.photos?.length || 0}
-                                    </span>
-                                    {cat.videos?.length > 0 && (
-                                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-xs font-semibold text-white">
-                                        <VideoIcon className="w-3 h-3" />
-                                        {cat.videos?.length || 0}
-                                      </span>
-                                    )}
-                                  </div>
                                 </div>
 
                                 {/* Card content */}
@@ -403,8 +387,20 @@ const Gallery: FC = () => {
                                   <h3 className="text-xl text-zenith-black group-hover:text-zenith-crimson transition-colors mb-3 leading-tight break-words">
                                     {cat.name}
                                   </h3>
+                                  <div className="flex items-center gap-4 text-sm font-semibold text-gray-600">
+                                    <span data-album-count className="inline-flex items-center gap-1.5">
+                                      <ImageIcon className="w-4 h-4" />
+                                      {cat.photos?.length || 0}
+                                    </span>
+                                    {cat.videos?.length > 0 && (
+                                      <span className="inline-flex items-center gap-1.5">
+                                        <VideoIcon className="w-4 h-4" />
+                                        {cat.videos.length}
+                                      </span>
+                                    )}
+                                  </div>
                                   {cat.tags && cat.tags.length > 0 && (
-                                    <div className="flex flex-wrap gap-2">
+                                    <div className="flex flex-wrap gap-2 mt-3">
                                       {cat.tags.slice(0, 3).map((tag: string) => (
                                         <span key={tag} className="px-2.5 py-1 bg-gray-50 text-gray-600 text-xs font-semibold rounded-lg">
                                           {tag}

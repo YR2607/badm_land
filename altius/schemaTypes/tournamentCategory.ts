@@ -9,6 +9,7 @@ export default defineType({
     defineField({name: 'name', title: 'Название', type: 'string', validation: (r) => r.required()}),
     defineField({name: 'slug', title: 'Slug', type: 'slug', options: {source: 'name', maxLength: 96}, validation: (r) => r.required()}),
     defineField({name: 'year', title: 'Год', type: 'number', description: 'Например, 2024'}),
+    defineField({name: 'date', title: 'Дата начала', type: 'date', description: 'Нужна для порядка: новые альбомы стоят первыми. Если точный день неизвестен, укажите примерный'}),
     defineField({name: 'tags', title: 'Теги', type: 'array', of: [{type: 'string'}], description: 'Ключевые слова для фильтра'}),
     defineField({name: 'featured', title: 'Избранное', type: 'boolean'}),
     defineField({name: 'cover', title: 'Обложка', type: 'image', options: {hotspot: true}, description: 'Если не указана — возьмётся первое фото'}),

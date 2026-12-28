@@ -196,7 +196,7 @@ export type TournamentCategoryCms = {
 
 export async function fetchTournamentCategories(): Promise<TournamentCategoryCms[]> {
   if (!isCmsEnabled) return [];
-  const query = groq`*[_type == "tournamentCategory"] | order(coalesce(year, 0) desc, _createdAt desc){
+  const query = groq`*[_type == "tournamentCategory"] | order(coalesce(year, 0) desc, coalesce(date, "") desc, _createdAt desc){
     "id": slug.current,
     name,
     year,
