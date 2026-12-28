@@ -1,5 +1,5 @@
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { Globe, Pin, Search, Filter, Newspaper, BookOpen, CalendarDays } from 'lucide-react';
+import { Globe, Pin, Trophy, Search, Filter, Newspaper, BookOpen, CalendarDays } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { fetchClubEmbeds, fetchPosts, sized, type ClubPost } from '../lib/cms';
 import LocalizedLink from '../components/LocalizedLink';
@@ -45,6 +45,7 @@ const Blog: FC = () => {
       'world-news': 'world',
       'club-news': 'news',
       'articles': 'article',
+      'results': 'results',
       'event-news': 'event',
       'all-news': 'all',
     };
@@ -113,6 +114,7 @@ const Blog: FC = () => {
     { value: 'all', label: t('news.categories.all'), icon: <Filter className="w-4 h-4" /> },
     { value: 'news', label: t('news.categories.club'), icon: <Newspaper className="w-4 h-4" /> },
     { value: 'article', label: t('news.categories.article'), icon: <BookOpen className="w-4 h-4" /> },
+    { value: 'results', label: t('news.results.filter'), icon: <Trophy className="w-4 h-4" /> },
     { value: 'event', label: t('news.categories.events'), icon: <CalendarDays className="w-4 h-4" /> },
     { value: 'world', label: t('news.categories.world'), icon: <Globe className="w-4 h-4" /> },
   ];
@@ -168,6 +170,7 @@ const Blog: FC = () => {
       category: (['event', 'article'].includes(p.category) ? p.category : 'news') as 'news' | 'event' | 'article',
       author: undefined,
       featured: p.pinned === true,
+      results: p.hasResults === true,
       _external: false,
       _href: `/blog/${p.slug}`,
     }))
@@ -188,7 +191,7 @@ const Blog: FC = () => {
         return db - da;
       })
     return list.filter(n => {
-      const matchesCategory = selectedCategory === 'all' || n.category === selectedCategory
+      const matchesCategory = selectedCategory === 'all' || n.category === selectedCategory || (selectedCategory === 'results' && (n as any).results)
       const inTitle = (n.title || '').toLowerCase().includes(searchTerm.toLowerCase())
       const inExcerpt = (n.excerpt || '').toLowerCase().includes(searchTerm.toLowerCase())
       return matchesCategory && (inTitle || inExcerpt)
@@ -300,6 +303,7 @@ const Blog: FC = () => {
           <div className="sr-only" id="world-news" />
           <div className="sr-only" id="club-news" />
           <div className="sr-only" id="articles" />
+          <div className="sr-only" id="results" />
           <div className="sr-only" id="event-news" />
           {loading && merged.length === 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -333,6 +337,7 @@ const Blog: FC = () => {
                         {lead && news.featured && <span className="pinned"><Pin size={16} aria-hidden />{t('news.pinned')}</span>}
                         <span className="news-kind">{getCategoryLabel((news as any).category)}</span>
                         <time dateTime={(news as any).date}>{formatDate((news as any).date)}</time>
+                        {(news as any).results && <span className="news-results"><Trophy size={15} aria-hidden />{t('news.results.title')}</span>}
                       </p>
                       <h3>{news.title}</h3>
                       {(news as any).excerpt && <p className="line-clamp-3">{(news as any).excerpt}</p>}

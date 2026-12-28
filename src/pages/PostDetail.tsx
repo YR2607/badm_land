@@ -7,6 +7,7 @@ import { PortableText } from '@portabletext/react';
 import Booking from '../components/Booking';
 import { PostLink, useClubPosts } from '../components/ClubNews';
 import PostPhotos, { ratio } from '../components/PostPhotos';
+import PostResults, { shortTitle } from '../components/PostResults';
 import Breadcrumbs from '../components/Breadcrumbs';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
@@ -78,7 +79,7 @@ const PostDetail: React.FC = () => {
   return (
     <div className="min-h-screen bg-zenith-white">
       <SEO
-        title={post.seoTitle || post.title}
+        title={post.seoTitle || (post.results?.length ? t('news.results.seoTitle', { name: shortTitle(post.title) }) : post.title)}
         description={post.seoDescription || post.excerpt || ''}
         image={toAbsoluteUrl(post.image) || 'https://altius.md/og-post.jpg'}
         type="article"
@@ -128,6 +129,7 @@ const PostDetail: React.FC = () => {
             <div className="prose max-w-none">{post.content && <PortableText value={post.content} />}</div>
             <div className="mt-10"><Booking /></div>
           </div>
+          {post.results?.length > 0 && <PostResults key={`results-${slug}`} results={post.results} url={post.resultsUrl} others={all.filter((p) => p.hasResults && p.slug !== slug)} />}
           {post.photos?.length > 0 && <PostPhotos key={slug} photos={post.photos} title={post.title} />}
           {more.length > 0 && (
             <aside data-read-more className="post-rail">

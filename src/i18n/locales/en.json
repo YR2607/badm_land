@@ -234,7 +234,32 @@
     "openPhoto": "Open photo {{number}}",
     "closePhoto": "Close photo",
     "prevPhoto": "Previous photo",
-    "nextPhoto": "Next photo"
+    "nextPhoto": "Next photo",
+    "results": {
+      "title": "Results",
+      "filter": "Tournament results",
+      "official": "Official results",
+      "category": "Category",
+      "adults": "Seniors",
+      "place": "place",
+      "others": "Results of other tournaments",
+      "open": "A range instead of a place, such as “1–2”, means the official page does not show how the last matches ended.",
+      "events": {
+        "MS": "Men’s singles",
+        "WS": "Women’s singles",
+        "MD": "Men’s doubles",
+        "WD": "Women’s doubles",
+        "XD": "Mixed doubles"
+      },
+      "juniors": {
+        "MS": "Boys’ singles",
+        "WS": "Girls’ singles",
+        "MD": "Boys’ doubles",
+        "WD": "Girls’ doubles",
+        "XD": "Mixed doubles"
+      },
+      "seoTitle": "{{name}}: results"
+    }
   },
   "footer": {
     "description": "Professional badminton club in Chisinau",

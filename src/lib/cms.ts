@@ -179,6 +179,8 @@ export type TournamentCategoryCms = {
   kind?: 'home' | 'abroad' | 'camp';
   /** Slug of the news story about the event. */
   post?: string;
+  /** That story has a table of winners. */
+  hasResults?: boolean;
   cover?: string;
 };
 
@@ -190,6 +192,7 @@ export async function fetchTournamentCategories(): Promise<TournamentCategoryCms
     year,
     kind,
     "post": post->slug.current,
+    "hasResults": count(post->results) > 0,
     "cover": coalesce(cover.asset->url, photos[0].asset->url),
     "photos": photos[].asset->url,
     "videos": videos[].asset->url
@@ -201,13 +204,17 @@ export async function fetchTournamentCategories(): Promise<TournamentCategoryCms
     year: i.year ?? undefined,
     kind: i.kind ?? undefined,
     post: i.post ?? undefined,
+    hasResults: i.hasResults === true,
     cover: i.cover ?? undefined,
     photos: i.photos || [],
     videos: i.videos || [],
   }));
 }
 
-export type ClubPost = { slug: string; title: string; excerpt?: string; date: string; image?: string; category: string; pinned?: boolean };
+export type ClubPost = { slug: string; title: string; excerpt?: string; date: string; image?: string; category: string; pinned?: boolean; hasResults?: boolean };
+
+/** One event of a tournament: "MS" in category "OPEN". A place may be open, like "1–2". */
+export type ResultEvent = { category: string; event: string; places: { place: string; names: string }[] };
 
 // Russian is the base field; the other languages fall back to it.
 const postText = (field: string) =>
@@ -223,7 +230,8 @@ export async function fetchPosts(lang: string = 'ru'): Promise<ClubPost[]> {
       date,
       "image": image.asset->url,
       "category": coalesce(category->slug.current, "news"),
-      "pinned": featured == true
+      "pinned": featured == true,
+      "hasResults": count(results) > 0
     }`,
     { lang },
   );
@@ -253,6 +261,8 @@ export async function fetchPostBySlug(slug: string, lang: string = 'ru'): Promis
         ${postText('excerpt')},
         ${postText('content')},
         "photos": photos[].asset->url,
+        "results": results[]{ category, event, "places": places[]{ place, names } },
+        resultsUrl,
         date,
         featured,
         "image": image.asset->url,

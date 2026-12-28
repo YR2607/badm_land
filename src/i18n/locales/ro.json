@@ -235,7 +235,32 @@
     "openPhoto": "Deschide fotografia {{number}}",
     "closePhoto": "Închide fotografia",
     "prevPhoto": "Fotografia anterioară",
-    "nextPhoto": "Fotografia următoare"
+    "nextPhoto": "Fotografia următoare",
+    "results": {
+      "title": "Rezultate",
+      "filter": "Rezultatele turneelor",
+      "official": "Rezultate oficiale",
+      "category": "Categoria",
+      "adults": "Seniori",
+      "place": "locul",
+      "others": "Rezultatele altor turnee",
+      "open": "Un interval în loc de loc, de exemplu „1–2”, înseamnă că pagina oficială nu arată rezultatul ultimelor meciuri.",
+      "events": {
+        "MS": "Simplu masculin",
+        "WS": "Simplu feminin",
+        "MD": "Dublu masculin",
+        "WD": "Dublu feminin",
+        "XD": "Dublu mixt"
+      },
+      "juniors": {
+        "MS": "Simplu băieți",
+        "WS": "Simplu fete",
+        "MD": "Dublu băieți",
+        "WD": "Dublu fete",
+        "XD": "Dublu mixt"
+      },
+      "seoTitle": "{{name}}: rezultate"
+    }
   },
   "footer": {
     "description": "Club profesional de badminton în Chișinău",

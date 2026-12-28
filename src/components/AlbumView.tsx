@@ -21,7 +21,7 @@ export default function AlbumView({album,next}:{album:TournamentCategoryCms;next
   <p className="post-meta">{album.kind&&<span className="album-kind" data-kind={album.kind}>{t(`gallery.kinds.${album.kind}`)}</span>}{count>0&&<span>{t('gallery.photos',{count})}</span>}</p>
   <h1>{album.name}</h1>
  </div>
- {album.post&&<LocalizedLink className="action" to={`/blog/${album.post}`}>{t('gallery.readStory')}<ArrowRight size={18} aria-hidden/></LocalizedLink>}
+ {album.post&&<div className="album-links">{album.hasResults&&<LocalizedLink className="action secondary" to={`/blog/${album.post}#results`}>{t('news.results.title')}</LocalizedLink>}<LocalizedLink className="action" to={`/blog/${album.post}`}>{t('gallery.readStory')}<ArrowRight size={18} aria-hidden/></LocalizedLink></div>}
  </header>
  {album.photos.length>0?<div className="album-photos"><PostPhotos key={album.id} photos={album.photos} title={album.name}/></div>:!album.videos.length&&<p className="text-lg text-gray-600">{t('gallery.photosComingSoon')}</p>}
  {album.videos.length>0&&<div className="album-videos">{album.videos.map(src=><video key={src} src={src} controls preload="metadata"/>)}</div>}
