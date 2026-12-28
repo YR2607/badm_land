@@ -122,7 +122,7 @@ async function fetchPosts(): Promise<PublicNewsItem[]> {
       category: asString(p.category) || 'news',
       author: asString(p.author) || undefined,
       featured: p.featured === true,
-      originalUrl: `${BASE_URL}/ro/blog/${slug}`,
+      originalUrl: `${BASE_URL}/ru/blog/${slug}`,
       slug,
       language: 'ru',
     })

@@ -1,7 +1,8 @@
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { Globe, Search, Filter, ArrowRight } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-import { fetchClubEmbeds } from '../lib/cms';
+import { fetchClubEmbeds, fetchPosts, sized, type ClubPost } from '../lib/cms';
+import LocalizedLink from '../components/LocalizedLink';
 import { proxied } from '../utils/blockFacebookImages';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
@@ -32,6 +33,7 @@ const Blog: FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [bwf, setBwf] = useState<BwfItem[] | null>(null);
   const [embeds, setEmbeds] = useState<any[]>([]);
+  const [posts, setPosts] = useState<ClubPost[]>([]);
   // FB feeds disabled for clean slate
 
   // We now include manual embeds from CMS
@@ -63,9 +65,10 @@ const Blog: FC = () => {
     let alive = true;
     const load = async () => {
       try {
-        const [r1, cmsList] = await Promise.all([
+        const [r1, cmsList, postList] = await Promise.all([
           fetch('/data/bwf_news.json?t=' + Date.now(), { cache: 'no-store' }),
           fetchClubEmbeds().catch(() => [] as any[]),
+          fetchPosts(i18n.language).catch(() => [] as ClubPost[]),
         ]);
         if (r1.ok) {
           const j = await r1.json();
@@ -75,6 +78,7 @@ const Blog: FC = () => {
           if (alive) setBwf([]);
         }
         if (alive) setEmbeds(Array.isArray(cmsList) ? cmsList : []);
+        if (alive) setPosts(postList);
       } catch {
         if (alive) {
           setBwf([]);
@@ -100,7 +104,7 @@ const Blog: FC = () => {
       clearInterval(interval);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, []);
+  }, [i18n.language]);
 
   // No manual embeds: we rely only on automated FB/BWF feeds
 
@@ -153,8 +157,20 @@ const Blog: FC = () => {
         _href: isIframe ? external : raw,
       }
     })
-    return [...world, ...fromCms]
-  }, [bwf, embeds])
+    const own = posts.map((p) => ({
+      id: `post-${p.slug}`,
+      title: p.title,
+      excerpt: p.excerpt || '',
+      image: p.image && sized(p.image, 800),
+      date: p.date,
+      category: (p.category === 'event' ? 'event' : 'news') as 'news' | 'event',
+      author: undefined,
+      featured: false,
+      _external: false,
+      _href: `/blog/${p.slug}`,
+    }))
+    return [...world, ...fromCms, ...own]
+  }, [bwf, embeds, posts])
 
   const filteredNews = useMemo(() => {
     const list = merged
@@ -360,7 +376,7 @@ const Blog: FC = () => {
                 return isExternal ? (
                   <a key={(news as any).id || index} href={href} target="_blank" rel="noreferrer" className="block h-full">{Card}</a>
                 ) : (
-                  <div key={(news as any).id || index} className="h-full">{Card}</div>
+                  <LocalizedLink key={(news as any).id || index} to={href} className="block h-full">{Card}</LocalizedLink>
                 )
               })}
             </div>

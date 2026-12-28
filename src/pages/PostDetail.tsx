@@ -9,7 +9,7 @@ import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
 import { articleSchema, canonicalUrl } from '../lib/seo';
 import { proxied } from '../utils/blockFacebookImages';
-import { isCmsEnabled, fetchPostBySlug } from '../lib/cms';
+import { isCmsEnabled, fetchPostBySlug, sized } from '../lib/cms';
 
 const LOCALE_MAP: Record<string, string> = {
   ru: 'ru-RU',
@@ -34,7 +34,7 @@ const PostDetail: React.FC = () => {
       setError(null);
       if (!isCmsEnabled || !slug) { setLoading(false); return; }
       try {
-        const data = await fetchPostBySlug(slug);
+        const data = await fetchPostBySlug(slug, i18n.language);
         setPost(data || null);
       } catch {
         setError(t('common.error'));
@@ -44,7 +44,7 @@ const PostDetail: React.FC = () => {
       }
     };
     load();
-  }, [slug, t]);
+  }, [slug, t, i18n.language]);
 
   if (loading) return <div className="min-h-screen bg-zenith-white flex items-center justify-center font-semibold text-zenith-black/20">{t('common.loading')}</div>;
 
@@ -85,7 +85,7 @@ const PostDetail: React.FC = () => {
         author: post.author || 'Altius Badminton Club',
         language: i18n.language,
       })} />
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 relative z-20">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 relative z-20">
         <Breadcrumbs
           items={[
             { label: t('navigation.home'), path: '/' },
@@ -95,7 +95,7 @@ const PostDetail: React.FC = () => {
         />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 py-16">
+      <div className="max-w-4xl mx-auto px-4 pt-10 pb-16">
         <LocalizedLink
           to="/blog"
           className="inline-flex items-center gap-2 group text-zenith-black font-semibold text-sm mb-12 hover:text-zenith-crimson transition-colors"
@@ -114,7 +114,8 @@ const PostDetail: React.FC = () => {
 
         {post.image && (
           <div
-            className="w-full aspect-[21/9] rounded-[3rem] overflow-hidden bg-gray-100 mb-16 relative shadow-2xl"
+            data-post-cover
+            className="max-w-4xl mx-auto aspect-[3/2] rounded-2xl overflow-hidden bg-gray-100 mb-12 relative"
           >
             <img
               src={proxied(post.image, 1200)}
@@ -127,7 +128,6 @@ const PostDetail: React.FC = () => {
                 if (fallback) fallback.style.display = 'block';
               }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
             <div className="fallback-bg w-full h-full bg-zenith-black flex items-center justify-center" style={{ display: 'none' }}>
               <Globe className="w-16 h-16 text-white/20" />
             </div>
@@ -158,6 +158,15 @@ const PostDetail: React.FC = () => {
             {post.excerpt && <p className="text-lg text-zenith-black leading-tight mb-12">{post.excerpt}</p>}
             {post.content && <PortableText value={post.content} />}
           </div>
+          {post.photos?.length > 0 && (
+            <div className="sm:columns-2 gap-4 mt-12" data-post-photos>
+              {post.photos.map((src: string) => (
+                <a key={src} href={src} target="_blank" rel="noreferrer" className="block mb-4 break-inside-avoid">
+                  <img src={sized(src, 800)} alt={post.title} loading="lazy" className="w-full h-auto rounded-2xl" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

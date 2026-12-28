@@ -88,7 +88,7 @@ function buildLlmsFull(gyms, posts) {
   if (posts.length) {
     sections.push('# Latest posts\n');
     for (const post of posts.slice(0, 20)) {
-      sections.push(`## ${post.title}\nURL: ${pageUrl('ro', `/blog/${post.slug}`)}\nPublished: ${post.date || 'unknown'}\nAuthor: ${post.author || 'Altius Badminton Club'}\n\n${post.seoDescription || post.excerpt || ''}\n`);
+      sections.push(`## ${localizedField(post, 'title', 'ro')}\nURL: ${pageUrl('ro', `/blog/${post.slug}`)}\nPublished: ${post.date || 'unknown'}\nAuthor: ${post.author || 'Altius Badminton Club'}\n\n${localizedField(post, 'excerpt', 'ro')}\n`);
     }
   }
 
