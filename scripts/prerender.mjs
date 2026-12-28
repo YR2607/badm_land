@@ -416,7 +416,7 @@ async function main() {
       writeRoute(lang, pagePath, generate(lang, pagePath, {
         gymLinks: gymLinksByLang[lang],
         gyms,
-        extraHtml: pagePath === '/blog' ? postLinks(posts.filter((post) => post.slug), lang) : '',
+        extraHtml: ['', '/blog'].includes(pagePath) ? postLinks(posts.filter((post) => post.slug).slice(0, pagePath ? undefined : 8), lang) : '',
       }));
       count++;
     }

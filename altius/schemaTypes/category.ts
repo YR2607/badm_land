@@ -4,7 +4,7 @@ export default defineType({
   name: 'category',
   title: 'Категория',
   type: 'document',
-  description: 'Категория новостей (news/world/event)',
+  description: 'Категория новостей (slug: news — новости, article — статьи, event — события)',
   fields: [
     defineField({ name: 'title', title: 'Название', type: 'string', validation: r => r.required() }),
     defineField({ name: 'slug', title: 'Slug', type: 'slug', options: { source: 'title', maxLength: 64 }, validation: r => r.required() }),

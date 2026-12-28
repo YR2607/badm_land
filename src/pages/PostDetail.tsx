@@ -4,6 +4,8 @@ import { useParams } from 'react-router-dom';
 import LocalizedLink from '../components/LocalizedLink';
 import { useTranslation } from 'react-i18next';
 import { PortableText } from '@portabletext/react';
+import Booking from '../components/Booking';
+import { PostLink, useClubPosts } from '../components/ClubNews';
 import Breadcrumbs from '../components/Breadcrumbs';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
@@ -24,6 +26,7 @@ const toAbsoluteUrl = (url?: string): string | undefined =>
 const PostDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { t, i18n } = useTranslation();
+  const others = useClubPosts(i18n.language).filter((p) => p.slug !== slug);
   const [post, setPost] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +62,9 @@ const PostDetail: React.FC = () => {
     );
   }
 
+  // Same kind first: after a guide the reader gets guides, after a report other reports.
+  const kind = (category?: string) => category === 'article';
+  const more = [...others].sort((a, b) => Number(kind(b.category) === kind(post.category)) - Number(kind(a.category) === kind(post.category))).slice(0, 3);
   const locale = LOCALE_MAP[i18n.language] || 'ru-RU';
   const formattedDate = post.date
     ? new Date(post.date).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })
@@ -167,7 +173,14 @@ const PostDetail: React.FC = () => {
               ))}
             </div>
           )}
+          <div className="mt-12"><Booking /></div>
         </div>
+        {more.length > 0 && (
+          <section data-read-more className="mt-16 pt-10 border-t border-gray-200">
+            <h2 className="type-sub text-zenith-black mb-2">{t('news.readNext')}</h2>
+            {more.map((p) => <PostLink key={p.slug} post={p} lang={i18n.language} />)}
+          </section>
+        )}
       </div>
     </div>
   );

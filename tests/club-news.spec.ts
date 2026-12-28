@@ -9,13 +9,19 @@ const post = (lang: string) => ({
   content: [{ _type: 'block', _key: 'k', style: 'normal', children: [{ _type: 'span', _key: 's', text: `body-${lang}`, marks: [] }], markDefs: [] }],
 });
 
+const list = (lang: string) => [
+  { ...post(lang), slug: 'guide', category: 'article', title: `guide-${lang}`, date: '2026-10-01T10:00:00Z' },
+  post(lang),
+  ...['a', 'b', 'c', 'd', 'e'].map((s, i) => ({ ...post(lang), slug: `old-${s}`, title: `old-${s}`, date: `2025-0${i + 1}-10T10:00:00Z` })),
+];
+
 /** Answers the CMS queries about posts and tournaments; the rest goes to the real CMS. */
 async function mockCms(page: Page, seen: string[] = []) {
   await page.route('https://cdn.sanity.io/images/x/**', (r) => { seen.push(r.request().url()); return r.fulfill({ body: png, contentType: 'image/png' }); });
   await page.route('**/data/query/**', async (r) => {
     const u = new URL(r.request().url()), q = u.searchParams.get('query') || '';
     const lang = JSON.parse(u.searchParams.get('$lang') || '"ru"');
-    if (/^\s*\*\[_type == "post"/.test(q)) return r.fulfill({ json: { result: q.includes('$slug') ? post(lang) : [post(lang)] } });
+    if (/^\s*\*\[_type == "post"/.test(q)) return r.fulfill({ json: { result: q.includes('$slug') ? post(lang) : list(lang) } });
     if (q.includes('"tournamentCategory"')) return r.fulfill({ json: { result: [{ id: 't', name: 'Toamna 2026', year: 2026, cover: img('d'), photos: [img('d'), img('e')], videos: null }] } });
     return r.fallback();
   });
@@ -52,6 +58,46 @@ test('the breadcrumbs of an article are not hidden under the header', async ({ p
   const crumbs = (await page.locator('main nav').first().boundingBox())!;
   const header = (await page.locator('header').first().boundingBox())!;
   expect(crumbs.y).toBeGreaterThanOrEqual(header.y + header.height);
+});
+
+test('club news come before world news, even when world news are newer', async ({ page }) => {
+  await mockCms(page);
+  await page.route('**/data/bwf_news.json*', (r) => r.fulfill({ json: { items: [{ title: 'World item', href: 'https://example.com/w', date: '2026-12-27T00:00:00Z' }] } }));
+  await page.goto('/ru/blog');
+  await expect(page.locator('article').filter({ hasText: 'Осенний турнир' })).toBeVisible();
+  await expect(page.locator('article').first()).toContainText('Осенний турнир');
+  await expect(page.locator('article').filter({ hasText: 'guide-ru' })).toBeVisible();
+  // World news keep their own tab.
+  await page.getByRole('button', { name: 'Мировые новости' }).click();
+  await expect(page.locator('article')).toHaveCount(1);
+  await expect(page.locator('article')).toContainText('World item');
+});
+
+test('articles have their own tab', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/blog');
+  await page.getByRole('button', { name: 'Статьи' }).click();
+  await expect(page.locator('article')).toHaveCount(1);
+  await expect(page.locator('article')).toContainText('guide-ru');
+});
+
+test('home shows club news and articles above the world news', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru');
+  const club = page.locator('[data-home-news]');
+  await club.scrollIntoViewIfNeeded();
+  await expect(club.locator('a[href="/ru/blog/toamna-2026"]')).toContainText('Осенний турнир');
+  await expect(club.locator('a[href="/ru/blog/guide"]')).toContainText('guide-ru');
+  const world = page.locator('#business-news');
+  expect((await club.boundingBox())!.y).toBeLessThan((await world.boundingBox())!.y);
+});
+
+test('an article suggests what to read next, without repeating itself', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/blog/toamna-2026');
+  const more = page.locator('[data-read-more] a');
+  await expect(more).toHaveCount(3);
+  await expect(page.locator('[data-read-more] a[href="/ru/blog/toamna-2026"]')).toHaveCount(0);
 });
 
 test('tournament cards and thumbnails load small photos', async ({ page }) => {

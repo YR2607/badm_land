@@ -218,7 +218,8 @@
       "all": "Toate",
       "world": "Știri mondiale",
       "club": "Știri club",
-      "events": "Evenimente"
+      "events": "Evenimente",
+      "article": "Articole"
     },
     "searchPlaceholder": "Căutare știri...",
     "readMore": "Citește mai mult",
@@ -226,7 +227,8 @@
     "author": "Autor",
     "publishedOn": "Data publicării",
     "postNotFound": "Articolul nu a fost găsit",
-    "backToList": "Înapoi la știri"
+    "backToList": "Înapoi la știri",
+    "readNext": "Citește și"
   },
   "footer": {
     "description": "Club profesional de badminton în Chișinău",
@@ -282,6 +284,11 @@
       "viewAll": "Vezi toate știrile",
       "tagWorld": "Lume",
       "decorative": "GLOBAL"
+    },
+    "clubNews": {
+      "title": "Știrile clubului",
+      "viewAll": "Toate știrile clubului",
+      "articles": "De citit"
     }
   },
   "socialHub": {

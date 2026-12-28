@@ -218,7 +218,8 @@
       "all": "All",
       "world": "World News",
       "club": "Club News",
-      "events": "Events"
+      "events": "Events",
+      "article": "Articles"
     },
     "searchPlaceholder": "Search news...",
     "readMore": "Read More",
@@ -226,7 +227,8 @@
     "postNotFound": "Post not found",
     "backToList": "Back to news",
     "author": "Author",
-    "publishedOn": "Published on"
+    "publishedOn": "Published on",
+    "readNext": "Read next"
   },
   "footer": {
     "description": "Professional badminton club in Chisinau",
@@ -282,6 +284,11 @@
       "viewAll": "View all news",
       "tagWorld": "World",
       "decorative": "GLOBAL"
+    },
+    "clubNews": {
+      "title": "Club news",
+      "viewAll": "All club news",
+      "articles": "Worth reading"
     }
   },
   "socialHub": {

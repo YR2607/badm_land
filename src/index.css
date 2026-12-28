@@ -255,6 +255,16 @@ header [aria-haspopup=listbox],header button[aria-expanded]:not([aria-controls])
 .strip {padding-block:clamp(38px,5vw,84px)}
 .strip h2 {margin-bottom:.8em}
 .club-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.news-split {display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,3vw,48px);margin-top:28px}
+.news-lead {display:block}
+.news-lead img {width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:22px;margin-bottom:18px}
+.news-lead h3 {font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.2;font-weight:750}
+.news-lead p {margin-top:10px;color:#505158;line-height:1.55}
+.news-row {display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid #15161917}
+.news-row img {width:132px;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.news-row h3 {font-size:1.08rem;line-height:1.3;font-weight:700}
+.news-lead time,.news-row time {display:block;font-size:.875rem;color:#5b5c63;margin-bottom:4px}
+.news-lead:hover h3,.news-row:hover h3 {color:#c41420}
 .sport-card,.sport-card>div,.gym-row {display:flex;flex-direction:column;align-items:start}
 .sport-card {border:1px solid #15161917;border-radius:22px;overflow:hidden;background:white}
 .sport-card>img {width:100%;aspect-ratio:2;object-fit:cover}
@@ -268,6 +278,8 @@ header [aria-haspopup=listbox],header button[aria-expanded]:not([aria-controls])
 .gym-row span {display:flex;gap:8px;font-weight:700}
 @media(max-width:900px){
  .club-grid{grid-template-columns:1fr}
+ .news-split{grid-template-columns:1fr}
+ .news-row,.news-row img{--w:104px}.news-row{grid-template-columns:var(--w) 1fr;gap:14px}.news-row img{width:var(--w)}
  .court-hero video{width:100%}
  .court-hero::before{background:linear-gradient(0deg,#111216 3%,#111216ba 52%,#11121636 78%,#111216a8)}
  .court-hero{align-items:end;padding:260px 0 48px;min-height:min(92svh,760px)}

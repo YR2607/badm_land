@@ -1,5 +1,5 @@
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { Globe, Search, Filter, ArrowRight } from 'lucide-react';
+import { Globe, Search, Filter, ArrowRight, Newspaper, BookOpen, CalendarDays } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { fetchClubEmbeds, fetchPosts, sized, type ClubPost } from '../lib/cms';
 import LocalizedLink from '../components/LocalizedLink';
@@ -44,6 +44,7 @@ const Blog: FC = () => {
     const map: Record<string, string> = {
       'world-news': 'world',
       'club-news': 'news',
+      'articles': 'article',
       'event-news': 'event',
       'all-news': 'all',
     };
@@ -110,9 +111,10 @@ const Blog: FC = () => {
 
   const categories = [
     { value: 'all', label: t('news.categories.all'), icon: <Filter className="w-4 h-4" /> },
+    { value: 'news', label: t('news.categories.club'), icon: <Newspaper className="w-4 h-4" /> },
+    { value: 'article', label: t('news.categories.article'), icon: <BookOpen className="w-4 h-4" /> },
+    { value: 'event', label: t('news.categories.events'), icon: <CalendarDays className="w-4 h-4" /> },
     { value: 'world', label: t('news.categories.world'), icon: <Globe className="w-4 h-4" /> },
-    { value: 'news', label: t('news.categories.club'), icon: <Filter className="w-4 h-4" /> },
-    { value: 'event', label: t('news.categories.events'), icon: <Filter className="w-4 h-4" /> },
   ];
 
   const merged = useMemo(() => {
@@ -163,7 +165,7 @@ const Blog: FC = () => {
       excerpt: p.excerpt || '',
       image: p.image && sized(p.image, 800),
       date: p.date,
-      category: (p.category === 'event' ? 'event' : 'news') as 'news' | 'event',
+      category: (['event', 'article'].includes(p.category) ? p.category : 'news') as 'news' | 'event' | 'article',
       author: undefined,
       featured: false,
       _external: false,
@@ -176,6 +178,9 @@ const Blog: FC = () => {
     const list = merged
       .slice()
       .sort((a: any, b: any) => {
+        // The club's own news come first, the world's after them.
+        const world = Number(a.category === 'world') - Number(b.category === 'world');
+        if (world) return world;
         const da = new Date(a?.date || 0).getTime();
         const db = new Date(b?.date || 0).getTime();
         return db - da;
@@ -219,6 +224,7 @@ const Blog: FC = () => {
   const getCategoryColor = (category: string) => {
     switch (category) {
       case 'news': return 'bg-primary-blue';
+      case 'article':
       case 'world': return 'bg-primary-orange';
       case 'event': return 'bg-primary-yellow';
       default: return 'bg-gray-500';
@@ -228,6 +234,7 @@ const Blog: FC = () => {
   const getCategoryLabel = (category: string) => {
     switch (category) {
       case 'news': return t('news.categories.club');
+      case 'article': return t('news.categories.article');
       case 'world': return t('news.categories.world');
       case 'event': return t('news.categories.events');
       default: return category;
@@ -300,6 +307,7 @@ const Blog: FC = () => {
           <div ref={listTopRef} className="sr-only" id="all-news" />
           <div className="sr-only" id="world-news" />
           <div className="sr-only" id="club-news" />
+          <div className="sr-only" id="articles" />
           <div className="sr-only" id="event-news" />
           {loading && merged.length === 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

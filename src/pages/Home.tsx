@@ -1,5 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import ClubNews from '../components/ClubNews';
 import ClubUpdates from "../components/ClubUpdates";
 import Hero from '../components/Hero';
 import BusinessNewsSection from '../components/BusinessNewsSection';
@@ -31,6 +32,7 @@ const Home: FC = () => {
       <Hero/><FirstVisit/>
       <ServicesSection cmsData={cmsData?.servicesSection}/>
       <ClubOverview/><ClubUpdates home={cmsData}/>
+      <ClubNews/>
       <BusinessNewsSection/>
       <ClubSocial/>
     </div>
