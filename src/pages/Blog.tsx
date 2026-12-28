@@ -177,6 +177,10 @@ const Blog: FC = () => {
     return [...world, ...fromCms, ...own]
   }, [bwf, embeds, posts])
 
+  // A filter that would show an empty page is not offered.
+  const shownCategories = categories.filter((c) => c.value === 'all' || c.value === selectedCategory
+    || merged.some((n: any) => n.category === c.value || (c.value === 'results' && n.results)))
+
   const filteredNews = useMemo(() => {
     const list = merged
       .slice()
@@ -281,7 +285,7 @@ const Blog: FC = () => {
               />
             </div>
             <div className="flex flex-wrap gap-2 lg:justify-end">
-              {categories.map((category) => (
+              {shownCategories.map((category) => (
                 <button
                   key={category.value}
                   onClick={() => setSelectedCategory(category.value)}

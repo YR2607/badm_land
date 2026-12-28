@@ -933,7 +933,7 @@ export async function fetchClubEmbeds(): Promise<any[]> {
   if (!isCmsEnabled) return [];
 
   try {
-    const query = groq`*[_type == "clubEmbed"] | order(publishedAt desc) {
+    const query = groq`*[_type == "clubEmbed" && hidden != true] | order(publishedAt desc) {
       title, 
       url, 
       description,

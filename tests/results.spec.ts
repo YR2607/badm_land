@@ -71,6 +71,15 @@ test('the news page can show only tournaments with results', async ({ page }) =>
   await expect(page.locator('a[href="/ru/blog/plain"]')).toBeVisible();
 });
 
+test('a filter with nothing behind it is not offered', async ({ page }) => {
+  await mock(page);
+  await page.route('**/data/query/**', (r) => (new URL(r.request().url()).searchParams.get('query') || '').includes('"clubEmbed"') ? r.fulfill({ json: { result: [] } }) : r.fallback());
+  await page.goto('/ru/blog');
+  await expect(page.locator('a[href="/ru/blog/plain"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Результаты турниров' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'События' })).toHaveCount(0);
+});
+
 test('an album links to the results only when there are some', async ({ page }) => {
   await mock(page);
   await page.goto('/ru/gallery?album=t');
