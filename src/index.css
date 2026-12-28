@@ -286,6 +286,37 @@ header [aria-haspopup=listbox],header button[aria-expanded]:not([aria-controls])
  .action{font-size:.9rem;padding:.85rem 1rem}
  header .action{font-size:.8rem;padding:.8rem .9rem}
 }
+/* First free session, right under the home cover */
+.first-visit {background:#c01520;color:white}
+.first-visit>div {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px clamp(24px,4vw,64px);padding-block:clamp(24px,2.4vw,36px)}
+.first-visit>div>h2 {font-weight:700;letter-spacing:-.02em}
+.first-visit>div>p {line-height:1.5;max-width:36em;text-wrap:balance}
+.first-visit [data-book] {background:white;color:#171717}
+.first-visit [data-book]:hover {background:#f1e9e9}
+/* Club photos and videos */
+.club-photos {display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(150px,17vw,250px));gap:14px}
+.club-photos img {width:100%;height:100%;object-fit:cover;border-radius:18px;background:#eee}
+.club-photos img:first-child {grid-row:span 2}
+.club-video {display:flex;flex-direction:column;gap:8px;text-align:left;line-height:1.35}
+.club-video-frame {position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#eee}
+.club-video-frame img {width:100%;height:100%;object-fit:cover}
+.club-video-frame svg {position:absolute;left:14px;bottom:14px;box-sizing:content-box;padding:11px;border-radius:50%;color:white;background:#cf1723}
+.video-dialog {margin:auto;width:min(94vw,1100px);aspect-ratio:16/9;max-width:none;border-radius:18px;overflow:hidden;background:black}
+.video-dialog::backdrop {background:#080910d9}
+.video-dialog iframe {width:100%;height:100%;border:0}
+.video-dialog button {position:absolute;top:10px;right:10px;padding:9px;border-radius:50%;background:#000b;color:white}
+/* About: people and plans */
+.bullets {display:grid;gap:12px;align-content:start;line-height:1.5}
+.bullets li {position:relative;padding-left:22px}
+.bullets li::before {content:"";position:absolute;left:0;top:.62em;width:10px;height:3px;background:#e0323c}
+.person {display:grid;grid-template-columns:clamp(110px,13vw,190px) minmax(0,1fr);gap:clamp(16px,2vw,30px);align-items:start}
+.person>img,.person>span {width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#e9e9ec}
+@media(max-width:900px){
+ .first-visit>div{grid-template-columns:1fr;justify-items:start}
+ .club-photos{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:10px}
+ .club-photos img{aspect-ratio:1}
+ .club-photos img:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:4/3}
+}
 @media(max-width:380px){header .action svg,header a>span{display:none}}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}

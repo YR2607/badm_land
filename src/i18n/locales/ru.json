@@ -55,15 +55,9 @@
   },
   "about": {
     "roadmap": {
-      "title": "План развития",
-      "subtitle": "Наши цели на ближайшие годы",
-      "scrollHint": "Прокрутите, чтобы изучить наш путь",
-      "swipeHint": "Свайпните для навигации",
       "done": "Выполнено",
       "inProgress": "В процессе",
-      "planned": "Запланировано",
-      "planLabel": "План",
-      "emptySection": "Информация появится позже"
+      "planned": "Запланировано"
     },
     "history": {
       "title": "Наша история",
@@ -123,6 +117,10 @@
         "badge": "Прогноз развития"
       },
       "closing": "Altius 2030 — это не просто клуб. Это движение, которое растит чемпионов, создаёт сообщество и формирует будущее бадминтона в стране."
+    },
+    "plans": {
+      "title": "Планы до 2030 года",
+      "byYear": "План по годам"
     }
   },
   "contact": {
@@ -287,21 +285,8 @@
     }
   },
   "socialHub": {
-    "badge": "Мы в соцсетях",
-    "title": "Live: Altius в соцсетях",
-    "subtitle": "Следите за нашими тренировками, турнирами и новостями клуба",
-    "tiktokTitle": "Badminton Moldova",
-    "youtubeTitle": "Badminton 4 Life",
-    "facebookTitle": "Altius Badminton Club",
-    "facebookSubtitle": "Новости и сообщество",
-    "subscribe": "ПОДПИСАТЬСЯ",
-    "loadingFeed": "Загрузка ленты",
-    "loadingPosts": "Загрузка постов",
-    "noContent": "Контент не найден",
-    "tiktokLabel": "TikTok",
-    "facebookLabel": "Facebook",
-    "close": "Закрыть",
-    "youtubeViewAll": "Все видео"
+    "title": "Altius в соцсетях",
+    "close": "Закрыть"
   },
   "breadcrumbs": {
     "navigation": "Навигационная цепочка",

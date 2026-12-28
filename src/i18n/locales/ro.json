@@ -114,15 +114,13 @@
       "emptySection": "Istoricul va fi adăugat în curând."
     },
     "roadmap": {
-      "title": "Foaia de Parcurs pentru Dezvoltare",
-      "subtitle": "Planurile și realizările noastre",
-      "emptySection": "Secțiunea planului nu este completată în CMS",
-      "scrollHint": "Derulează pentru a explora călătoria noastră",
-      "swipeHint": "Glisează pentru a naviga",
       "done": "Finalizat",
       "inProgress": "În Progres",
-      "planned": "Planificat",
-      "planLabel": "Plan"
+      "planned": "Planificat"
+    },
+    "plans": {
+      "title": "Planuri până în 2030",
+      "byYear": "Planul pe ani"
     }
   },
   "contact": {
@@ -287,21 +285,8 @@
     }
   },
   "socialHub": {
-    "badge": "Suntem pe rețelele sociale",
-    "title": "Live: Altius pe rețelele sociale",
-    "subtitle": "Urmăriți antrenamentele, turneele și știrile clubului nostru",
-    "tiktokTitle": "Badminton Moldova",
-    "youtubeTitle": "Badminton 4 Life",
-    "facebookTitle": "Altius Badminton Club",
-    "facebookSubtitle": "Știri și comunitate",
-    "subscribe": "ABONEAZĂ-TE",
-    "loadingFeed": "Se încarcă",
-    "loadingPosts": "Se încarcă postările",
-    "noContent": "Conținut indisponibil",
-    "tiktokLabel": "TikTok",
-    "facebookLabel": "Facebook",
-    "close": "Închide",
-    "youtubeViewAll": "Vezi toate videoclipurile"
+    "title": "Altius pe rețelele sociale",
+    "close": "Închide"
   },
   "breadcrumbs": {
     "navigation": "Navigare breadcrumbs",

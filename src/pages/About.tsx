@@ -1,12 +1,36 @@
 import { type FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Award, Users, MapPin, Clock, Trophy, ArrowRight, Star } from 'lucide-react';
-import { fetchAboutPage, CmsAboutPage, fetchAboutHero, type CmsHero, fetchAllFounders, fetchTrainers, fetchAboutTabs, fetchAboutStrategy, type CmsAboutStrategy, fetchAboutRoadmap, type CmsAboutRoadmap } from '../lib/cms';
+import { fetchAboutPage, CmsAboutPage, fetchAboutHero, type CmsHero, fetchAllFounders, fetchTrainers, sized, type CmsTrainer, fetchAboutStrategy, type CmsAboutStrategy, fetchAboutRoadmap, type CmsAboutRoadmap } from '../lib/cms';
 import { addCmsDevMarkers } from '../utils/cmsDevMarker';
 import SEO from '../components/SEO';
 import InnerHero from '../components/InnerHero';
 import JsonLd from '../components/JsonLd';
 import { canonicalUrl } from '../lib/seo';
+
+type Leader = { name: string; role?: string; photo?: string; description?: unknown; achievements?: string[] };
+
+const STATUS: Record<string, string> = { done: 'about.roadmap.done', progress: 'about.roadmap.inProgress' };
+
+// Sanity rich text to paragraphs. An unedited machine-written bio in the CMS is not shown.
+function plainText(value: unknown): string {
+  const text = Array.isArray(value)
+    ? value.map((block) => (block.children || []).map((child: { text: string }) => child.text).join('')).join('\n')
+    : String(value || '');
+  return /appears to be a professional/i.test(text) ? '' : text.trim();
+}
+
+function Person({ name, role, photo, note, text, points }: { name: string; role?: string; photo?: string; note?: string; text?: string; points?: string[] }) {
+  return <article data-person className="person rounded-3xl border border-gray-200 bg-white p-5 sm:p-7">
+    {photo ? <img src={sized(photo, 480)} alt={name} loading="lazy" decoding="async" /> : <span aria-hidden="true" />}
+    <div className="min-w-0">
+      <h4 className="type-card font-semibold text-zenith-black">{name}</h4>
+      {role && <p className="text-zenith-crimson mt-1">{role}</p>}
+      {note && <p className="font-semibold mt-2">{note}</p>}
+      {text && <p className="mt-4 text-gray-700 leading-relaxed whitespace-pre-line">{text}</p>}
+      {!!points?.length && <ul className="bullets mt-4 text-gray-700">{points.map((point) => <li key={point}>{point}</li>)}</ul>}
+    </div>
+  </article>;
+}
 
 const About: FC = () => {
   const { t, i18n } = useTranslation();
@@ -14,55 +38,28 @@ const About: FC = () => {
   const [heroData, setHeroData] = useState<CmsHero | null>(null);
   const [strategyData, setStrategyData] = useState<CmsAboutStrategy | null>(null);
   const [roadmapData, setRoadmapData] = useState<CmsAboutRoadmap | null>(null);
+  const [leaders, setLeaders] = useState<Leader[]>([]);
+  const [coaches, setCoaches] = useState<CmsTrainer[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [showAllHistory, setShowAllHistory] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
-  const [isRoadmapScrolled, setIsRoadmapScrolled] = useState(false);
 
   useEffect(() => {
     const loadCmsData = async () => {
       try {
-        const [data, hero, tabs, strategy, roadmap, allFounders, allCoaches] = await Promise.all([
+        const [data, hero, strategy, roadmapPage, founders, trainers] = await Promise.all([
           fetchAboutPage(i18n.language as string),
           fetchAboutHero(i18n.language as string),
-          fetchAboutTabs(i18n.language as string),
           fetchAboutStrategy(i18n.language as string),
           fetchAboutRoadmap(i18n.language as string),
           fetchAllFounders(i18n.language as string),
           fetchTrainers(i18n.language as string)
         ]);
-        if (data) {
-          let normalized: CmsAboutPage = {
-            ...data,
-            tabsSection: tabs || data.tabsSection
-          } as CmsAboutPage;
-
-          // Always use allFounders as leaders source, merge with any leaders from aboutPage
-          const cmsLeaders = data.teamSection?.leaders || [];
-          const mergedLeaders = [...allFounders, ...cmsLeaders];
-          const coaches = (data.teamSection?.coaches && data.teamSection.coaches.length > 0)
-            ? data.teamSection.coaches
-            : (allCoaches && allCoaches.length > 0) ? allCoaches : undefined;
-
-          normalized = {
-            ...normalized,
-            teamSection: {
-              title: data.teamSection?.title || '',
-              subtitle: data.teamSection?.subtitle || '',
-              founder: undefined,
-              leaders: mergedLeaders.length > 0 ? mergedLeaders : undefined,
-              coaches: coaches,
-            },
-          } as CmsAboutPage;
-
-          setCmsData(addCmsDevMarkers(normalized));
-        }
+        if (data) setCmsData(addCmsDevMarkers(data));
+        setLeaders([...founders, ...(data?.teamSection?.leaders || [])] as Leader[]);
+        setCoaches(data?.teamSection?.coaches?.length ? data.teamSection.coaches as CmsTrainer[] : trainers || []);
         if (hero) setHeroData(addCmsDevMarkers(hero));
         if (strategy) setStrategyData(addCmsDevMarkers(strategy));
-        if (roadmap) setRoadmapData(addCmsDevMarkers(roadmap));
+        if (roadmapPage) setRoadmapData(addCmsDevMarkers(roadmapPage));
       } catch (error) {
         setError(t('common.error'));
       } finally {
@@ -71,64 +68,15 @@ const About: FC = () => {
     };
 
     loadCmsData();
-  }, []);
+  }, [i18n.language]);
 
-  // Drag scroll functionality
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    setIsDragging(true);
-    setStartX(e.pageX - e.currentTarget.offsetLeft);
-    setScrollLeft(e.currentTarget.scrollLeft);
-    e.currentTarget.style.cursor = 'grabbing';
-  };
+  const roadmap = roadmapData?.items || [];
+  const list = (value: string[] | undefined, key: string): string[] => value || (t(key, { returnObjects: true }) as string[]);
 
-  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    setIsDragging(false);
-    e.currentTarget.style.cursor = 'grab';
-  };
-
-  const handleMouseUp = (e: React.MouseEvent<HTMLDivElement>) => {
-    setIsDragging(false);
-    e.currentTarget.style.cursor = 'grab';
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    e.preventDefault();
-    const x = e.pageX - e.currentTarget.offsetLeft;
-    const walk = (x - startX) * 2; // Scroll speed multiplier
-    e.currentTarget.scrollLeft = scrollLeft - walk;
-  };
-
-  // Scroll to specific card
-  const scrollToCard = (index: number) => {
-    const container = document.querySelector('.roadmap-scroll-container') as HTMLElement;
-    if (container) {
-      const cardWidth = 356; // min-width (320px) + gap (24px) + padding (12px)
-      container.scrollTo({
-        left: index * cardWidth,
-        behavior: 'smooth'
-      });
-    }
-  };
-
-  // CMS-driven history flag (default value for showAllHistory)
-  const cmsShowAllByDefault = cmsData?.historySection?.showAllByDefault;
-
-  // Roadmap data from CMS
-  const effectiveRoadmap = roadmapData?.items?.map((item) => ({
-    tag: item.tag,
-    title: item.title,
-    desc: item.description,
-    points: item.points || [],
-    status: item.status
-  })) || [];
-
-  // Initialize showAllHistory from CMS flag (once data loads)
+  // The coaches list appears after the CMS answers, so a link to it has to be followed again then.
   useEffect(() => {
-    if (typeof cmsShowAllByDefault === 'boolean') {
-      setShowAllHistory(cmsShowAllByDefault);
-    }
-  }, [cmsShowAllByDefault]);
+    if (!loading && window.location.hash === '#coaches') document.getElementById('coaches')?.scrollIntoView();
+  }, [loading]);
 
   if (error) {
     return (
@@ -170,532 +118,66 @@ const About: FC = () => {
         subtitle={heroData?.subtitle || t('about.hero.subtitle')}
       />
 
-      {/* Mission Section */}
-      < section className="py-10 md:py-14 bg-zenith-white relative overflow-hidden" >
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-zenith-crimson/5 blur-3xl rounded-full" />
-
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Mission Title and Text */}
-          <div className="mb-10">
-            <div className="text-center mb-16">
-              <div className="inline-block mb-4">
-                <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-zenith-crimson/20 bg-zenith-crimson/10 text-zenith-crimson text-sm font-semibold">
-                  <Trophy className="w-4 h-4" />
-                  <span>{t('about.strategy.mission.badge', 'Наша миссия')}</span>
-                </div>
-              </div>
-              <h2 className="type-title text-zenith-black mb-6 break-words">
-                {strategyData?.mission?.title || t('about.strategy.mission.title')}
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-              <div
-                className="relative bg-white p-12 rounded-[3rem] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border-2 border-transparent hover:border-zenith-crimson/20 transition-all duration-500 overflow-hidden transition-transform hover:-translate-y-2"
-              >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-crimson/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-                <div className="text-2xl font-semibold text-zenith-crimson mb-5">01</div>
-                <p className="text-lg text-gray-700 leading-relaxed">
-                  {strategyData?.mission?.text1 || t('about.strategy.mission.text1')}
-                </p>
-              </div>
-              <div
-                className="relative bg-zenith-black p-12 rounded-[3rem] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.2)] border-2 border-transparent hover:border-zenith-crimson/30 transition-all duration-500 overflow-hidden transition-transform hover:-translate-y-2"
-              >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-crimson/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-                <div className="text-2xl font-semibold text-white/60 mb-5">02</div>
-                <p className="text-lg text-white/90 leading-relaxed">
-                  {strategyData?.mission?.text2 || t('about.strategy.mission.text2')}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Current State */}
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <h3 className="type-sub text-zenith-black mb-6 break-words">
-                {strategyData?.currentState?.title || t('about.strategy.currentState.title')}
-              </h3>
-              <p className="text-lg text-gray-500 max-w-3xl mx-auto leading-relaxed">
-                {strategyData?.currentState?.intro || t('about.strategy.currentState.intro')}
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8 mb-16">
-              {(strategyData?.currentState?.points || (t('about.strategy.currentState.points', { returnObjects: true }) as string[])).map((point: string, i: number) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-6 p-6 bg-white rounded-3xl border border-gray-100 shadow-sm"
-                >
-                  <div className="w-12 h-12 shrink-0 bg-zenith-black text-white flex items-center justify-center rounded-2xl">
-                    <span className="font-semibold text-xl">#</span>
-                  </div>
-                  <span className="text-lg text-zenith-black font-bold">{point}</span>
-                </div>
-              ))}
-            </div>
-
-            <div
-              className="relative max-w-4xl mx-auto bg-zenith-black p-12 rounded-[3rem] shadow-2xl border-b-8 border-zenith-crimson"
-            >
-              <p className="text-lg text-white leading-relaxed text-center">
-                {strategyData?.currentState?.conclusion || t('about.strategy.currentState.conclusion')}
-              </p>
-            </div>
+      {/* Who we are */}
+      <section className="club-wrap strip">
+        <h2>{strategyData?.mission?.title || t('about.strategy.mission.title')}</h2>
+        <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:gap-16 text-lg leading-relaxed text-gray-700">
+          <p>{strategyData?.mission?.text1 || t('about.strategy.mission.text1')}</p>
+          <div className="text-base">
+          <p className="font-semibold text-zenith-black mb-4">{strategyData?.currentState?.intro || t('about.strategy.currentState.intro')}</p>
+          <ul className="bullets">
+            {list(strategyData?.currentState?.points, 'about.strategy.currentState.points').map((point) => <li key={point}>{point}</li>)}
+          </ul>
           </div>
         </div>
-      </section >
+      </section>
 
-      {/* Strategic Goals */}
-      < section className="py-12 md:py-16 bg-white relative overflow-hidden" >
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div>
-            <div className="text-center mb-10">
-              <h2 className="type-title text-zenith-black mb-6 text-center break-words">
-                {strategyData?.goals?.title || t('about.strategy.goals.title')}
-              </h2>
-              
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {(strategyData?.goals?.items || (t('about.strategy.goals.items', { returnObjects: true }) as string[])).map((goal: string, i: number) => (
-                <div
-                  key={i}
-                  className="group bg-zenith-white rounded-[2.5rem] p-10 shadow-sm hover:shadow-2xl transition-all duration-500 border-2 border-transparent hover:border-zenith-crimson/20 relative overflow-hidden transition-transform hover:-translate-y-3"
-                >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-crimson/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-zenith-crimson/10 transition-colors pointer-events-none" />
-
-                  <div className="flex flex-col gap-8 h-full relative z-10">
-                    <div className="text-2xl font-semibold text-zenith-crimson group-hover:text-zenith-crimson/10 transition-colors">
-                      {String(i + 1).padStart(2, '0')}
-                    </div>
-                    <p className="text-zenith-black leading-snug text-lg flex-grow">{goal}</p>
-                    <div className="w-12 h-1 bg-zenith-black/10 group-hover:bg-zenith-crimson/50 transition-colors rounded-full" />
-                  </div>
-                </div>
-              ))}
-            </div>
+      {/* Team */}
+      <section data-team className="bg-zenith-white">
+        <div className="club-wrap strip">
+          <h2>{t('about.team.title')}</h2>
+          {loading && <div aria-busy="true" aria-label={t('common.loading')} className="grid gap-6 lg:grid-cols-2">
+            {[0, 1].map((i) => <div key={i} className="h-72 rounded-3xl bg-gray-100 animate-pulse" />)}
+          </div>}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {leaders.map((leader) => <Person key={leader.name} name={leader.name} role={leader.role} photo={leader.photo} text={plainText(leader.description)} points={leader.achievements} />)}
           </div>
+          {!!coaches.length && <div id="coaches" className="scroll-mt-28 mt-14">
+            <h3 className="type-sub text-zenith-black mb-6">{t('about.team.coaches')}</h3>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {coaches.map((coach) => <Person key={coach.id || coach.name} name={coach.name} role={coach.specialization || coach.role} photo={coach.photo} note={coach.experience} text={coach.description} points={coach.achievements} />)}
+            </div>
+          </div>}
         </div>
-      </section >
+      </section>
 
-      {/* Unified History + Roadmap Section */}
-      < section className="py-20 bg-white relative overflow-hidden" >
-        {/* Background decorative elements */}
-        < div className="pointer-events-none absolute -top-24 -right-24 w-[42rem] h-[42rem] rounded-full bg-primary-orange/5 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 w-[36rem] h-[36rem] rounded-full bg-primary-blue/5 blur-3xl" />
-
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="type-title text-gray-900 mb-4">
-              {t('about.history.title')}
-            </h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              {t('about.history.subtitle')}
-            </p>
-          </div>
-
-          {/* Roadmap Section with Horizontal Scroll */}
-          <div>
-            <h3 className="type-card text-gray-900 mb-8 text-center break-words">{roadmapData?.title || t('about.roadmap.title')}</h3>
-            <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
-              {roadmapData?.subtitle || t('about.roadmap.subtitle')}
-            </p>
-
-            {/* Interactive Horizontal Scrollable Roadmap - Full Width */}
-            <div className="relative -mx-4 sm:-mx-6 lg:-mx-8">
-              {/* Scroll hint */}
-              {loading ? null : effectiveRoadmap.length === 0 ? (
-                <div className="text-center text-gray-400 text-sm px-4 sm:px-6 lg:px-8">{t('about.roadmap.emptySection')}</div>
-              ) : (
-                <div className="flex items-center justify-center gap-2 mb-6 text-sm text-gray-500 px-4 sm:px-6 lg:px-8">
-                  <ArrowRight className="w-4 h-4 animate-pulse" />
-                  <span>{t('about.roadmap.scrollHint')}</span>
-                  <ArrowRight className="w-4 h-4 animate-pulse" />
-                </div>
-              )}
-
-              {/* Scrollable container with full-width blur effects */}
-              <div className="relative">
-                {/* Left blur fade - показывается только при прокрутке */}
-                {isRoadmapScrolled && (
-                  <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[rgb(244,245,249)] via-white/60 to-transparent z-10 pointer-events-none transition-opacity duration-300" />
-                )}
-
-                {/* Right blur fade */}
-                <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white via-white/90 via-white/60 to-transparent z-10 pointer-events-none" />
-
-                {/* Scrollable content */}
-                {loading ? (
-                  <div className="flex gap-6 min-w-max pl-8 pr-24 overflow-hidden">
-                    {[0, 1, 2, 3].map((i) => (
-                      <div key={i} className="min-w-[320px] max-w-[350px] h-64 rounded-3xl bg-gray-100 animate-pulse" />
-                    ))}
-                  </div>
-                ) : effectiveRoadmap.length > 0 && (
-                  <div
-                    className="roadmap-scroll-container overflow-x-auto pb-4 scrollbar-hide scroll-smooth cursor-grab select-none"
-                    style={{ scrollBehavior: 'smooth' }}
-                    onScroll={(e) => {
-                      const scrollLeft = e.currentTarget.scrollLeft;
-                      setIsRoadmapScrolled(scrollLeft > 10);
-                    }}
-                    onMouseDown={handleMouseDown}
-                    onMouseLeave={handleMouseLeave}
-                    onMouseUp={handleMouseUp}
-                    onMouseMove={handleMouseMove}
-                  >
-                    <div className="flex gap-6 min-w-max pl-8 pr-24">
-                      {effectiveRoadmap.map((r, i) => (
-                        <div
-                          key={i}
-                          className="group bg-white rounded-3xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-200 min-w-[320px] max-w-[350px] flex flex-col"
-                          style={{ scrollSnapAlign: 'start' }}
-                        >
-                          <div className="flex-1">
-                            <div className="mb-6 flex items-center justify-between">
-                              <span className="px-4 py-1 text-sm font-semibold rounded-full bg-zenith-black text-white">
-                                {r.tag}
-                              </span>
-                              <span className={`px-4 py-1 text-sm font-semibold rounded-full flex items-center gap-2 border ${r.status === 'done'
-                                ? 'bg-zenith-white text-gray-900 border-gray-200'
-                                : r.status === 'progress'
-                                  ? 'bg-zenith-crimson/10 text-zenith-crimson border-zenith-crimson/20'
-                                  : 'bg-zenith-white text-gray-400 border-gray-100'
-                                }`}>
-                                {r.status === 'done' ? (
-                                  <>
-                                    {t('about.roadmap.done')}
-                                  </>
-                                ) : r.status === 'progress' ? (
-                                  <>
-                                    <div className="w-1.5 h-1.5 rounded-full bg-zenith-crimson animate-pulse" />
-                                    {t('about.roadmap.inProgress')}
-                                  </>
-                                ) : (
-                                  <>
-                                    {t('about.roadmap.planned')}
-                                  </>
-                                )}
-                              </span>
-                            </div>
-                            <h4 className="text-lg md:text-xl text-zenith-black mb-4 group-hover:text-zenith-crimson transition-colors break-words">
-                              {r.title}
-                            </h4>
-                            {r.points && r.points.length > 0 ? (
-                              <ul className="space-y-3">
-                                {r.points.map((point: string, idx: number) => (
-                                  <li key={idx} className="flex items-start gap-3 text-gray-700 font-medium">
-                                    <span className="text-zenith-crimson mt-1 text-lg leading-none">•</span>
-                                    <span>{point}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            ) : (
-                              <p className="text-gray-600 leading-relaxed font-medium">
-                                {r.desc}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Enhanced scroll indicators */}
-              {effectiveRoadmap.length > 0 && (
-                <div className="flex justify-center mt-8 gap-3">
-                  {effectiveRoadmap.map((_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className="w-3 h-3 rounded-full bg-primary-blue/20 hover:bg-primary-blue/40 transition-colors cursor-pointer"
-                      aria-label={`${t('about.roadmap.planLabel')} ${i + 1}: ${effectiveRoadmap[i].title}`}
-                      title={`${t('about.roadmap.planLabel')} ${i + 1}: ${effectiveRoadmap[i].title}`}
-                      onClick={() => scrollToCard(i)}
-                    />
-                  ))}
-                </div>
-              )}
-
-              {/* Additional scroll hint for mobile */}
-              <div className="md:hidden flex justify-center mt-4">
-                <div className="flex items-center gap-2 text-xs text-gray-600">
-                  <div className="flex gap-1">
-                    <div className="w-1 h-1 rounded-full bg-gray-400" />
-                    <div className="w-1 h-1 rounded-full bg-gray-400" />
-                    <div className="w-1 h-1 rounded-full bg-gray-400" />
-                  </div>
-                  <span>{t('about.roadmap.swipeHint')}</span>
-                  <div className="flex gap-1">
-                    <div className="w-1 h-1 rounded-full bg-gray-400" />
-                    <div className="w-1 h-1 rounded-full bg-gray-400" />
-                    <div className="w-1 h-1 rounded-full bg-gray-400" />
-                  </div>
-                </div>
-              </div>
+      {/* Plans: one block, the year-by-year part is folded */}
+      <section data-plans className="bg-neutral-900 text-white">
+        <div className="club-wrap strip">
+          <h2>{t('about.plans.title')}</h2>
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h3 className="type-card mb-5">{strategyData?.goals?.title || t('about.strategy.goals.title')}</h3>
+              <ul className="bullets text-white/85">{list(strategyData?.goals?.items, 'about.strategy.goals.items').map((goal) => <li key={goal}>{goal}</li>)}</ul>
+            </div>
+            <div>
+              <h3 className="type-card mb-5">{strategyData?.results?.title || t('about.strategy.results.title')}</h3>
+              <ul className="bullets text-white/85">{list(strategyData?.results?.points, 'about.strategy.results.points').map((point) => <li key={point}>{point}</li>)}</ul>
             </div>
           </div>
+          {!!roadmap.length && <details className="mt-10 border-t border-white/25 pt-6">
+            <summary className="cursor-pointer font-semibold text-lg w-fit">{t('about.plans.byYear')}</summary>
+            <div className="club-grid mt-8 !gap-10">
+              {roadmap.map((stage) => <div key={stage.tag + stage.title}>
+                <p className="text-sm text-white/70 mb-2">{stage.tag} · {t(STATUS[stage.status || ''] || 'about.roadmap.planned')}</p>
+                <h4 className="type-card mb-4">{stage.title}</h4>
+                {stage.points?.length ? <ul className="bullets text-white/85">{stage.points.map((point) => <li key={point}>{point}</li>)}</ul> : <p className="text-white/85">{stage.description}</p>}
+              </div>)}
+            </div>
+          </details>}
         </div>
-      </section >
-
-      {/* Our Team Section */}
-      < section className="py-20 bg-zenith-white relative overflow-hidden" >
-        {/* Background decorative elements */}
-        < div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10" >
-          <div className="text-center mb-16">
-            <h2 className="type-title text-zenith-black mb-4 break-words">
-              {t('about.team.title')}
-            </h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto font-medium">
-              {t('about.team.subtitle')}
-            </p>
-          </div>
-
-          {loading && (
-            <div aria-busy="true" aria-label={t('common.loading', 'Загрузка...')}>
-              {/* Founder/leaders skeleton */}
-              <div className="mb-20">
-                <div className="animate-pulse h-10 w-56 bg-gray-100 rounded-2xl mx-auto mb-12" />
-                <div className="grid grid-cols-1 gap-12">
-                  <div className="bg-white rounded-[2.5rem] p-8 md:p-12 border border-gray-100">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                      <div className="lg:col-span-5">
-                        <div className="w-full max-w-[400px] aspect-[4/5] mx-auto rounded-3xl bg-gray-100 animate-pulse" />
-                      </div>
-                      <div className="lg:col-span-7 space-y-6">
-                        <div className="animate-pulse h-4 w-32 bg-gray-100 rounded-full" />
-                        <div className="animate-pulse h-12 w-3/4 bg-gray-100 rounded-2xl" />
-                        <div className="animate-pulse h-4 w-1/2 bg-gray-100 rounded-full" />
-                        <div className="animate-pulse h-4 w-2/3 bg-gray-100 rounded-full" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Coaches skeleton */}
-              <h3 className="type-sub text-zenith-black mb-12 text-center break-words">{t('about.team.coaches')}</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="bg-white rounded-[2rem] p-8 border border-gray-100">
-                    <div className="w-48 h-48 mx-auto rounded-[2rem] bg-gray-100 animate-pulse mb-8" />
-                    <div className="animate-pulse h-6 w-2/3 mx-auto bg-gray-100 rounded-full mb-4" />
-                    <div className="animate-pulse h-4 w-1/2 mx-auto bg-gray-100 rounded-full" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {
-            (cmsData?.teamSection?.leaders && cmsData.teamSection.leaders.length > 0) && (
-              <div className="mb-20">
-                <h3 className="type-sub text-zenith-black mb-12 text-center break-words">{t('about.team.founder')}</h3>
-
-                <div className="grid grid-cols-1 gap-12">
-                  {cmsData.teamSection.leaders.map((leader: any, idx: number) => (
-                    <div key={idx} className="bg-white rounded-[2.5rem] p-8 md:p-12 border border-gray-100 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_60px_-10px_rgba(220,38,38,0.1)] transition-all duration-500 overflow-hidden relative">
-                      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-zenith-crimson/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-                        {/* Photo Section */}
-                        <div className="lg:col-span-5 text-center relative group">
-                          <div className="relative inline-block w-full">
-                            <div className="absolute inset-0 bg-zenith-black rounded-3xl blur-2xl group-hover:bg-zenith-crimson transition-all duration-500 opacity-20 group-hover:opacity-30" />
-                            {leader.photo ? (
-                              <img
-                                src={leader.photo}
-                                alt={leader.name}
-                                className="w-full max-w-[400px] aspect-[4/5] mx-auto rounded-3xl object-cover mb-6 relative z-10 shadow-lg ring-1 ring-black/5"
-                              />
-                            ) : (
-                              <div className="w-full max-w-[400px] aspect-[4/5] mx-auto rounded-3xl bg-zenith-black flex items-center justify-center mb-6 relative z-10 shadow-lg">
-                                <Users className="w-32 h-32 text-white/20" />
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="flex flex-wrap justify-center gap-2 mt-4">
-                            {leader.achievements?.slice(0, 3).map((ach: string, i: number) => (
-                              <span key={i} className="inline-block bg-zenith-crimson text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-md">
-                                {ach}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Content Section */}
-                        <div className="lg:col-span-7 text-center lg:text-left">
-                          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-zenith-crimson/20 bg-zenith-crimson/10 mb-6">
-                            <Trophy className="w-4 h-4 text-zenith-crimson" />
-                            <span className="text-sm font-semibold text-zenith-crimson">{leader.role}</span>
-                          </div>
-
-                          <h4 className="type-sub text-zenith-black mb-6 break-words">
-                            {leader.name}
-                          </h4>
-
-                          <div className="flex flex-wrap justify-center lg:justify-start gap-8 mb-10 pb-10 border-b border-gray-100">
-                            {leader.stats?.map((stat: any, index: number) => (
-                              <div key={index} className="flex flex-col items-center lg:items-start group">
-                                <span className="text-4xl font-semibold text-zenith-black group-hover:text-zenith-crimson transition-colors">{stat.value}</span>
-                                <span className="text-sm text-gray-500 font-semibold mt-1">{stat.label}</span>
-                              </div>
-                            ))}
-                          </div>
-
-                          <div className="space-y-6 text-gray-700 leading-relaxed text-lg">
-                            <div className="prose max-w-none prose-p:text-gray-700 font-medium">
-                              {/appears to be a professional/i.test(JSON.stringify(leader.description)) ? null : Array.isArray(leader.description) ? leader.description.map((block: any, index: number) => (
-                                <p key={index} className="mb-4 last:mb-0">
-                                  {block.children?.map((child: any) => child.text).join('') || ''}
-                                </p>
-                              )) : (
-                                <p>{leader.description || ''}</p>
-                              )}
-                            </div>
-
-                            {leader.quote && (
-                              <div className="relative pt-6">
-                                <div className="absolute left-0 top-0 w-12 h-1 bg-zenith-crimson" />
-                                <blockquote className="italic text-zenith-black text-2xl font-bold leading-relaxed">
-                                  "{leader.quote}"
-                                </blockquote>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )
-          }
-
-          {/* Coaches Section */}
-          {
-            cmsData?.teamSection?.coaches && (
-              <div id="coaches" className="scroll-mt-28">
-                <h3 className="type-sub text-zenith-black mb-12 text-center break-words">{t('about.team.coaches')}</h3>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {(cmsData?.teamSection?.coaches || []).map((coach: any, index: number) => (
-                    <div
-                      key={index}
-                      className="bg-white rounded-[2rem] p-8 group hover:shadow-[0_20px_40px_-10px_rgba(220,38,38,0.1)] transition-all duration-300 border border-gray-100 relative overflow-hidden"
-                    >
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-zenith-crimson/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-zenith-crimson/10 transition-colors" />
-
-                      {/* Photo */}
-                      {coach.photo ? (
-                        <img
-                          src={coach.photo}
-                          alt={coach.name}
-                          className="w-48 h-48 mx-auto rounded-[2rem] object-cover mb-8 relative z-10 shadow-lg ring-1 ring-black/5 group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-48 h-48 mx-auto rounded-[2rem] bg-zenith-black flex items-center justify-center mb-8 relative z-10 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                          <Users className="w-20 h-20 text-white/20" />
-                        </div>
-                      )}
-
-                      {/* Content */}
-                      <div className="text-center relative z-10">
-                        <h4 className="type-card text-zenith-black mb-2 break-words">{coach.name}</h4>
-                        <p className="text-zenith-crimson mb-6 text-sm">{coach.role}</p>
-
-                        <div className="flex flex-wrap justify-center gap-2 mb-6">
-                          {coach.experience && (
-                            <span className="bg-zenith-black text-white px-4 py-1.5 rounded-full text-sm font-semibold">
-                              {coach.experience}
-                            </span>
-                          )}
-                          {coach.specialization && (
-                            <span className="bg-white border border-gray-200 text-gray-700 px-4 py-1.5 rounded-full text-sm font-semibold">
-                              {coach.specialization}
-                            </span>
-                          )}
-                        </div>
-
-                        {coach.achievements && coach.achievements.length > 0 && (
-                          <div className="space-y-2 mb-6 text-left">
-                            {coach.achievements.map((achievement: string, idx: number) => (
-                              <span key={idx} className="flex items-start gap-2 text-sm text-gray-700 font-medium leading-relaxed">
-                                <span className="text-zenith-crimson mt-0.5">•</span>
-                                <span>{achievement}</span>
-                              </span>
-                            ))}
-                          </div>
-                        )}
-
-                        {coach.description && (
-                          <div className="bg-gray-50 rounded-2xl p-5 mt-4 border border-gray-100 text-left">
-                            <div className="text-sm text-gray-700 leading-relaxed font-medium whitespace-pre-line">
-                              {coach.description}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )
-          }
-        </div >
-      </section >
-
-      {/* Expected Results Section */}
-      < section className="py-12 md:py-16 bg-zenith-white relative overflow-hidden" >
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-zenith-crimson/5 blur-3xl rounded-full" />
-
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div
-            className="bg-zenith-black rounded-[4rem] p-12 md:p-24 relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border-t-2 border-white/5"
-          >
-            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-zenith-crimson/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4 pointer-events-none" />
-
-            <div className="relative z-10">
-              <div className="text-center mb-20">
-                <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-zenith-crimson/30 bg-zenith-crimson/10 text-zenith-crimson text-sm font-semibold mb-8">
-                  <Star className="w-4 h-4" />
-                  <span>{t('about.strategy.results.badge', 'Прогноз развития')}</span>
-                </div>
-                <h2 className="type-title text-white mb-8 break-words">
-                  {strategyData?.results?.title || t('about.strategy.results.title')}
-                </h2>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 lg:gap-10 mb-20">
-                {(strategyData?.results?.points || (t('about.strategy.results.points', { returnObjects: true }) as string[])).map((point: string, i: number) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-6 bg-white/5 backdrop-blur-xl rounded-[2.5rem] p-8 border border-white/10 hover:border-zenith-crimson/50 transition-all duration-500 group min-w-0"
-                  >
-                    <div className="w-16 h-16 shrink-0 bg-white/10 rounded-[1.5rem] flex items-center justify-center group-hover:bg-zenith-crimson transition-colors duration-500">
-                      <Trophy className="w-8 h-8 text-white group-hover:scale-110 transition-transform duration-500" />
-                    </div>
-                    <span className="text-white font-bold text-xl leading-tight min-w-0 break-words">{point}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="text-center relative pt-12 border-t-2 border-dashed border-white/10">
-                <p className="type-card text-white break-words">
-                  {strategyData?.results?.closing || t('about.strategy.closing')}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section >
-    </div >
+      </section>
+    </div>
   );
 };
 
