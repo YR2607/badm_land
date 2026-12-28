@@ -1,5 +1,5 @@
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { Globe, Search, Filter, Newspaper, BookOpen, CalendarDays } from 'lucide-react';
+import { Globe, Pin, Search, Filter, Newspaper, BookOpen, CalendarDays } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { fetchClubEmbeds, fetchPosts, sized, type ClubPost } from '../lib/cms';
 import LocalizedLink from '../components/LocalizedLink';
@@ -167,7 +167,7 @@ const Blog: FC = () => {
       date: p.date,
       category: (['event', 'article'].includes(p.category) ? p.category : 'news') as 'news' | 'event' | 'article',
       author: undefined,
-      featured: false,
+      featured: p.pinned === true,
       _external: false,
       _href: `/blog/${p.slug}`,
     }))
@@ -181,6 +181,8 @@ const Blog: FC = () => {
         // The club's own news come first, the world's after them.
         const world = Number(a.category === 'world') - Number(b.category === 'world');
         if (world) return world;
+        const pinned = Number(b.featured) - Number(a.featured);
+        if (pinned) return pinned;
         const da = new Date(a?.date || 0).getTime();
         const db = new Date(b?.date || 0).getTime();
         return db - da;
@@ -328,6 +330,7 @@ const Blog: FC = () => {
                     </div>
                     <div className="about">
                       <p className="post-meta">
+                        {lead && news.featured && <span className="pinned"><Pin size={16} aria-hidden />{t('news.pinned')}</span>}
                         <span className="news-kind">{getCategoryLabel((news as any).category)}</span>
                         <time dateTime={(news as any).date}>{formatDate((news as any).date)}</time>
                       </p>

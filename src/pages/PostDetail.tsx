@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { PortableText } from '@portabletext/react';
 import Booking from '../components/Booking';
 import { PostLink, useClubPosts } from '../components/ClubNews';
-import PostPhotos from '../components/PostPhotos';
+import PostPhotos, { ratio } from '../components/PostPhotos';
 import Breadcrumbs from '../components/Breadcrumbs';
 import SEO from '../components/SEO';
 import JsonLd from '../components/JsonLd';
@@ -117,7 +117,7 @@ const PostDetail: React.FC = () => {
             {post.excerpt && <p className="post-lead">{post.excerpt}</p>}
           </div>
           {post.image && (
-            <div data-post-cover className="post-cover">
+            <div data-post-cover className="post-cover" style={{ aspectRatio: Math.min(1.6, Math.max(1.2, ratio(post.image))) }}>
               <img key={post.image} src={proxied(sized(post.image, 1200), 1200)} alt={post.imageAlt || ''} />
             </div>
           )}

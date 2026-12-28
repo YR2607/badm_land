@@ -21,7 +21,7 @@ export default defineType({
     defineField({ name: 'date', title: 'Дата', type: 'datetime', initialValue: () => new Date().toISOString(), validation: (r) => r.required() }),
     defineField({ name: 'category', title: 'Категория', type: 'reference', to: [{ type: 'category' }], validation: (r) => r.required() }),
     defineField({ name: 'author', title: 'Автор', type: 'reference', to: [{ type: 'author' }] }),
-    defineField({ name: 'featured', title: 'Избранное', type: 'boolean' }),
+    defineField({ name: 'featured', title: 'Закрепить на главной', type: 'boolean', description: 'Новость будет первой и крупной на главной и на странице новостей. Если отметить несколько, на главной останется самая новая из них' }),
     defineField({ name: 'seoTitle', title: 'SEO Title', type: 'string' }),
     defineField({ name: 'seoDescription', title: 'SEO Description', type: 'text' }),
   ]

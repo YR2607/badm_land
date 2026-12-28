@@ -207,7 +207,7 @@ export async function fetchTournamentCategories(): Promise<TournamentCategoryCms
   }));
 }
 
-export type ClubPost = { slug: string; title: string; excerpt?: string; date: string; image?: string; category: string };
+export type ClubPost = { slug: string; title: string; excerpt?: string; date: string; image?: string; category: string; pinned?: boolean };
 
 // Russian is the base field; the other languages fall back to it.
 const postText = (field: string) =>
@@ -222,7 +222,8 @@ export async function fetchPosts(lang: string = 'ru'): Promise<ClubPost[]> {
       ${postText('excerpt')},
       date,
       "image": image.asset->url,
-      "category": coalesce(category->slug.current, "news")
+      "category": coalesce(category->slug.current, "news"),
+      "pinned": featured == true
     }`,
     { lang },
   );

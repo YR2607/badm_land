@@ -223,3 +223,31 @@ test('covers in the news list are centred in their frame, not cut at the bottom'
   expect(Math.abs(picture.height - frame.height)).toBeLessThan(1);
   expect(Math.abs(picture.y - frame.y)).toBeLessThan(1);
 });
+
+test('a pinned story leads the home page and the news page, even when it is old', async ({ page }) => {
+  await mockCms(page);
+  await page.route('**/data/query/**', (r) => {
+    const q = new URL(r.request().url()).searchParams.get('query') || '';
+    if (/^\s*\*\[_type == "post"/.test(q) && !q.includes('$slug')) return r.fulfill({ json: { result: list('ru').map((p) => ({ ...p, pinned: p.slug === 'old-c' })) } });
+    return r.fallback();
+  });
+  await page.goto('/ru');
+  const lead = page.locator('[data-home-news] .news-lead');
+  await expect(lead).toHaveAttribute('href', '/ru/blog/old-c');
+  await expect(lead).toContainText('Главное');
+  await expect(page.locator('[data-home-news] a[href="/ru/blog/old-c"]')).toHaveCount(1);
+  await page.goto('/ru/blog');
+  await expect(page.locator('article').first()).toContainText('old-c');
+  await expect(page.locator('article').first()).toContainText('Главное');
+  // Reading on still follows the dates.
+  await page.goto('/ru/blog/toamna-2026');
+  await expect(page.locator('[data-next-post]')).toHaveAttribute('href', '/ru/blog/old-a');
+});
+
+test('a group photo on the cover is not cut at the sides', async ({ page }) => {
+  await mockCms(page);
+  await page.goto('/ru/blog/toamna-2026');
+  // The mock cover file is 300×200, a usual camera format.
+  const box = (await page.locator('[data-post-cover]').boundingBox())!;
+  expect(box.width / box.height).toBeCloseTo(1.5, 1);
+});

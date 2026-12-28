@@ -4,7 +4,7 @@ import {useTranslation} from 'react-i18next';
 import {sized} from '../lib/cms';
 
 /** Width / height, read from the Sanity file name (…-1600x1200.jpg). */
-const ratio=(src:string)=>{const m=src.match(/-(\d+)x(\d+)\./);return m?Number(m[1])/Number(m[2]):1.5};
+export const ratio=(src:string)=>{const m=src.match(/-(\d+)x(\d+)\./);return m?Number(m[1])/Number(m[2]):1.5};
 
 /** Splits the photos into rows of similar total width, so every row can fill the page at one height. */
 export function photoRows(photos:string[]){
